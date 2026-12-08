@@ -1603,8 +1603,47 @@ def build_router(db, require_admin, audit, claim_media, locate_house, norm_house
         await db.lend_items.update_one({"id": item_id, "queue.id": entry_id}, {"$set": {"queue.$.done": True, "updated_at": now()}})
         return [text("✅ เรียบร้อยครับ")] + await seller_orders(user)
 
+    # ---------- 📚 ถามเอกสาร (8 Dec): a secret word in front of a question queues it for the admin's computer ----------
+    async def ask_word() -> str:
+        s = await db.settings.find_one({"id": "ask_line"}, {"_id": 0, "word": 1}) or {}
+        return (s.get("word") or "").strip()
+
+    async def ask_answers(user: str) -> list:
+        items = await db.commands.find({"source": "line", "line_user": user}, {"_id": 0}).sort("created_at", -1).to_list(3)
+        if not items:
+            return [text("ยังไม่มีคำถามครับ · พิมพ์คำลับตามด้วยคำถามได้เลย")]
+        await db.line_pending.delete_many({"user": user, "cmd": {"$in": [x["id"] for x in items]}})
+        out = []
+        for x in reversed(items):
+            head = f"❓ {x['text'][:120]}\n"
+            if x["status"] in ("done", "failed"):
+                out.append(text((head + "📚 " + (x.get("result") or "-"))[:4900]))
+            else:
+                out.append(text(head + ("⏳ รอคิว · คอมแอดเช็กทุก 15 นาที" if x["status"] == "queued" else "✍️ กำลังหาคำตอบ")))
+        return out
+
+    async def ask_line(user: str, raw: str):
+        """None = not an ask message. Read-only questions about the documents we summarised; nothing outward."""
+        word = await ask_word()
+        s = (raw or "").strip()
+        if len(word) < 4 or not s.startswith(word):
+            return None
+        q = s[len(word):].strip()
+        if q in ("", "ตอบ", "คำตอบ", "?"):
+            return await ask_answers(user)
+        if len(q) < 4:
+            return [text("พิมพ์คำถามให้ยาวขึ้นอีกนิดครับ")]
+        if await db.commands.count_documents({"status": {"$in": ["queued", "running"]}}) >= 8:
+            return [text("คิวเต็มครับ รอคำถามก่อนหน้าตอบก่อน")]
+        await db.commands.insert_one({"id": str(uuid.uuid4()), "kind": "qa", "text": q[:2000], "thread": f"line-{user[-8:]}",
+                                      "source": "line", "line_user": user, "status": "queued", "created_at": now(), "by": "LINE"})
+        return [text(f"📥 รับคำถามแล้ว\nคอมแอดเช็กทุก 15 นาที ตอบแล้วจะติดมากับข้อความถัดไปที่คุณพิมพ์ หรือพิมพ์ \"{word} ตอบ\" เพื่อดูคำตอบ")]
+
     # ---------- one incoming message ----------
     async def on_text(user: str, raw: str) -> list:
+        asked = await ask_line(user, raw)
+        if asked is not None:
+            return asked
         t = norm(raw)
         if t in CANCEL_WORDS:
             had = await session(user)

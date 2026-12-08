@@ -126,7 +126,7 @@ export default function CommandBox() {
     if (badPin) ss.set("cmdPin", ""); // ask again next time
   }, [badPin]);
   const mine = items
-    .filter((x) => x.thread === thread || x.kind === "update")
+    .filter((x) => x.thread === thread || x.kind === "update" || x.source === "line")
     .slice(0, 8);
   const lastUpdate = items.find((x) => x.kind === "update");
   return (
@@ -202,7 +202,9 @@ export default function CommandBox() {
                   <p className="min-w-0 flex-1 text-[15px] font-semibold">
                     {x.kind === "update"
                       ? "🔄 อัปเดตแหล่งข้อมูล"
-                      : `🗣️ ${x.text}`}
+                      : x.source === "line"
+                        ? `📱 LINE ถาม: ${x.text}`
+                        : `🗣️ ${x.text}`}
                   </p>
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${cls}`}

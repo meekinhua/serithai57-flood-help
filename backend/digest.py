@@ -26,6 +26,12 @@ Claude does the work there and posts the answer back.
   GET  /api/admin/commands               (admin) — last 30 + whether the computer is online
   POST /api/admin/commands/claim         (admin, cmd_queue.py) — oldest queued → running; also a heartbeat
   POST /api/admin/commands/{id}/result   {ok, text, session}                            (admin, cmd_queue.py)
+
+📚 ถามเอกสารผ่าน LINE OA (8 Dec): a LINE message that starts with a secret word (db.settings id=ask_line, set with
+tools/ask_line_setup.py — never typed in chat) queues {kind: qa, source: line, line_user}. cmd_queue.py hands it to the
+same scheduled task only if that LINE user is in a list kept on the admin's computer; the answer is read-only (from the
+summaries/archive, docs/ask_brain.md) and rides on that person's next LINE message (free) — or "<word> ตอบ" shows it.
+  PUT  /api/admin/ask-line           {word}                                              (admin)
 """
 import asyncio
 import hashlib
@@ -97,6 +103,10 @@ class CommandBody(BaseModel):
     thread: str = Field("", max_length=80)
     nonce: str = Field(..., min_length=8, max_length=64)
     sig: str = Field(..., min_length=64, max_length=64)
+
+
+class AskLineBody(BaseModel):
+    word: str = Field(..., min_length=4, max_length=40)
 
 
 class ResultBody(BaseModel):
@@ -262,11 +272,22 @@ def build_router(db, require_admin, audit, line=None) -> APIRouter:
 
     @router.post("/commands/{cid}/result")
     async def command_result(cid: str, body: ResultBody, admin: dict = Depends(require_admin)):
-        r = await db.commands.update_one({"id": cid, "status": "running"},
-                                         {"$set": {"status": "done" if body.ok else "failed", "result": _mask(body.text), "session": body.session,
-                                                   "done_at": datetime.now(timezone.utc)}, "$unset": {"sig": "", "nonce": ""}})
-        if not r.matched_count:
+        doc = await db.commands.find_one_and_update({"id": cid, "status": "running"},
+                                                    {"$set": {"status": "done" if body.ok else "failed", "result": _mask(body.text), "session": body.session,
+                                                              "done_at": datetime.now(timezone.utc)}, "$unset": {"sig": "", "nonce": ""}},
+                                                    projection={"_id": 0})
+        if not doc:
             raise HTTPException(404, "ไม่พบคำสั่งที่กำลังทำ")
+        if doc.get("source") == "line" and doc.get("line_user"):  # 📚 the answer rides on that person's next LINE message (free, no push)
+            await db.line_pending.insert_one({"at": datetime.now(timezone.utc), "user": doc["line_user"], "cmd": cid,
+                                              "text": (f"📚 คำถาม: {doc.get('text', '')[:120]}" + chr(10) * 2 + _mask(body.text))[:4000]})
+        return {"ok": True}
+
+    @router.put("/ask-line")
+    async def set_ask_line(body: AskLineBody, admin: dict = Depends(require_admin)):
+        """📚 The secret word that turns a LINE OA message into a question for the admin's computer (tools/ask_line_setup.py)."""
+        await db.settings.update_one({"id": "ask_line"}, {"$set": {"id": "ask_line", "word": body.word.strip(), "at": datetime.now(timezone.utc)}}, upsert=True)
+        await audit(admin, "ask_line", "word", "set")
         return {"ok": True}
 
     @router.put("/fb-page")
