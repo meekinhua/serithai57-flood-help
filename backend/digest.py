@@ -278,9 +278,19 @@ def build_router(db, require_admin, audit, line=None) -> APIRouter:
                                                     projection={"_id": 0})
         if not doc:
             raise HTTPException(404, "ไม่พบคำสั่งที่กำลังทำ")
-        if doc.get("source") == "line" and doc.get("line_user"):  # 📚 the answer rides on that person's next LINE message (free, no push)
-            await db.line_pending.insert_one({"at": datetime.now(timezone.utc), "user": doc["line_user"], "cmd": cid,
-                                              "text": (f"📚 คำถาม: {doc.get('text', '')[:120]}" + chr(10) * 2 + _mask(body.text))[:4000]})
+        if doc.get("source") == "line" and doc.get("line_user"):  # 📚 8 Dec: answers are pushed right away (1 quota each); refusals / failed push ride on the next message (free)
+            msg = (f"📚 คำถาม: {doc.get('text', '')[:120]}" + chr(10) * 2 + _mask(body.text))[:4000]
+            pushed = False
+            if body.ok and line is not None:
+                try:
+                    pushed, info = await line.admin_send(doc["line_user"], msg, "push")
+                    if not pushed:
+                        await db.line_log.insert_one({"at": datetime.now(timezone.utc), "error": f"ask push: {info}"[:400]})
+                except Exception as e:
+                    await db.line_log.insert_one({"at": datetime.now(timezone.utc), "error": f"ask push: {type(e).__name__}: {e}"[:400]})
+            await db.commands.update_one({"id": cid}, {"$set": {"pushed": pushed}})
+            if not pushed:
+                await db.line_pending.insert_one({"at": datetime.now(timezone.utc), "user": doc["line_user"], "cmd": cid, "text": msg})
         return {"ok": True}
 
     @router.put("/ask-line")

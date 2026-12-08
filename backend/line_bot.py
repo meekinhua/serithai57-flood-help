@@ -1626,7 +1626,7 @@ def build_router(db, require_admin, audit, claim_media, locate_house, norm_house
         """None = not an ask message. Read-only questions about the documents we summarised; nothing outward."""
         word = await ask_word()
         s = (raw or "").strip()
-        if len(word) < 4 or not s.startswith(word):
+        if len(word) < 4 or not s.lower().startswith(word.lower()):  # phones auto-capitalise "Niti"
             return None
         q = s[len(word):].strip()
         if q in ("", "ตอบ", "คำตอบ", "?"):
@@ -1637,7 +1637,7 @@ def build_router(db, require_admin, audit, claim_media, locate_house, norm_house
             return [text("คิวเต็มครับ รอคำถามก่อนหน้าตอบก่อน")]
         await db.commands.insert_one({"id": str(uuid.uuid4()), "kind": "qa", "text": q[:2000], "thread": f"line-{user[-8:]}",
                                       "source": "line", "line_user": user, "status": "queued", "created_at": now(), "by": "LINE"})
-        return [text(f"📥 รับคำถามแล้ว\nคอมแอดเช็กทุก 15 นาที ตอบแล้วจะติดมากับข้อความถัดไปที่คุณพิมพ์ หรือพิมพ์ \"{word} ตอบ\" เพื่อดูคำตอบ")]
+        return [text(f"📥 รับคำถามแล้ว\nตอบเสร็จจะส่งเข้ามาในแชตนี้เลย (ราว 15–30 นาที)\nพิมพ์ \"{word} ตอบ\" เพื่อดูคำตอบล่าสุดได้ตลอด")]
 
     # ---------- one incoming message ----------
     async def on_text(user: str, raw: str) -> list:
