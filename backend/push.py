@@ -36,6 +36,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+import moving
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
@@ -131,7 +132,7 @@ def _post(endpoint: str, body: bytes, auth: str, ttl: int, urgency: str) -> int:
 
 async def send(query: dict, title: str, body: str, url: str = "/", tag: str = "", ttl: int = 24 * 3600, urgency: str = "normal") -> dict:
     """Send one notification to every subscription matching `query`. Dead ones (404/410) are dropped."""
-    if _db is None:
+    if _db is None or await moving.is_on(_db):
         return {"sent": 0, "gone": 0}
     v = await vapid()
     payload = json.dumps({"title": title[:80], "body": body[:180], "url": url, "tag": tag}, ensure_ascii=False).encode()
@@ -414,7 +415,7 @@ def build_router(db, rate_limit, require_admin, audit, locate_house, norm_house,
         while True:
             try:
                 t = datetime.now(BKK)
-                if t.hour == 18:
+                if t.hour == 18 and not await moving.is_on(db):
                     today = t.date().isoformat()
                     mark = await db.settings.find_one({"id": "push_waste"}, {"_id": 0, "date": 1})
                     if (mark or {}).get("date") != today:

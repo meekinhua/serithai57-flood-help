@@ -14,6 +14,7 @@ import uuid
 from datetime import datetime, timezone
 
 import bson
+import moving
 from bson.codec_options import CodecOptions
 from bson.raw_bson import RawBSONDocument
 from fastapi import APIRouter, HTTPException, Request, Response
@@ -46,6 +47,17 @@ def build_router(db, rate_limit):
             out.append({"name": n, "count": await db[n].count_documents({}), "indexes": idx})
         await db.audit.insert_one({"id": str(uuid.uuid4()), "at": datetime.now(timezone.utc), "admin_id": "export", "admin_name": "export", "action": "db_export", "target": "all", "detail": f"{len(out)} collections"})
         return {"collections": out}
+
+    @router.get("/moving")
+    async def moving_state(request: Request):
+        guard(request)
+        return {"on": await moving.is_on(db), "own_server": moving.HOME}
+
+    @router.post("/moving")
+    async def moving_switch(request: Request, on: int):
+        guard(request)
+        await moving.switch(db, bool(on))
+        return {"on": await moving.is_on(db), "own_server": moving.HOME}
 
     @router.get("/{name}")
     async def page(name: str, request: Request, after: str = ""):

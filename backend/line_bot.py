@@ -41,6 +41,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import catalog
+import moving
 import push
 import repair
 from myhome import waste_days
@@ -656,7 +657,8 @@ def build_router(db, require_admin, audit, claim_media, locate_house, norm_house
         await asyncio.sleep(30)
         while True:
             try:
-                await refresh_default_menu()
+                if not await moving.is_on(db):
+                    await refresh_default_menu()
             except Exception as e:
                 await db.line_log.insert_one({"at": now(), "error": f"default menu: {type(e).__name__}: {e}"[:400]})
             await asyncio.sleep(900)  # every 15 min: a new หาย·เจอ / ตลาด photo shows up within that

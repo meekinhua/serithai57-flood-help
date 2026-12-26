@@ -35,6 +35,7 @@ import seller  # noqa: E402
 import catalog  # noqa: E402
 import digest as digest_mod  # noqa: E402
 import export  # noqa: E402
+import moving  # noqa: E402
 import briefs
 import redflag  # noqa: E402
 import services  # noqa: E402
@@ -694,6 +695,16 @@ async def flood_archive_guard(request: Request, call_next):
     return await call_next(request)
 
 
+@app.middleware("http")
+async def moving_guard(request: Request, call_next):
+    """Moving day: read only (moving.py)."""
+    if request.method not in ("GET", "HEAD", "OPTIONS") and not request.url.path.startswith("/api/export") and await moving.is_on(db):
+        from fastapi.responses import JSONResponse
+
+        return JSONResponse({"detail": moving.MESSAGE}, status_code=503, headers={"Retry-After": "600"})
+    return await call_next(request)
+
+
 app.add_middleware(CORSMiddleware, allow_origin_regex=".*", allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
 
@@ -768,7 +779,8 @@ async def startup():
         first = True
         while True:
             try:
-                await media_maintenance(first_run=first)
+                if not await moving.is_on(db):
+                    await media_maintenance(first_run=first)
             except Exception:
                 pass
             first = False
@@ -779,7 +791,8 @@ async def startup():
     async def expire_requests():  # old requests nobody asked again for: closed as expired (team.expire_stale)
         while True:
             try:
-                await team.expire_stale(db)
+                if not await moving.is_on(db):
+                    await team.expire_stale(db)
             except Exception:
                 pass
             await asyncio.sleep(1800)
