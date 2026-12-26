@@ -35,7 +35,7 @@ def build_router(db, rate_limit):
         raise HTTPException(404, "Not Found")
 
     async def names():
-        return sorted(c["name"] async for c in await db.list_collections() if c.get("type", "collection") == "collection" and not c["name"].startswith("system."))
+        return sorted([c["name"] async for c in await db.list_collections() if c.get("type", "collection") == "collection" and not c["name"].startswith("system.")])
 
     @router.get("")
     async def index(request: Request):
