@@ -34,6 +34,7 @@ import media  # noqa: E402
 import seller  # noqa: E402
 import catalog  # noqa: E402
 import digest as digest_mod  # noqa: E402
+import export  # noqa: E402
 import briefs
 import redflag  # noqa: E402
 import services  # noqa: E402
@@ -677,6 +678,7 @@ app.include_router(line_router)  # LINE OA @004forpb: หาย·เจอ by ch
 app.include_router(digest_mod.build_router(db, require_admin, audit, line_router))  # 20 Oct: 🧠 สรุปรายวัน (written by a Claude Desktop scheduled task)
 app.include_router(briefs.build_router(db, require_admin, audit))  # 21 Oct: 🔒 team-only documents at a secret link
 app.include_router(redflag.build_router(db, rate_limit, client_ip, require_admin, audit))  # 28 Oct: 🚩 neighbours warn each other
+app.include_router(export.build_router(db, rate_limit))  # 27 Dec: read-only copy of the database for the move to our own server (own key, expires)
 # Same-origin in production (ingress). Reflect the origin so the admin cookie also works cross-origin in dev.
 @app.middleware("http")
 async def flood_archive_guard(request: Request, call_next):
