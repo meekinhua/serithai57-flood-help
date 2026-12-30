@@ -94,7 +94,7 @@ export function WantStrip({ items, shelf, onPost, title }) {
         {onPost && (
           <button
             onClick={onPost}
-            className="min-h-[40px] rounded-full border-2 border-[#15201A] bg-white px-3 text-sm font-bold"
+            className="min-h-[40px] rounded-full border-2 border-[#13243A] bg-white px-3 text-sm font-bold"
           >
             + ประกาศหา
           </button>
@@ -120,11 +120,11 @@ export function WantStrip({ items, shelf, onPost, title }) {
                   {x.title}
                 </b>
                 {x.detail && (
-                  <span className="line-clamp-2 text-sm text-[#45504A]">
+                  <span className="line-clamp-2 text-sm text-[#44526A]">
                     {x.detail}
                   </span>
                 )}
-                <span className="text-sm text-[#45504A]">
+                <span className="text-sm text-[#44526A]">
                   {[x.soi && `📍 ซ.${x.soi}`, timeAgo(x.created_at)]
                     .filter(Boolean)
                     .join(" · ")}
@@ -226,7 +226,7 @@ export function WantForm({ hint = "", onDone }) {
           {cat ? (
             ""
           ) : (
-            <span className="text-sm font-normal text-[#45504A]">
+            <span className="text-sm font-normal text-[#44526A]">
               (เดาจากที่พิมพ์ · ผิดกดเปลี่ยนได้)
             </span>
           )}
@@ -234,7 +234,7 @@ export function WantForm({ hint = "", onDone }) {
         <button
           type="button"
           onClick={() => setPicking(!picking)}
-          className="flex min-h-[48px] w-full items-center gap-2 rounded-xl border-2 border-[#15201A] bg-white px-3 text-left font-bold"
+          className="flex min-h-[48px] w-full items-center gap-2 rounded-xl border-2 border-[#13243A] bg-white px-3 text-left font-bold"
         >
           <span className="text-xl">{e}</span>
           <span className="min-w-0 flex-1">{t}</span>
@@ -243,10 +243,10 @@ export function WantForm({ hint = "", onDone }) {
           </span>
         </button>
         {picking && (
-          <div className="mt-2 max-h-72 space-y-3 overflow-y-auto rounded-xl border border-[#DCE2DD] p-2">
+          <div className="mt-2 max-h-72 space-y-3 overflow-y-auto rounded-xl border border-[#DCE6EE] p-2">
             {catGroups().map((g) => (
               <div key={g.title}>
-                <p className="mb-1 text-sm font-bold text-[#45504A]">
+                <p className="mb-1 text-sm font-bold text-[#44526A]">
                   {g.title}
                 </p>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -305,7 +305,7 @@ export function WantForm({ hint = "", onDone }) {
       {err && <p className="rounded-lg bg-red-50 p-2 text-red-700">{err}</p>}
       <button
         disabled={busy}
-        className="min-h-[52px] w-full rounded-xl bg-[#1E6B47] text-lg font-bold text-white disabled:opacity-60"
+        className="min-h-[52px] w-full rounded-xl bg-[#077A55] text-lg font-bold text-white disabled:opacity-60"
       >
         {busy ? "กำลังลง…" : "📢 ประกาศหา"}
       </button>

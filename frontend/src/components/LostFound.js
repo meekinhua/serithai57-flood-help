@@ -27,7 +27,7 @@ export function shareLost(x) {
 export function LostPreview({ x, photo }) {
   const [emoji] = LOST_CATEGORIES[x.category] || ["🐾"];
   return (
-    <div className="w-[168px] overflow-hidden rounded-2xl bg-white text-left shadow-sm ring-1 ring-[#E6EBE7]">
+    <div className="w-[168px] overflow-hidden rounded-2xl bg-white text-left shadow-sm ring-1 ring-[#E6EEF4]">
       {photo ? (
         <img src={photo} alt="" className="aspect-square w-full object-cover" />
       ) : (
@@ -36,9 +36,9 @@ export function LostPreview({ x, photo }) {
         </div>
       )}
       <div className="p-2">
-        <span className={`rounded px-1.5 text-sm font-bold text-white ${x.kind === "found" ? "bg-[#1E6B47]" : "bg-[#B42318]"}`}>{x.kind === "found" ? "🙌 มีคนเจอ" : "😢 หาย"}</span>
+        <span className={`rounded px-1.5 text-sm font-bold text-white ${x.kind === "found" ? "bg-[#077A55]" : "bg-[#B42318]"}`}>{x.kind === "found" ? "🙌 มีคนเจอ" : "😢 หาย"}</span>
         <p className="mt-1 line-clamp-2 text-[15px] font-bold leading-snug">{x.title || "(ชื่อ / ลักษณะ)"}</p>
-        <p className="text-sm text-[#45504A]">{[x.soi && `ซ.${x.soi}`, "เมื่อสักครู่"].filter(Boolean).join(" · ")}</p>
+        <p className="text-sm text-[#44526A]">{[x.soi && `ซ.${x.soi}`, "เมื่อสักครู่"].filter(Boolean).join(" · ")}</p>
       </div>
     </div>
   );
@@ -55,7 +55,7 @@ export function LostBoard({ items, setItems, admin, onAdd, reunited = [], noAdd 
       {!noAdd && (
         <div className="grid grid-cols-2 gap-2">
           {Object.entries(LOST_KINDS).map(([k, v]) => (
-            <button key={k} onClick={() => onAdd(k)} className={`min-h-[56px] rounded-xl px-2 font-bold ${k === "lost" ? "bg-[#B42318] text-white" : "border-2 border-[#15201A] bg-white"}`}>
+            <button key={k} onClick={() => onAdd(k)} className={`min-h-[56px] rounded-xl px-2 font-bold ${k === "lost" ? "bg-[#B42318] text-white" : "border-2 border-[#13243A] bg-white"}`}>
               {v.emoji} {v.verb}
             </button>
           ))}
@@ -93,7 +93,7 @@ export function LostBoard({ items, setItems, admin, onAdd, reunited = [], noAdd 
       </ul>
       {reunited.length > 0 && (
         <section className="space-y-2">
-          <p className="text-[15px] font-bold text-[#154D33]">🎉 ได้คืนแล้ว (7 วันล่าสุด) · ขอบคุณทุกคนที่ช่วยดู</p>
+          <p className="text-[15px] font-bold text-[#075C43]">🎉 ได้คืนแล้ว (7 วันล่าสุด) · ขอบคุณทุกคนที่ช่วยดู</p>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {reunited.map((x) => (
               <LostCard key={x.id} item={x} editKey={keys[x.id]} admin={admin} onChanged={() => {}} onDeleted={() => {}} />
@@ -180,11 +180,11 @@ function LostCard({ item: x, editKey, admin, onChanged, onDeleted }) {
           📤 ส่งต่อในกลุ่ม LINE
         </button>
         {phone ? (
-          <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#1E6B47] text-lg font-bold text-white">
+          <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#077A55] text-lg font-bold text-white">
             📞 {phone}
           </a>
         ) : (
-          <button onClick={() => run(async () => setPhone((await api(`/lost/${x.id}/contact`)).phone))} className="min-h-[48px] w-full rounded-xl bg-[#1E6B47] font-bold text-white">
+          <button onClick={() => run(async () => setPhone((await api(`/lost/${x.id}/contact`)).phone))} className="min-h-[48px] w-full rounded-xl bg-[#077A55] font-bold text-white">
             {x.kind === "lost" ? "📞 ฉันเจอ · ติดต่อเจ้าของ" : "📞 ของฉันเอง · ติดต่อคนเจอ"}
           </button>
         )}
@@ -210,7 +210,7 @@ function LostCard({ item: x, editKey, admin, onChanged, onDeleted }) {
                     setSeen(null);
                   })
                 }
-                className="min-h-[44px] rounded-lg bg-[#1E6B47] font-bold text-white"
+                className="min-h-[44px] rounded-lg bg-[#077A55] font-bold text-white"
               >
                 ส่ง
               </button>
@@ -375,13 +375,13 @@ export function LostForm({ kind: initialKind = "lost", onDone }) {
       <div>
         <p className={label}>{lost ? "หายตรงไหน" : "เจอตรงไหน"} · ปักหมุดแล้วขึ้นบนแผนที่หมู่บ้าน</p>
         {!pinOpen ? (
-          <button type="button" onClick={() => setPinOpen(true)} className="min-h-[52px] w-full rounded-xl border-2 border-[#15201A] bg-white text-base font-bold">
+          <button type="button" onClick={() => setPinOpen(true)} className="min-h-[52px] w-full rounded-xl border-2 border-[#13243A] bg-white text-base font-bold">
             🗺️ ปักหมุดบนแผนที่ (แนะนำ)
           </button>
         ) : (
           <div className="anim-in">
             <LocationPicker value={loc} onChange={setLoc} onTouched={() => setPinned(true)} />
-            <p className={`mt-1 text-sm font-bold ${pinned ? "text-[#1E6B47]" : "text-[#7A4104]"}`}>
+            <p className={`mt-1 text-sm font-bold ${pinned ? "text-[#077A55]" : "text-[#7A4104]"}`}>
               {pinned ? `✓ หมุดอยู่ตรงนี้${form.soi ? ` · ซ.${form.soi}` : ""} · ลากแผนที่ปรับได้` : "ลากแผนที่ให้หมุด 📍 ชี้ตรงจุด"}
             </p>
           </div>
@@ -424,13 +424,13 @@ export function LostForm({ kind: initialKind = "lost", onDone }) {
           <input id="lost-phone" required type="tel" inputMode="tel" maxLength={40} value={form.phone} onChange={(e) => set({ phone: e.target.value })} className={input} />
         </div>
       </div>
-      <div className="rounded-2xl bg-[#F2F4F1] p-3">
-        <p className="mb-2 text-sm font-bold text-[#45504A]">👀 ตัวอย่างที่เพื่อนบ้านจะเห็น{["dog", "cat", "pet"].includes(form.category) ? " (บนหน้าแรกของทุกคน)" : ""}</p>
+      <div className="rounded-2xl bg-[#F3F9FD] p-3">
+        <p className="mb-2 text-sm font-bold text-[#44526A]">👀 ตัวอย่างที่เพื่อนบ้านจะเห็น{["dog", "cat", "pet"].includes(form.category) ? " (บนหน้าแรกของทุกคน)" : ""}</p>
         <LostPreview x={form} photo={media.find((m) => m.preview)?.preview} />
       </div>
       <p className="text-sm text-neutral-500">เบอร์แสดงเมื่อมีคนกดติดต่อทีละรายการ · ได้คืนแล้วกด “ได้คืนแล้ว” จากเครื่องนี้</p>
       {err && <p className="rounded-lg bg-red-50 p-3 text-red-700">{err}</p>}
-      <button disabled={busy || attached.busy} className="min-h-[52px] w-full rounded-xl bg-[#1E6B47] text-lg font-semibold text-white disabled:opacity-60">
+      <button disabled={busy || attached.busy} className="min-h-[52px] w-full rounded-xl bg-[#077A55] text-lg font-semibold text-white disabled:opacity-60">
         {busy ? "กำลังส่ง…" : attached.busy ? "รอรูปอัปโหลด…" : lost ? "😢 ลงประกาศตามหา" : "🙌 ลงประกาศว่าเจอ"}
       </button>
     </form>
@@ -494,12 +494,12 @@ export function PetAlert({ items, reunited = [], onOpen }) {
   return (
     <div className="mb-3 space-y-2">
       {home.map((x) => (
-        <div key={x.id} className="anim-in flex items-center gap-2 rounded-2xl bg-[#E4F0E9] px-3 py-2">
+        <div key={x.id} className="anim-in flex items-center gap-2 rounded-2xl bg-[#DDF6EA] px-3 py-2">
           {thumb(x, "h-10 w-10 shrink-0 rounded-full text-xl")}
           <button onClick={() => onOpen(x.id)} className="min-w-0 flex-1 text-left text-[15px] leading-snug">
-            🎉 <b>เจอแล้ว!</b> {x.title} กลับบ้านแล้ว · ขอบคุณทุกคนที่ช่วยดู <span className="text-[#45504A]">›</span>
+            🎉 <b>เจอแล้ว!</b> {x.title} กลับบ้านแล้ว · ขอบคุณทุกคนที่ช่วยดู <span className="text-[#44526A]">›</span>
           </button>
-          <button onClick={() => hide([`r${x.id}`])} aria-label="ปิด" className="min-h-[40px] min-w-[40px] shrink-0 text-[#45504A]">
+          <button onClick={() => hide([`r${x.id}`])} aria-label="ปิด" className="min-h-[40px] min-w-[40px] shrink-0 text-[#44526A]">
             ✕
           </button>
         </div>
@@ -508,7 +508,7 @@ export function PetAlert({ items, reunited = [], onOpen }) {
         <section className="anim-hop rounded-[20px] border-2 border-[#E0A100] bg-[#FFF8E1] p-3" aria-label="สัตว์เลี้ยงหาย">
           <div className="flex items-center gap-2">
             <p className="min-w-0 flex-1 text-lg font-bold leading-tight">🐾 ช่วยกันดู · สัตว์เลี้ยงหาย {big.length} ตัว</p>
-            <button onClick={() => hide(big.map((x) => x.id))} className="min-h-[40px] shrink-0 text-sm font-bold text-[#45504A] underline">
+            <button onClick={() => hide(big.map((x) => x.id))} className="min-h-[40px] shrink-0 text-sm font-bold text-[#44526A] underline">
               ซ่อน
             </button>
           </div>
@@ -518,9 +518,9 @@ export function PetAlert({ items, reunited = [], onOpen }) {
                 {thumb(x, "aspect-square w-full text-6xl")}
                 <div className="p-2">
                   <span className="rounded bg-[#B42318] px-1.5 text-sm font-bold text-white">😢 หาย</span>
-                  {near(x) ? <span className="ml-1 rounded bg-[#15201A] px-1.5 text-sm font-bold text-white">ใกล้บ้านคุณ</span> : null}
+                  {near(x) ? <span className="ml-1 rounded bg-[#13243A] px-1.5 text-sm font-bold text-white">ใกล้บ้านคุณ</span> : null}
                   <p className="mt-1 line-clamp-2 text-[15px] font-bold leading-snug">{x.title}</p>
-                  <p className="text-sm text-[#45504A]">{[x.soi && `ซ.${x.soi}`, timeAgo(x.created_at)].filter(Boolean).join(" · ")}</p>
+                  <p className="text-sm text-[#44526A]">{[x.soi && `ซ.${x.soi}`, timeAgo(x.created_at)].filter(Boolean).join(" · ")}</p>
                 </div>
               </button>
             ))}
@@ -546,9 +546,9 @@ export function PetAlert({ items, reunited = [], onOpen }) {
                 .map((x) => `${x.title.slice(0, 18)}${x.soi ? ` ซ.${x.soi}` : ""}`)
                 .join(" · ")}
             </span>
-            <span className="shrink-0 text-[#45504A]">›</span>
+            <span className="shrink-0 text-[#44526A]">›</span>
           </button>
-          <button onClick={() => hide(slim.map((x) => x.id))} aria-label="ซ่อน" className="min-h-[40px] min-w-[36px] shrink-0 text-[#45504A]">
+          <button onClick={() => hide(slim.map((x) => x.id))} aria-label="ซ่อน" className="min-h-[40px] min-w-[36px] shrink-0 text-[#44526A]">
             ✕
           </button>
         </div>
@@ -573,10 +573,10 @@ export function LostHero({ items, reunited = [], onOpen, onAll, onAdd, onPets, n
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-bold leading-tight">หาย · เจอ ในหมู่บ้าน</h2>
-          <p className="text-sm text-[#45504A]">
+          <p className="text-sm text-[#44526A]">
             {nLost ? <b className="text-[#B42318]">ตามหาอยู่ {nLost}</b> : "ตอนนี้ไม่มีใครตามหา"}
             {nFound ? ` · มีคนเจอ รอเจ้าของ ${nFound}` : ""}
-            {reunited.length ? <b className="text-[#1E6B47]"> · กลับบ้านแล้ว {reunited.length} 🎉</b> : null}
+            {reunited.length ? <b className="text-[#077A55]"> · กลับบ้านแล้ว {reunited.length} 🎉</b> : null}
           </p>
         </div>
         <button onClick={onAll} className="min-h-[44px] shrink-0 text-[15px] font-bold text-[#B42318]">
@@ -599,12 +599,12 @@ export function LostHero({ items, reunited = [], onOpen, onAll, onAdd, onPets, n
         <button onClick={() => onAdd("lost")} className="min-h-[52px] rounded-xl bg-[#B42318] px-2 text-[15px] font-bold text-white">
           😢 ของ/สัตว์หาย
         </button>
-        <button onClick={() => onAdd("found")} className="min-h-[52px] rounded-xl border-2 border-[#1E6B47] bg-white px-2 text-[15px] font-bold text-[#1E6B47]">
+        <button onClick={() => onAdd("found")} className="min-h-[52px] rounded-xl border-2 border-[#077A55] bg-white px-2 text-[15px] font-bold text-[#077A55]">
           🙌 เจอ หาเจ้าของ
         </button>
       </div>
       {onPets && !noAdd && !load("petsHave", false) && (
-        <button onClick={onPets} className="mt-2 flex min-h-[52px] w-full items-center gap-2.5 rounded-xl bg-[#F7F8F6] px-3 text-left">
+        <button onClick={onPets} className="mt-2 flex min-h-[52px] w-full items-center gap-2.5 rounded-xl bg-[#F7FBFE] px-3 text-left">
           <span className="text-2xl" aria-hidden="true">
             🐶
           </span>

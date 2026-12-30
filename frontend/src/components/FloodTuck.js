@@ -41,7 +41,7 @@ function DryScene({ onDone }) {
         <defs>
           <linearGradient id="dry-sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={phase >= 2 ? "#CFE8F7" : "#AFC4D1"} style={{ transition: "stop-color 1.4s" }} />
-            <stop offset="1" stopColor="#F2F4F1" />
+            <stop offset="1" stopColor="#F3F9FD" />
           </linearGradient>
         </defs>
         <rect width="320" height="120" fill="url(#dry-sky)" />
@@ -64,10 +64,10 @@ function DryScene({ onDone }) {
           ))}
         </g>
         {/* house */}
-        <g fill="#15201A">
+        <g fill="#13243A">
           <path d="M96 70 L126 46 L156 70 Z" />
           <rect x="102" y="70" width="48" height="36" />
-          <rect x="120" y="84" width="12" height="22" fill="#F2F4F1" />
+          <rect x="120" y="84" width="12" height="22" fill="#F3F9FD" />
         </g>
         <rect x="0" y="104" width="320" height="16" fill="#C9B79C" />
         {/* water */}
@@ -79,7 +79,7 @@ function DryScene({ onDone }) {
       </svg>
       <div className="px-3 py-2.5" style={{ opacity: phase >= 2 ? 1 : 0, transform: `translateY(${phase >= 2 ? 0 : 8}px)`, transition: "all .5s" }}>
         <b className="block text-base">☀️ น้ำแห้งแล้ว</b>
-        <span className="block text-sm text-[#45504A]">เครื่องมือน้ำท่วม (ระดับน้ำ แจ้งน้ำ คลอง รูรั่ว) เก็บไว้ตรงนี้ก่อนนะ · กดเปิดได้ทุกเมื่อ</span>
+        <span className="block text-sm text-[#44526A]">เครื่องมือน้ำท่วม (ระดับน้ำ แจ้งน้ำ คลอง รูรั่ว) เก็บไว้ตรงนี้ก่อนนะ · กดเปิดได้ทุกเมื่อ</span>
       </div>
     </div>
   );
@@ -90,7 +90,7 @@ export default function FloodTuck({ on, setOn, className = "" }) {
   const [hop, setHop] = useState(false);
   if (on)
     return (
-      <button onClick={() => setOn(false)} className={`min-h-[40px] text-sm font-bold text-[#45504A] underline ${className}`}>
+      <button onClick={() => setOn(false)} className={`min-h-[40px] text-sm font-bold text-[#44526A] underline ${className}`}>
         ☀️ น้ำแห้งแล้ว · ซ่อนเครื่องมือน้ำท่วม
       </button>
     );

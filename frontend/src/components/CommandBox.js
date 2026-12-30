@@ -130,11 +130,11 @@ export default function CommandBox() {
     .slice(0, 8);
   const lastUpdate = items.find((x) => x.kind === "update");
   return (
-    <section className="space-y-3 rounded-2xl border-2 border-[#15201A] bg-[#F7F8F6] p-3">
+    <section className="space-y-3 rounded-2xl border-2 border-[#13243A] bg-[#F7FBFE] p-3">
       <div className="flex items-center gap-2">
         <h3 className="min-w-0 flex-1 text-lg font-bold">🖥️ สั่ง serithai57</h3>
         <span
-          className={`rounded-full px-2.5 py-1 text-xs font-bold ${st?.online ? "bg-[#E7F4EC] text-[#17603E]" : "bg-[#EEF0EE] text-[#45504A]"}`}
+          className={`rounded-full px-2.5 py-1 text-xs font-bold ${st?.online ? "bg-[#E7F4EC] text-[#17603E]" : "bg-[#ECF2F7] text-[#44526A]"}`}
         >
           {st?.online
             ? "● คอมแอดพร้อม · เช็กทุก 15 นาที"
@@ -144,7 +144,7 @@ export default function CommandBox() {
       <button
         disabled={busy}
         onClick={() => send("update")}
-        className="flex min-h-[56px] w-full flex-col items-center justify-center rounded-xl bg-[#1E6B47] py-1.5 text-[16px] font-bold text-white disabled:opacity-50"
+        className="flex min-h-[56px] w-full flex-col items-center justify-center rounded-xl bg-[#077A55] py-1.5 text-[16px] font-bold text-white disabled:opacity-50"
       >
         🔄 อัปเดตแหล่งข้อมูลทั้งหมด
         <span className="text-xs font-semibold text-white/80">
@@ -152,7 +152,7 @@ export default function CommandBox() {
         </span>
       </button>
       {lastUpdate && (
-        <p className="-mt-1 px-1 text-xs text-[#45504A]">
+        <p className="-mt-1 px-1 text-xs text-[#44526A]">
           ล่าสุด: {STATUS[lastUpdate.status]?.[0]} ·{" "}
           {new Date(lastUpdate.created_at).toLocaleString("th-TH")}
         </p>
@@ -163,14 +163,14 @@ export default function CommandBox() {
           onChange={(e) => setText(e.target.value)}
           rows={3}
           placeholder="สั่งได้เหมือนคุยในแชท เช่น “สรุป inbox วันนี้” · “ร่างโพสต์เรื่องรถขยะ” · “ปิดประกาศลูกแมว”"
-          className="w-full rounded-xl border-2 border-[#C9D1CB] bg-white p-2.5 text-[15px] leading-snug"
+          className="w-full rounded-xl border-2 border-[#C8D5E0] bg-white p-2.5 text-[15px] leading-snug"
           aria-label="คำสั่งถึง serithai57"
         />
         <div className="flex gap-2">
           <button
             disabled={busy || !text.trim()}
             onClick={() => send("ask")}
-            className="min-h-[48px] flex-1 rounded-xl bg-[#15201A] font-bold text-white disabled:opacity-40"
+            className="min-h-[48px] flex-1 rounded-xl bg-[#13243A] font-bold text-white disabled:opacity-40"
           >
             ส่งคำสั่ง
           </button>
@@ -179,12 +179,12 @@ export default function CommandBox() {
               setThread(rid());
               notify("เริ่มเรื่องใหม่");
             }}
-            className="min-h-[48px] rounded-xl border-2 border-[#C9D1CB] bg-white px-3 text-sm font-semibold"
+            className="min-h-[48px] rounded-xl border-2 border-[#C8D5E0] bg-white px-3 text-sm font-semibold"
           >
             เรื่องใหม่
           </button>
         </div>
-        <p className="px-1 text-xs text-[#45504A]">
+        <p className="px-1 text-xs text-[#44526A]">
           งานที่ส่งออกไปข้างนอก (โพสต์ ส่งข้อความ deploy ลบ) Claude
           จะเตรียมไว้แล้วถามก่อน — พิมพ์ “ยืนยัน” ในเรื่องเดิมถึงจะทำ
         </p>
@@ -196,7 +196,7 @@ export default function CommandBox() {
             return (
               <div
                 key={x.id}
-                className="space-y-1.5 rounded-xl border border-[#DCE2DD] bg-[#FBFCFB] p-2.5"
+                className="space-y-1.5 rounded-xl border border-[#DCE6EE] bg-[#FBFCFB] p-2.5"
               >
                 <div className="flex items-start gap-2">
                   <p className="min-w-0 flex-1 text-[15px] font-semibold">
@@ -213,7 +213,7 @@ export default function CommandBox() {
                   </span>
                 </div>
                 <Answer text={x.result} />
-                <p className="text-xs text-[#45504A]">
+                <p className="text-xs text-[#44526A]">
                   {new Date(x.created_at).toLocaleString("th-TH")}
                 </p>
               </div>

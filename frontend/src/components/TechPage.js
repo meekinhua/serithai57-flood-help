@@ -114,7 +114,7 @@ function SignupReport({ all, list, teamLabel, seg, onSeg }) {
       {open && (
         <div className="mt-2 space-y-1.5">
           <div className="grid grid-cols-2 gap-1.5 text-center">
-            <div className="rounded-xl bg-[#E4F0E9] p-2">
+            <div className="rounded-xl bg-[#DDF6EA] p-2">
               <b className="block text-2xl">{armyAll}</b>
               <span className="text-xs">🪖 ทีมทหาร (รวมขอทั้ง 2 ทีม)</span>
             </div>

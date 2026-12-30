@@ -418,15 +418,15 @@ export default function MapView({
       const soon = p.state === "soon";
       const badge =
         p.state === "on" && p.times
-          ? `<span style="color:#1E6B47;font-weight:700">● กำลังมีตอนนี้${p.when ? ` · ${p.when}` : ""}</span>`
+          ? `<span style="color:#077A55;font-weight:700">● กำลังมีตอนนี้${p.when ? ` · ${p.when}` : ""}</span>`
           : soon
             ? `<span style="color:#B45F06;font-weight:700">⏰ อีก ${p.starts_in} นาที · ${p.when}</span>`
             : p.times
-              ? `<span style="color:#5A665F">ครั้งต่อไป ${p.when}</span>`
+              ? `<span style="color:#586780">ครั้งต่อไป ${p.when}</span>`
               : "";
       const esc = (t) => String(t || "").replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c]);
       const html = `<div style="min-width:180px;max-width:260px"><b style="font-size:15px">${p.emoji} ${esc(p.name)}</b>${badge ? `<div style="margin-top:2px">${badge}</div>` : ""}${
-        p.times ? `<div style="font-size:13px;color:#45504A">⏰ ${esc(p.times)}</div>` : ""
+        p.times ? `<div style="font-size:13px;color:#44526A">⏰ ${esc(p.times)}</div>` : ""
       }${p.detail ? `<div style="margin-top:4px;font-size:14px;white-space:pre-line">${esc(p.detail)}</div>` : ""}${p.phone ? `<div style="margin-top:4px"><a href="tel:${esc(p.phone)}">📞 ${esc(p.phone)}</a></div>` : ""}${
         /^https?:\/\//.test(p.link || "") ? `<div><a href="${esc(p.link)}" target="_blank" rel="noreferrer">🔗 เปิดลิงก์</a></div>` : ""
       }</div>`;
@@ -519,7 +519,7 @@ export default function MapView({
             save("showLots", !showLots);
           }}
           aria-pressed={showLots}
-          className={`absolute left-[54px] top-[60px] z-[600] min-h-[36px] rounded-full border px-2.5 text-sm font-bold shadow ${showLots ? "border-[#15201A] bg-[#15201A] text-white" : "border-[#D5DBD6] bg-white/95"}`}
+          className={`absolute left-[54px] top-[60px] z-[600] min-h-[36px] rounded-full border px-2.5 text-sm font-bold shadow ${showLots ? "border-[#13243A] bg-[#13243A] text-white" : "border-[#D6E0E9] bg-white/95"}`}
         >
           ▦ เส้นแปลง {showLots ? "✓" : ""}
         </button>

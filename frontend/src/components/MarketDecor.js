@@ -116,7 +116,7 @@ export function MarketBanner({ sub }) {
           {[2, 3, 4, 5, 6, 7, 8, 9].map((i) => {
             const x = 160 + i * 20;
             const y = 31 + Math.sin((i / 9) * Math.PI) * 9;
-            const c = ["#E8913A", "#1E6B47", "#F2C14E", "#3C6FC4"][i % 4];
+            const c = ["#E8913A", "#077A55", "#F2C14E", "#3C6FC4"][i % 4];
             return (
               <path
                 key={i}
@@ -140,7 +140,7 @@ export function MarketBanner({ sub }) {
             w={50}
             h={62}
             wall="#E9F1E6"
-            roof="#1E6B47"
+            roof="#077A55"
             door="#2F5DA8"
           />
           <House
@@ -166,7 +166,7 @@ export function MarketBanner({ sub }) {
               width="36"
               height="14"
               rx="3"
-              fill="#1E6B47"
+              fill="#077A55"
             />
             <rect x="220" y="103" width="12" height="4" rx="2" fill="#F2C14E" />
             <circle cx="222" cy="116" r="4" fill="#3A3A3A" />
@@ -198,7 +198,7 @@ export function MarketBanner({ sub }) {
         <rect width="360" height="112" fill="url(#mkFade)" />
       </svg>
       <div className="relative max-w-[60%] p-4 pr-0">
-        <h2 className="text-[26px] font-extrabold leading-tight text-[#15201A]">
+        <h2 className="text-[26px] font-extrabold leading-tight text-[#13243A]">
           ตลาดเพื่อนบ้าน
         </h2>
         <p className="mt-1 text-[14px] font-semibold leading-snug text-[#5C4A1E]">
@@ -222,7 +222,7 @@ export function Awning() {
         <path
           key={i}
           d={`M${i * 10} 0 H${i * 10 + 10} V5 Q${i * 10 + 5} 10 ${i * 10} 5 Z`}
-          fill={i % 2 ? "#FFFFFF" : "#1E6B47"}
+          fill={i % 2 ? "#FFFFFF" : "#077A55"}
         />
       ))}
     </svg>

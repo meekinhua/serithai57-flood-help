@@ -55,7 +55,7 @@ export function ServiceStrip({ services, paidNeeds, onOpen, onAdd }) {
         </h2>
         <button
           onClick={onAdd}
-          className="min-h-[44px] rounded-lg bg-[#1E6B47] px-3 font-semibold text-white active:bg-[#154D33]"
+          className="min-h-[44px] rounded-lg bg-[#077A55] px-3 font-semibold text-white active:bg-[#075C43]"
         >
           ➕ ลงชื่อรับงาน
         </button>
@@ -227,7 +227,7 @@ function ServiceCard({ s, admin, onChanged, onDeleted, repair }) {
       <div className="mt-2 grid grid-cols-1 gap-2 min-[400px]:grid-cols-2">
         <a
           href={telHref(s.phone)}
-          className="flex min-h-[52px] items-center justify-center rounded-xl bg-[#1E6B47] px-3 text-lg font-bold text-white active:bg-[#154D33]"
+          className="flex min-h-[52px] items-center justify-center rounded-xl bg-[#077A55] px-3 text-lg font-bold text-white active:bg-[#075C43]"
         >
           📞 {s.phone}
         </a>
@@ -691,7 +691,7 @@ export function ServiceForm({
             type="checkbox"
             checked={self}
             onChange={(e) => setSelf(e.target.checked)}
-            className="h-5 w-5 accent-[#1E6B47]"
+            className="h-5 w-5 accent-[#077A55]"
           />
           ฉันเป็นช่างเอง / เจ้าของร้าน
         </label>
@@ -723,7 +723,7 @@ export function ServiceForm({
       <button
         type="submit"
         disabled={busy}
-        className="min-h-[52px] w-full rounded-xl bg-[#1E6B47] text-lg font-semibold text-white disabled:opacity-60"
+        className="min-h-[52px] w-full rounded-xl bg-[#077A55] text-lg font-semibold text-white disabled:opacity-60"
       >
         {busy
           ? "กำลังส่ง…"
@@ -824,7 +824,7 @@ function Reviews({ s, onChanged }) {
             >
               ยกเลิก
             </button>
-            <button className="min-h-[44px] rounded-lg bg-[#1E6B47] font-bold text-white">
+            <button className="min-h-[44px] rounded-lg bg-[#077A55] font-bold text-white">
               ส่ง
             </button>
           </div>

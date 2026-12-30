@@ -16,7 +16,7 @@ export default function BuildingEdit() {
           ["3d", "🏙️ 3D · รูปอาคาร + จำนวนชั้น"],
           ["2d", "📍 2D · จุดหลังคา (แบบเดิม)"],
         ].map(([k, t]) => (
-          <button key={k} onClick={() => setView(k)} className={`min-h-[44px] rounded-lg text-sm font-semibold ${view === k ? "bg-[#15201A] text-white" : "text-neutral-600"}`}>
+          <button key={k} onClick={() => setView(k)} className={`min-h-[44px] rounded-lg text-sm font-semibold ${view === k ? "bg-[#13243A] text-white" : "text-neutral-600"}`}>
             {t}
           </button>
         ))}
@@ -111,12 +111,12 @@ function RoofPoints() {
           className: "",
           iconSize: null,
           iconAnchor: [14, 22],
-          html: `<div style="font:700 11px sans-serif;color:#15201A;background:rgba(255,255,255,.85);border-radius:4px;padding:0 3px">${h.house.replace(/^4\//, "")}</div>`,
+          html: `<div style="font:700 11px sans-serif;color:#13243A;background:rgba(255,255,255,.85);border-radius:4px;padding:0 3px">${h.house.replace(/^4\//, "")}</div>`,
         }),
       }).addTo(g);
     }
     for (const [lat, lng, id, added] of d.roofs) {
-      L.circleMarker([lat, lng], { radius: 8, color: "#fff", weight: 2, fillColor: added ? "#1E6B47" : "#6B7280", fillOpacity: 0.95 })
+      L.circleMarker([lat, lng], { radius: 8, color: "#fff", weight: 2, fillColor: added ? "#077A55" : "#6B7280", fillOpacity: 0.95 })
         .bindTooltip(added ? "อาคารที่เพิ่มเอง · แตะในโหมดลบเพื่อเอาออก" : "อาคารจาก OpenStreetMap")
         .on("click", (e) => {
           L.DomEvent.stopPropagation(e);

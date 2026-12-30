@@ -13,9 +13,9 @@ const KINDS = [
   ["route", "〰️ เส้นทาง", "พระบิณฑบาต เส้นทางเดิน · แตะไล่ตามทาง"],
 ];
 const EMOJI = ["📍", "🍜", "☕", "🛒", "🎾", "🏸", "⚽", "🌳", "🙏", "🎉", "🏥", "🅿️", "🚛", "💧", "📢", "🏫"];
-const COLORS = ["#1E6B47", "#2563EB", "#D97706", "#B42318", "#7C3AED", "#0E7490", "#15201A"];
+const COLORS = ["#077A55", "#2563EB", "#D97706", "#B42318", "#7C3AED", "#0E7490", "#13243A"];
 const DAYS = ["จ", "อ", "พ", "พฤ", "ศ", "ส", "อา"];
-const BLANK = { kind: "pin", name: "", emoji: "📍", detail: "", color: "#1E6B47", geometry: [], slots: [], show: "always", notice: 30, phone: "", link: "", on: true };
+const BLANK = { kind: "pin", name: "", emoji: "📍", detail: "", color: "#077A55", geometry: [], slots: [], show: "always", notice: 30, phone: "", link: "", on: true };
 const STATE = { on: ["🟢 กำลังมีตอนนี้", "text-green-800"], soon: ["🟡 ใกล้เริ่ม", "text-amber-700"], off: ["⚪ ยังไม่ถึงเวลา", "text-neutral-500"] };
 
 export default function PlacesAdmin() {

@@ -25,7 +25,7 @@ export function TagsField({ tags, onChange }) {
             key={t}
             onClick={() => toggle(t)}
             aria-pressed={tags.includes(t)}
-            className={`min-h-[40px] rounded-full px-3 text-sm ${tags.includes(t) ? "bg-[#1E6B47] font-bold text-white" : "border border-[#C9D1CB] bg-white"}`}
+            className={`min-h-[40px] rounded-full px-3 text-sm ${tags.includes(t) ? "bg-[#077A55] font-bold text-white" : "border border-[#C8D5E0] bg-white"}`}
           >
             {tags.includes(t) ? "✓ " : ""}
             {t}
@@ -47,7 +47,7 @@ export function TagsField({ tags, onChange }) {
             className={field}
             placeholder="พิมพ์จุดเด่นเอง เช่น ใช้เนยแท้"
           />
-          <button type="button" onClick={add} className="min-h-[44px] shrink-0 rounded-lg border-2 border-[#15201A] px-3 font-semibold">
+          <button type="button" onClick={add} className="min-h-[44px] shrink-0 rounded-lg border-2 border-[#13243A] px-3 font-semibold">
             + เพิ่ม
           </button>
         </div>
@@ -76,7 +76,7 @@ export function OptionsField({ options, onChange }) {
         ))}
       </div>
       {options.length < 12 && (
-        <button type="button" onClick={() => onChange([...options, { name: "", price: "" }])} className="mt-1.5 min-h-[44px] w-full rounded-lg border-2 border-dashed border-[#1E6B47] font-semibold text-[#1E6B47]">
+        <button type="button" onClick={() => onChange([...options, { name: "", price: "" }])} className="mt-1.5 min-h-[44px] w-full rounded-lg border-2 border-dashed border-[#077A55] font-semibold text-[#077A55]">
           + เพิ่มเมนู / ขนาด
         </button>
       )}

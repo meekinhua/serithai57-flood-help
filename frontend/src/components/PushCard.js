@@ -12,11 +12,11 @@ function Topics({ topics, setTopics }) {
         const head = i === 0 ? "เรื่องหลัก (แนะนำ)" : !main && TOPICS[i - 1][4] ? "เลือกเพิ่มได้" : "";
         return (
           <div key={k}>
-            {head && <p className="px-1 pb-1 pt-1.5 text-sm font-bold text-[#45504A]">{head}</p>}
+            {head && <p className="px-1 pb-1 pt-1.5 text-sm font-bold text-[#44526A]">{head}</p>}
             <button
               onClick={() => setTopics(on ? topics.filter((x) => x !== k) : [...topics, k])}
               aria-pressed={on}
-              className={`flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border px-3 text-left ${on ? "border-[#1E6B47] bg-[#E4F0E9]" : "border-[#D5DBD6] bg-white"}`}
+              className={`flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border px-3 text-left ${on ? "border-[#077A55] bg-[#DDF6EA]" : "border-[#D6E0E9] bg-white"}`}
             >
               <span className="text-lg" aria-hidden="true">
                 {on ? "☑" : "☐"}
@@ -25,7 +25,7 @@ function Topics({ topics, setTopics }) {
                 <b className="block text-[15px]">
                   {icon} {name}
                 </b>
-                <span className="block text-sm text-[#45504A]">{sub}</span>
+                <span className="block text-sm text-[#44526A]">{sub}</span>
               </span>
             </button>
           </div>
@@ -102,12 +102,12 @@ export default function PushCard({ house }) {
               .map((t) => t[2])
               .join(" · ")}
           </span>
-          <span className="shrink-0 text-sm font-bold text-[#1E6B47]">{open ? "หุบ ▴" : "ตั้งค่า"}</span>
+          <span className="shrink-0 text-sm font-bold text-[#077A55]">{open ? "หุบ ▴" : "ตั้งค่า"}</span>
         </button>
         {open && (
           <div className="anim-in mt-2 space-y-2 px-1 pb-1">
             <Topics topics={topics} setTopics={setTopics} />
-            <button onClick={saveTopics} disabled={busy} className="min-h-[50px] w-full rounded-xl bg-[#1E6B47] text-base font-bold text-white disabled:opacity-50">
+            <button onClick={saveTopics} disabled={busy} className="min-h-[50px] w-full rounded-xl bg-[#077A55] text-base font-bold text-white disabled:opacity-50">
               บันทึก
             </button>
             <div className="flex justify-between">
@@ -117,7 +117,7 @@ export default function PushCard({ house }) {
                     .then(() => notify("ส่งแล้ว · ดูที่แถบแจ้งเตือนของมือถือ"))
                     .catch((e) => notify(e.message))
                 }
-                className="min-h-[44px] text-sm font-bold text-[#1E6B47] underline"
+                className="min-h-[44px] text-sm font-bold text-[#077A55] underline"
               >
                 ลองส่งแจ้งเตือน
               </button>
@@ -127,7 +127,7 @@ export default function PushCard({ house }) {
                   setSt("off");
                   notify("ปิดแจ้งเตือนแล้ว");
                 }}
-                className="min-h-[44px] text-sm text-[#45504A] underline"
+                className="min-h-[44px] text-sm text-[#44526A] underline"
               >
                 ปิดแจ้งเตือนทั้งหมด
               </button>
@@ -146,7 +146,7 @@ export default function PushCard({ house }) {
         <span className="min-w-0 flex-1 truncate">
           <b>แจ้งเตือนเข้ามือถือ</b> · ปิดอยู่
         </span>
-        <span className="shrink-0 font-bold text-[#1E6B47]">เปิด ▾</span>
+        <span className="shrink-0 font-bold text-[#077A55]">เปิด ▾</span>
       </button>
     );
   const rest = () => {
@@ -172,7 +172,7 @@ export default function PushCard({ house }) {
           </li>
           <li>เปิดจากไอคอนเสรีไทย 57 แล้วกดเปิดแจ้งเตือนตรงนี้</li>
         </ol>
-        <button onClick={rest} className="mt-1 min-h-[44px] text-sm text-[#45504A] underline">
+        <button onClick={rest} className="mt-1 min-h-[44px] text-sm text-[#44526A] underline">
           ไว้ทีหลัง
         </button>
       </div>
@@ -181,11 +181,11 @@ export default function PushCard({ house }) {
   if (st === "denied")
     return (
       <div id="myhome-push" className="card mt-2 flex items-center gap-2.5 p-2 pr-3 text-sm">
-        <span className="ic ic-sm bg-[#F2F4F1]" aria-hidden="true">
+        <span className="ic ic-sm bg-[#F3F9FD]" aria-hidden="true">
           🔕
         </span>
         <span className="min-w-0 flex-1 leading-snug">เบราว์เซอร์บล็อกแจ้งเตือนเว็บนี้ไว้ · เปิดได้ที่ 🔒 ข้างช่องที่อยู่เว็บ → การแจ้งเตือน → อนุญาต</span>
-        <button onClick={rest} className="min-h-[44px] shrink-0 text-[#45504A] underline">
+        <button onClick={rest} className="min-h-[44px] shrink-0 text-[#44526A] underline">
           ปิด
         </button>
       </div>
@@ -199,7 +199,7 @@ export default function PushCard({ house }) {
         </span>
         <div className="min-w-0 flex-1">
           <b className="block text-base leading-snug">ให้มือถือเตือนเรื่องบ้าน {house}</b>
-          <span className="block text-sm text-[#45504A]">รถขยะพรุ่งนี้ · ของหาย·เจอ หมาแมว กระเป๋าตัง มือถือ · ประกาศสำคัญ</span>
+          <span className="block text-sm text-[#44526A]">รถขยะพรุ่งนี้ · ของหาย·เจอ หมาแมว กระเป๋าตัง มือถือ · ประกาศสำคัญ</span>
         </div>
       </div>
       {open && (
@@ -207,14 +207,14 @@ export default function PushCard({ house }) {
           <Topics topics={topics} setTopics={setTopics} />
         </div>
       )}
-      <button onClick={turnOn} disabled={busy} className="mt-2.5 min-h-[54px] w-full rounded-xl bg-[#1E6B47] text-lg font-bold text-white disabled:opacity-50">
+      <button onClick={turnOn} disabled={busy} className="mt-2.5 min-h-[54px] w-full rounded-xl bg-[#077A55] text-lg font-bold text-white disabled:opacity-50">
         {busy ? "…" : "🔔 เปิดแจ้งเตือน"}
       </button>
       <div className="flex justify-between">
-        <button onClick={() => setOpen((v) => !v)} className="min-h-[44px] text-sm font-bold text-[#1E6B47] underline">
+        <button onClick={() => setOpen((v) => !v)} className="min-h-[44px] text-sm font-bold text-[#077A55] underline">
           {open ? "หุบ" : "เลือกเรื่องที่จะเตือน"}
         </button>
-        <button onClick={rest} className="min-h-[44px] text-sm text-[#45504A] underline">
+        <button onClick={rest} className="min-h-[44px] text-sm text-[#44526A] underline">
           ไว้ทีหลัง
         </button>
       </div>

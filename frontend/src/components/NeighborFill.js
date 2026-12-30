@@ -7,7 +7,7 @@ import { notify } from "../notify";
 import { createBaseMap } from "./MapView";
 
 const SRC = { owner: "เจ้าของบ้านปักเอง", neighbor: "เพื่อนบ้านช่วยใส่", team: "ทีมตรวจแล้ว" };
-const COLOR = { owner: "#1E6B47", team: "#1E6B47", neighbor: "#2563EB" };
+const COLOR = { owner: "#077A55", team: "#077A55", neighbor: "#2563EB" };
 
 export default function NeighborFill({ info, onPin }) {
   const [open, setOpen] = useState(false);
@@ -34,7 +34,7 @@ export default function NeighborFill({ info, onPin }) {
     if (!map.current) {
       map.current = createBaseMap(el.current, { center: d.me, zoom: 19 });
       layer.current = L.layerGroup().addTo(map.current);
-      L.circle(d.me, { radius: d.radius, color: "#15201A", weight: 1, dashArray: "4 4", fill: false, interactive: false }).addTo(map.current);
+      L.circle(d.me, { radius: d.radius, color: "#13243A", weight: 1, dashArray: "4 4", fill: false, interactive: false }).addTo(map.current);
       map.current.on("click", (e) => {
         setSel({ kind: "new", lat: +e.latlng.lat.toFixed(6), lng: +e.latlng.lng.toFixed(6) });
         setNum("");
@@ -45,7 +45,7 @@ export default function NeighborFill({ info, onPin }) {
     L.marker(d.me, {
       icon: L.divIcon({
         className: "",
-        html: '<div style="background:#15201A;color:#fff;border-radius:8px;padding:2px 6px;font:700 12px sans-serif;white-space:nowrap">🏠 บ้านคุณ</div>',
+        html: '<div style="background:#13243A;color:#fff;border-radius:8px;padding:2px 6px;font:700 12px sans-serif;white-space:nowrap">🏠 บ้านคุณ</div>',
         iconSize: null,
         iconAnchor: [30, 10],
       }),
@@ -118,11 +118,11 @@ export default function NeighborFill({ info, onPin }) {
         </span>
         <span className="min-w-0 flex-1 leading-snug">
           <b className="block text-[15px]">ช่วยเติมแผนที่ · ใส่เลขบ้านข้างๆ คุณ</b>
-          <span className="block text-sm text-[#45504A]">
+          <span className="block text-sm text-[#44526A]">
             {pinned ? (d ? `รอบบ้านคุณมีเลขแล้ว ${nKnown} หลัง · ยังว่าง ${nRoof} หลังคา` : "แตะหลังคาบ้านข้างๆ แล้วใส่เลขที่") : "ปักหมุดบ้านคุณก่อน แล้วช่วยใส่บ้านรอบๆ ได้"}
           </span>
         </span>
-        <span className="shrink-0 font-bold text-[#1E6B47]">{pinned ? "เปิด ▾" : "ปักหมุด ›"}</span>
+        <span className="shrink-0 font-bold text-[#077A55]">{pinned ? "เปิด ▾" : "ปักหมุด ›"}</span>
       </button>
     );
   return (
@@ -136,12 +136,12 @@ export default function NeighborFill({ info, onPin }) {
             map.current?.remove();
             map.current = null;
           }}
-          className="min-h-[40px] text-sm font-bold text-[#1E6B47]"
+          className="min-h-[40px] text-sm font-bold text-[#077A55]"
         >
           ย่อ ▴
         </button>
       </div>
-      <p className="text-sm text-[#45504A]">
+      <p className="text-sm text-[#44526A]">
         แตะ <b>จุดเทา</b> (หลังคาที่ยังไม่มีเลข) หรือตรงไหนก็ได้ แล้วใส่เลขบ้าน · แตะ<b>ป้ายเลข</b>เพื่อบอกว่าถูกหรือไม่ · เขียว = เจ้าของปักเอง · น้ำเงิน = เพื่อนบ้านใส่ · แดง = มีคนว่าไม่ใช่
       </p>
       <div ref={el} className="mt-2 h-[360px] rounded-xl border" />
@@ -158,42 +158,42 @@ export default function NeighborFill({ info, onPin }) {
               placeholder="เช่น 917"
               className="min-h-[48px] w-28 rounded-lg border px-2 text-lg"
             />
-            <button disabled={busy || !num} onClick={addHouse} className="min-h-[48px] flex-1 rounded-xl bg-[#1E6B47] font-bold text-white disabled:opacity-50">
+            <button disabled={busy || !num} onClick={addHouse} className="min-h-[48px] flex-1 rounded-xl bg-[#077A55] font-bold text-white disabled:opacity-50">
               บันทึก
             </button>
           </div>
-          <button onClick={() => setSel(null)} className="mt-1 min-h-[36px] text-sm text-[#45504A] underline">
+          <button onClick={() => setSel(null)} className="mt-1 min-h-[36px] text-sm text-[#44526A] underline">
             ยกเลิก
           </button>
         </div>
       )}
       {sel?.kind === "known" && (
-        <div className="mt-2 rounded-xl border-2 border-[#15201A] p-3">
+        <div className="mt-2 rounded-xl border-2 border-[#13243A] p-3">
           <p className="text-[15px] font-bold">
             {sel.house} · {SRC[sel.src]}
             {sel.ok + sel.no > 0 && (
-              <span className="font-normal text-[#45504A]">
+              <span className="font-normal text-[#44526A]">
                 {" "}
                 · ✓ {sel.ok} · ✗ {sel.no}
               </span>
             )}
           </p>
-          <p className="text-sm text-[#45504A]">หมุดนี้ใช่บ้าน {sel.house} จริงไหม?</p>
+          <p className="text-sm text-[#44526A]">หมุดนี้ใช่บ้าน {sel.house} จริงไหม?</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
-            <button disabled={busy} onClick={() => vote(true)} className="min-h-[48px] rounded-xl bg-[#1E6B47] font-bold text-white disabled:opacity-50">
+            <button disabled={busy} onClick={() => vote(true)} className="min-h-[48px] rounded-xl bg-[#077A55] font-bold text-white disabled:opacity-50">
               ✓ ถูก
             </button>
             <button disabled={busy} onClick={() => vote(false)} className="min-h-[48px] rounded-xl border-2 border-[#B42318] font-bold text-[#B42318] disabled:opacity-50">
               ✗ ไม่ใช่
             </button>
           </div>
-          <button onClick={() => setSel(null)} className="mt-1 min-h-[36px] text-sm text-[#45504A] underline">
+          <button onClick={() => setSel(null)} className="mt-1 min-h-[36px] text-sm text-[#44526A] underline">
             ปิด
           </button>
         </div>
       )}
       {err && <p className="mt-2 rounded-lg bg-[#FDE8E6] p-2 text-sm font-bold text-[#B42318]">{err}</p>}
-      <p className="mt-2 text-sm text-[#45504A]">
+      <p className="mt-2 text-sm text-[#44526A]">
         รอบบ้านคุณ (150 ม.) มีเลขแล้ว {nKnown} หลัง · ยังว่าง {nRoof} หลังคา
         {load("neighborAdds", 0) > 0 && ` · คุณช่วยใส่ไปแล้ว ${load("neighborAdds", 0)} หลัง ขอบคุณครับ 🙏`}
       </p>

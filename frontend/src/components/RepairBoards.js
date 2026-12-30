@@ -118,7 +118,7 @@ export function ContactButton({ path, text = "📞 ดูเบอร์ติ�
         {c.phone ? (
           <a
             href={telHref(c.phone)}
-            className="flex min-h-[52px] items-center justify-center rounded-xl bg-[#1E6B47] px-3 text-lg font-bold text-white"
+            className="flex min-h-[52px] items-center justify-center rounded-xl bg-[#077A55] px-3 text-lg font-bold text-white"
           >
             📞 {c.phone}
           </a>
@@ -138,7 +138,7 @@ export function ContactButton({ path, text = "📞 ดูเบอร์ติ�
             .then(setC)
             .catch((e) => setErr(e.message))
         }
-        className="min-h-[48px] w-full rounded-xl bg-[#1E6B47] px-3 font-bold text-white active:bg-[#154D33]"
+        className="min-h-[48px] w-full rounded-xl bg-[#077A55] px-3 font-bold text-white active:bg-[#075C43]"
       >
         {text}
       </button>
@@ -495,7 +495,7 @@ function LendVisitor({ item: x, onChanged }) {
             >
               ยกเลิก
             </button>
-            <button className="min-h-[48px] rounded-xl bg-[#1E6B47] font-bold text-white">
+            <button className="min-h-[48px] rounded-xl bg-[#077A55] font-bold text-white">
               ต่อคิว
             </button>
           </div>
@@ -506,7 +506,7 @@ function LendVisitor({ item: x, onChanged }) {
             onClick={() =>
               setForm({ name: c.name || "", phone: c.phone || "", note: "" })
             }
-            className="min-h-[48px] w-full rounded-xl bg-[#1E6B47] px-3 font-bold text-white"
+            className="min-h-[48px] w-full rounded-xl bg-[#077A55] px-3 font-bold text-white"
           >
             🙋 ขอยืม (ต่อคิว){x.queue_count ? ` · รออยู่ ${x.queue_count}` : ""}
           </button>
@@ -573,7 +573,7 @@ function LendOwner({ item: x, editKey, onChanged, onDeleted }) {
                 )}
                 <button
                   onClick={() => setLendTo({ lent_to: q.name, until: "" })}
-                  className="min-h-[40px] rounded-lg bg-[#1E6B47] px-2 text-white"
+                  className="min-h-[40px] rounded-lg bg-[#077A55] px-2 text-white"
                 >
                   ให้คนนี้ยืม
                 </button>
@@ -630,7 +630,7 @@ function LendOwner({ item: x, editKey, onChanged, onDeleted }) {
                     patch({ status: "lent", ...lendTo });
                     setLendTo(null);
                   }}
-                  className="min-h-[44px] rounded-lg bg-[#1E6B47] font-bold text-white"
+                  className="min-h-[44px] rounded-lg bg-[#077A55] font-bold text-white"
                 >
                   บันทึก ให้ยืมแล้ว
                 </button>
@@ -643,14 +643,14 @@ function LendOwner({ item: x, editKey, onChanged, onDeleted }) {
                   onClick={() =>
                     setLendTo({ lent_to: queue[0]?.name || "", until: "" })
                   }
-                  className="min-h-[44px] rounded-lg bg-[#1E6B47] font-semibold text-white"
+                  className="min-h-[44px] rounded-lg bg-[#077A55] font-semibold text-white"
                 >
                   📤 ให้ยืมไปแล้ว
                 </button>
               ) : (
                 <button
                   onClick={() => patch({ status: "available" })}
-                  className="min-h-[44px] rounded-lg bg-[#1E6B47] font-semibold text-white"
+                  className="min-h-[44px] rounded-lg bg-[#077A55] font-semibold text-white"
                 >
                   📥 ได้คืนแล้ว · ว่าง
                 </button>
@@ -668,7 +668,7 @@ function LendOwner({ item: x, editKey, onChanged, onDeleted }) {
       {x.kind !== "lend" && x.status !== "closed" && (
         <button
           onClick={() => patch({ status: "closed" })}
-          className="min-h-[44px] w-full rounded-lg bg-[#1E6B47] font-semibold text-white"
+          className="min-h-[44px] w-full rounded-lg bg-[#077A55] font-semibold text-white"
         >
           {x.kind === "give"
             ? "✅ มีคนรับไปแล้ว · ปิด"
@@ -814,7 +814,7 @@ export function LendForm({
         ))}
       </div>
       {sell && !["service", "home"].includes(shelf) && (
-        <p className="rounded-lg bg-[#FFF4D6] p-2.5 text-sm text-[#45504A]">
+        <p className="rounded-lg bg-[#FFF4D6] p-2.5 text-sm text-[#44526A]">
           🛍️ ลงของทำเอง·ทำตามสั่ง·ของเหลือใช้ · มีร้านที่เปิดประจำ? ใช้ปุ่ม{" "}
           <b>“ลงร้าน”</b> ท้ายหน้าตลาด
         </p>
@@ -903,7 +903,7 @@ export function LendForm({
       {sell && (
         <>
           {ORDERS_ON && !svc && (
-            <label className="flex min-h-[48px] items-start gap-3 rounded-xl border-2 border-[#C9D1CB] bg-white p-3">
+            <label className="flex min-h-[48px] items-start gap-3 rounded-xl border-2 border-[#C8D5E0] bg-white p-3">
               <input
                 type="checkbox"
                 checked={!form.no_orders}
@@ -920,7 +920,7 @@ export function LendForm({
             </label>
           )}
           {!svc && (
-            <label className="flex min-h-[48px] items-start gap-3 rounded-xl border-2 border-[#C9D1CB] bg-white p-3">
+            <label className="flex min-h-[48px] items-start gap-3 rounded-xl border-2 border-[#C8D5E0] bg-white p-3">
               <input
                 type="checkbox"
                 checked={form.preorder}
@@ -987,7 +987,7 @@ export function LendForm({
             button="🗺️ ปักหมุดจุดรับของ (ไม่บังคับ)"
           />
           <details
-            className="rounded-xl border-2 border-[#C9D1CB] bg-white p-3"
+            className="rounded-xl border-2 border-[#C8D5E0] bg-white p-3"
             open={!!(form.shop_name || form.tags.length || form.options.length)}
           >
             <summary className="min-h-[32px] cursor-pointer font-bold">
@@ -1084,7 +1084,7 @@ export function LendForm({
       {err && <p className="rounded-lg bg-red-50 p-3 text-red-700">{err}</p>}
       <button
         disabled={busy || attached.busy}
-        className="min-h-[52px] w-full rounded-xl bg-[#1E6B47] text-lg font-semibold text-white disabled:opacity-60"
+        className="min-h-[52px] w-full rounded-xl bg-[#077A55] text-lg font-semibold text-white disabled:opacity-60"
       >
         {busy
           ? "กำลังส่ง…"
@@ -1133,7 +1133,7 @@ export function JobBoard({
       <div className={noAdd ? "hidden" : "grid grid-cols-2 gap-2"}>
         <button
           onClick={() => onAdd("need")}
-          className="min-h-[56px] rounded-xl bg-[#1E6B47] px-2 font-bold text-white"
+          className="min-h-[56px] rounded-xl bg-[#077A55] px-2 font-bold text-white"
         >
           🙋 ขอแรง / ขอติดรถ / ฝากซื้อ
         </button>
@@ -1162,7 +1162,7 @@ export function JobBoard({
       {onPaid && (
         <button
           onClick={onPaid}
-          className="min-h-[44px] w-full rounded-xl bg-[#F2F4F1] px-3 text-left text-[15px]"
+          className="min-h-[44px] w-full rounded-xl bg-[#F3F9FD] px-3 text-left text-[15px]"
         >
           ช่วยกันด้วยน้ำใจ ไม่มีค่าจ้าง ·{" "}
           <b>จะจ้างช่าง หรือรับจ้าง → ช่าง·บริการ ›</b>
@@ -1325,7 +1325,7 @@ function JobCard({ job: j, mine, editKey, admin, onChanged, onDeleted }) {
               <button
                 onClick={join}
                 disabled={joined}
-                className="min-h-[44px] shrink-0 rounded-xl border border-[#1E6B47] bg-white px-3 font-bold text-[#1E6B47] disabled:opacity-50"
+                className="min-h-[44px] shrink-0 rounded-xl border border-[#077A55] bg-white px-3 font-bold text-[#077A55] disabled:opacity-50"
               >
                 {joined
                   ? "✓ ลงชื่อแล้ว"
@@ -1578,7 +1578,7 @@ export function JobForm({ kind = "need", jobType = "", onDone }) {
       {err && <p className="rounded-lg bg-red-50 p-3 text-red-700">{err}</p>}
       <button
         disabled={busy}
-        className="min-h-[52px] w-full rounded-xl bg-[#1E6B47] text-lg font-semibold text-white disabled:opacity-60"
+        className="min-h-[52px] w-full rounded-xl bg-[#077A55] text-lg font-semibold text-white disabled:opacity-60"
       >
         {busy ? "กำลังส่ง…" : need ? "🙋 ลงประกาศขอแรง" : "💪 ลงชื่ออาสา"}
       </button>
@@ -1648,7 +1648,7 @@ export function IssueBoard({ issues, setIssues, admin, onAdd }) {
     <div className="space-y-3">
       <button
         onClick={onAdd}
-        className="min-h-[56px] w-full rounded-xl bg-[#1E6B47] px-2 text-lg font-bold text-white"
+        className="min-h-[56px] w-full rounded-xl bg-[#077A55] px-2 text-lg font-bold text-white"
       >
         📍 แจ้งปัญหาในซอย
       </button>
@@ -1842,7 +1842,7 @@ export function IssueCard({ issue: x, admin, onChanged, onDeleted }) {
             </button>
             <button
               onClick={send}
-              className="min-h-[44px] rounded-lg bg-[#1E6B47] font-bold text-white"
+              className="min-h-[44px] rounded-lg bg-[#077A55] font-bold text-white"
             >
               บันทึก
             </button>
@@ -1870,7 +1870,7 @@ export function IssueCard({ issue: x, admin, onChanged, onDeleted }) {
           {x.status !== "fixed" && (
             <button
               onClick={() => setNote({ status: "fixed", note: "" })}
-              className="min-h-[44px] rounded-lg bg-[#1E6B47] px-3 font-bold text-white"
+              className="min-h-[44px] rounded-lg bg-[#077A55] px-3 font-bold text-white"
             >
               {DONE_WORD[x.type] || "✅ แก้แล้ว"}
             </button>
@@ -2005,7 +2005,7 @@ export function IssueForm({ onDone }) {
           onTouched={() => setPinned(true)}
         />
         <p
-          className={`mt-1 text-sm ${pinned ? "font-bold text-[#1E6B47]" : "text-neutral-500"}`}
+          className={`mt-1 text-sm ${pinned ? "font-bold text-[#077A55]" : "text-neutral-500"}`}
         >
           {pinned
             ? `✓ ปักหมุดแล้ว${form.soi ? ` · ซ.${form.soi}` : ""} · ซอยเปลี่ยนตามหมุด (แก้เองได้)`
@@ -2055,7 +2055,7 @@ export function IssueForm({ onDone }) {
       {err && <p className="rounded-lg bg-red-50 p-3 text-red-700">{err}</p>}
       <button
         disabled={busy || attached.busy}
-        className="min-h-[52px] w-full rounded-xl bg-[#1E6B47] text-lg font-semibold text-white disabled:opacity-60"
+        className="min-h-[52px] w-full rounded-xl bg-[#077A55] text-lg font-semibold text-white disabled:opacity-60"
       >
         {busy ? "กำลังส่ง…" : attached.busy ? "รอรูปอัปโหลด…" : "📍 แจ้งปัญหา"}
       </button>

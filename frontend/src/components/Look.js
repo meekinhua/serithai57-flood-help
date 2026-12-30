@@ -3,12 +3,12 @@
 // keeps one look whatever is chosen.
 
 export const TONES = {
-  green: { line: "#1E6B47", soft: "#E4F0E9" },
+  green: { line: "#077A55", soft: "#DDF6EA" },
   blue: { line: "#1F5FA8", soft: "#E3EDF9" },
   orange: { line: "#B45F06", soft: "#FCEFD9" },
   red: { line: "#B42318", soft: "#FDE7E4" },
   yellow: { line: "#A27C00", soft: "#FFF6DA" },
-  gray: { line: "#45504A", soft: "#ECEFEC" },
+  gray: { line: "#44526A", soft: "#ECEFEC" },
 };
 const WIDTH = { none: 0, thin: 1, thick: 4 };
 
@@ -24,7 +24,7 @@ export function lookOf(layout, key, defaults = {}) {
   const frame = {
     borderStyle: w ? "solid" : "none",
     borderWidth: w,
-    borderColor: cfg.border === "thin" && cfg.fill !== "solid" ? "#DCE2DD" : t.line,
+    borderColor: cfg.border === "thin" && cfg.fill !== "solid" ? "#DCE6EE" : t.line,
     background: cfg.fill === "soft" ? t.soft : "#FFFFFF",
   };
   if (cfg.border === "thin" && cfg.tone !== "gray") frame.borderColor = t.line;

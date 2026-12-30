@@ -95,16 +95,16 @@ function Item({ d, onChange, setErr, handy, onPros, onSkip, skipped }) {
 
   const ask = d.kind === "ask";
   return (
-    <li className={`rounded-2xl border-2 p-3 ${ask ? "border-[#1E6B47] bg-white" : "border-[#E0A100] bg-[#FFF8E1]"}`}>
+    <li className={`rounded-2xl border-2 p-3 ${ask ? "border-[#077A55] bg-white" : "border-[#E0A100] bg-[#FFF8E1]"}`}>
       <p className="text-base font-bold leading-snug">
         <span aria-hidden="true">{iconOf(d)} </span>
         {ask ? `บ้าน ${d.house} ฝาก: ` : "ระวัง: "}
         {d.label}
       </p>
-      {d.match && !skipped && <p className="-mt-1 mb-1 inline-block rounded-full bg-[#1E6B47] px-2.5 py-0.5 text-sm font-bold text-white">🤝 ตรงกับที่คุณถนัด</p>}
+      {d.match && !skipped && <p className="-mt-1 mb-1 inline-block rounded-full bg-[#077A55] px-2.5 py-0.5 text-sm font-bold text-white">🤝 ตรงกับที่คุณถนัด</p>}
       {d.text && <p className="text-[15px]">{d.text}</p>}
       <MediaStrip media={d.media || []} />
-      <p className="text-sm text-[#45504A]">
+      <p className="text-sm text-[#44526A]">
         {key ? "เรื่องของคุณ" : d.m != null ? `ห่างบ้านคุณ ~${Math.max(10, Math.round(d.m / 10) * 10)} ม.` : ""}
         {!ask && !key ? ` · แถวบ้าน ${d.house}` : ""} · {ago(d.created_at)}
         {ask && d.helpers.length > 0 ? ` · มีคนรับช่วยแล้ว ${d.helpers.length} คน` : ""}
@@ -118,10 +118,10 @@ function Item({ d, onChange, setErr, handy, onPros, onSkip, skipped }) {
             (owner?.helpers?.length ? (
               <ul className="space-y-1">
                 {owner.helpers.map((h, i) => (
-                  <li key={i} className="flex items-center gap-2 rounded-xl bg-[#E4F0E9] px-3 py-2 text-[15px]">
+                  <li key={i} className="flex items-center gap-2 rounded-xl bg-[#DDF6EA] px-3 py-2 text-[15px]">
                     <b className="min-w-0 flex-1">{h.name} รับช่วย</b>
                     {h.phone && (
-                      <a href={`tel:${h.phone.replace(/[^\d+]/g, "")}`} className="font-bold text-[#1E6B47] underline">
+                      <a href={`tel:${h.phone.replace(/[^\d+]/g, "")}`} className="font-bold text-[#077A55] underline">
                         {h.phone}
                       </a>
                     )}
@@ -130,7 +130,7 @@ function Item({ d, onChange, setErr, handy, onPros, onSkip, skipped }) {
               </ul>
             ) : (
               <div className="space-y-2">
-                <p className="text-[15px] text-[#45504A]">ยังไม่มีใครรับ · คนที่รับจะโทรหาคุณ</p>
+                <p className="text-[15px] text-[#44526A]">ยังไม่มีใครรับ · คนที่รับจะโทรหาคุณ</p>
                 {PROS_OF[d.topic] && Date.now() - new Date(d.created_at).getTime() > 6 * 3600e3 && (
                   <button onClick={() => onPros && onPros(PROS_OF[d.topic])} className="min-h-[46px] w-full rounded-xl bg-[#FFF8E1] text-[15px] font-bold">
                     รอนานแล้ว? ดูช่างที่เพื่อนบ้านแนะนำ ›
@@ -138,15 +138,15 @@ function Item({ d, onChange, setErr, handy, onPros, onSkip, skipped }) {
                 )}
               </div>
             ))}
-          <button onClick={close} className="min-h-[46px] w-full rounded-xl border border-[#C9D1CB] bg-white text-[15px] font-bold">
+          <button onClick={close} className="min-h-[46px] w-full rounded-xl border border-[#C8D5E0] bg-white text-[15px] font-bold">
             {ask ? "เรียบร้อยแล้ว ปิดเรื่อง" : "ไม่มีแล้ว ปิดเรื่อง"}
           </button>
         </div>
       ) : ask ? (
         helping?.contact ? (
-          <div className="mt-2 rounded-xl bg-[#E4F0E9] p-3">
+          <div className="mt-2 rounded-xl bg-[#DDF6EA] p-3">
             <p className="text-[15px] font-bold">ขอบคุณ! ติดต่อเจ้าของบ้าน {helping.contact.house}</p>
-            <a href={`tel:${helping.contact.phone.replace(/[^\d+]/g, "")}`} className="mt-1 flex min-h-[48px] items-center justify-center rounded-xl bg-[#1E6B47] text-base font-bold text-white">
+            <a href={`tel:${helping.contact.phone.replace(/[^\d+]/g, "")}`} className="mt-1 flex min-h-[48px] items-center justify-center rounded-xl bg-[#077A55] text-base font-bold text-white">
               โทร {helping.contact.phone}
             </a>
           </div>
@@ -156,19 +156,19 @@ function Item({ d, onChange, setErr, handy, onPros, onSkip, skipped }) {
               value={helping.name}
               onChange={(e) => setHelping({ ...helping, name: e.target.value })}
               placeholder="ชื่อเล่นคุณ"
-              className="min-h-[48px] w-full rounded-xl border border-[#A9B4AD] px-3 text-base"
+              className="min-h-[48px] w-full rounded-xl border border-[#A5B4C4] px-3 text-base"
             />
             <input
               value={helping.phone}
               onChange={(e) => setHelping({ ...helping, phone: e.target.value })}
               placeholder="เบอร์คุณ (ไม่ใส่ก็ได้ เจ้าของบ้านเห็นคนเดียว)"
-              className="min-h-[48px] w-full rounded-xl border border-[#A9B4AD] px-3 text-base"
+              className="min-h-[48px] w-full rounded-xl border border-[#A5B4C4] px-3 text-base"
             />
             <div className="flex gap-2">
-              <button onClick={offer} disabled={!helping.name.trim()} className="min-h-[48px] flex-1 rounded-xl bg-[#1E6B47] text-base font-bold text-white disabled:opacity-50">
+              <button onClick={offer} disabled={!helping.name.trim()} className="min-h-[48px] flex-1 rounded-xl bg-[#077A55] text-base font-bold text-white disabled:opacity-50">
                 รับช่วย แล้วดูเบอร์เจ้าของบ้าน
               </button>
-              <button onClick={() => setHelping(null)} className="min-h-[48px] rounded-xl border border-[#C9D1CB] px-3 font-bold">
+              <button onClick={() => setHelping(null)} className="min-h-[48px] rounded-xl border border-[#C8D5E0] px-3 font-bold">
                 ยกเลิก
               </button>
             </div>
@@ -177,12 +177,12 @@ function Item({ d, onChange, setErr, handy, onPros, onSkip, skipped }) {
           <>
             <button
               onClick={() => setHelping({ name: handy?.name || load("myName", ""), phone: load("myReach", "") })}
-              className="mt-2 min-h-[48px] w-full rounded-xl bg-[#1E6B47] text-base font-bold text-white"
+              className="mt-2 min-h-[48px] w-full rounded-xl bg-[#077A55] text-base font-bold text-white"
             >
               {t("nearby.help", "ฉันช่วยได้")}
             </button>
             {d.match && !skipped && (
-              <button onClick={() => onSkip(d.id)} className="mt-1 min-h-[40px] w-full text-[15px] font-bold text-[#45504A] underline">
+              <button onClick={() => onSkip(d.id)} className="mt-1 min-h-[40px] w-full text-[15px] font-bold text-[#44526A] underline">
                 ช่วยไม่ได้ตอนนี้
               </button>
             )}
@@ -190,10 +190,10 @@ function Item({ d, onChange, setErr, handy, onPros, onSkip, skipped }) {
         )
       ) : (
         <div className="mt-2 grid grid-cols-2 gap-2">
-          <button onClick={() => vote(true)} disabled={voted} className="min-h-[46px] rounded-xl border border-[#C9D1CB] bg-white text-[15px] font-bold disabled:opacity-60">
+          <button onClick={() => vote(true)} disabled={voted} className="min-h-[46px] rounded-xl border border-[#C8D5E0] bg-white text-[15px] font-bold disabled:opacity-60">
             {voted ? "ยืนยันแล้ว ✓" : "เห็นด้วย ยังอยู่"}
           </button>
-          <button onClick={() => vote(false)} className="min-h-[46px] rounded-xl border border-[#C9D1CB] bg-white text-[15px] font-bold">
+          <button onClick={() => vote(false)} className="min-h-[46px] rounded-xl border border-[#C8D5E0] bg-white text-[15px] font-bold">
             ไม่มีแล้ว
           </button>
         </div>
@@ -223,7 +223,7 @@ function NewForm({ form, setForm, house, onPosted, setErr, counts }) {
     }
   }
   return (
-    <div className="space-y-2 rounded-2xl bg-[#F2F4F1] p-3">
+    <div className="space-y-2 rounded-2xl bg-[#F3F9FD] p-3">
       <p className="text-base font-bold">{ask ? t("nearby.form.ask", "ฝากเพื่อนบ้านใกล้ๆ เรื่องอะไร") : t("nearby.form.alert", "เตือนเพื่อนบ้านเรื่องอะไร")}</p>
       <div className="grid grid-cols-2 gap-2">
         {topics.map(([k, icon, label]) => (
@@ -231,7 +231,7 @@ function NewForm({ form, setForm, house, onPosted, setErr, counts }) {
             key={k}
             onClick={() => setForm({ ...form, topic: k, to_office: true })}
             aria-pressed={form.topic === k}
-            className={`min-h-[52px] rounded-xl border-2 px-2 text-left text-[15px] font-bold leading-tight ${form.topic === k ? "border-[#1E6B47] bg-[#1E6B47] text-white" : "border-[#C9D1CB] bg-white"}`}
+            className={`min-h-[52px] rounded-xl border-2 px-2 text-left text-[15px] font-bold leading-tight ${form.topic === k ? "border-[#077A55] bg-[#077A55] text-white" : "border-[#C8D5E0] bg-white"}`}
           >
             <span aria-hidden="true">{icon} </span>
             {t(`nearby.${form.kind}.${k}`, label)}
@@ -246,30 +246,30 @@ function NewForm({ form, setForm, house, onPosted, setErr, counts }) {
             maxLength={200}
             rows={2}
             placeholder={ask ? "รายละเอียด เช่น ไม่อยู่บ้านถึงวันอาทิตย์ กุญแจอยู่ที่…" : "อยู่ตรงไหน เช่น หน้าบ้าน 4/120 ฝั่งซ้าย"}
-            className="w-full rounded-xl border border-[#A9B4AD] p-3 text-base"
+            className="w-full rounded-xl border border-[#A5B4C4] p-3 text-base"
           />
           <input
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="ชื่อเล่นคุณ"
-            className="min-h-[48px] w-full rounded-xl border border-[#A9B4AD] px-3 text-base"
+            className="min-h-[48px] w-full rounded-xl border border-[#A5B4C4] px-3 text-base"
           />
           {ask && (
             <input
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
               placeholder="เบอร์ หรือ LINE ID (คนที่กดรับช่วยถึงจะเห็น)"
-              className="min-h-[48px] w-full rounded-xl border border-[#A9B4AD] px-3 text-base"
+              className="min-h-[48px] w-full rounded-xl border border-[#A5B4C4] px-3 text-base"
             />
           )}
           {!ask && topic?.[3] && (
             <label className="flex min-h-[48px] items-center gap-3 rounded-xl bg-white px-3 text-[15px]">
-              <input type="checkbox" checked={!!form.to_office} onChange={(e) => setForm({ ...form, to_office: e.target.checked })} className="h-5 w-5 accent-[#1E6B47]" />
+              <input type="checkbox" checked={!!form.to_office} onChange={(e) => setForm({ ...form, to_office: e.target.checked })} className="h-5 w-5 accent-[#077A55]" />
               ส่งเข้ารายการปัญหาในซอย ให้สำนักงานหมู่บ้านเห็นด้วย
             </label>
           )}
           <MediaPicker items={files} setItems={setFiles} max={2} />
-          <p className="text-sm text-[#45504A]">
+          <p className="text-sm text-[#44526A]">
             {ask && SKILL_OF[form.topic]
               ? `🤝 เพื่อนบ้านที่ถนัดเรื่องนี้ ${counts?.[SKILL_OF[form.topic]] || 0} คนจะเห็นคำขอนี้ทั้งหมู่บ้าน · บ้านใกล้ๆ ก็เห็น`
               : ask
@@ -279,10 +279,10 @@ function NewForm({ form, setForm, house, onPosted, setErr, counts }) {
         </>
       )}
       <div className="flex gap-2">
-        <button onClick={post} disabled={!form.topic} className="min-h-[52px] flex-1 rounded-xl bg-[#1E6B47] text-base font-bold text-white disabled:opacity-50">
+        <button onClick={post} disabled={!form.topic} className="min-h-[52px] flex-1 rounded-xl bg-[#077A55] text-base font-bold text-white disabled:opacity-50">
           {ask ? t("nearby.form.post_ask", "ฝากเพื่อนบ้าน") : t("nearby.form.post_alert", "เตือนเพื่อนบ้าน")}
         </button>
-        <button onClick={() => setForm(null)} className="min-h-[52px] rounded-xl border border-[#C9D1CB] bg-white px-4 font-bold">
+        <button onClick={() => setForm(null)} className="min-h-[52px] rounded-xl border border-[#C8D5E0] bg-white px-4 font-bold">
           ยกเลิก
         </button>
       </div>
@@ -326,12 +326,12 @@ export default function Nearby({ info, form, setForm, setErr, handy, onPros }) {
 
   if (!form && !posted && !items?.length) return null;
   return (
-    <div className="border-t border-[#E6EBE7] py-3">
-      <p className="text-base font-bold text-[#15201A]">
+    <div className="border-t border-[#E6EEF4] py-3">
+      <p className="text-base font-bold text-[#13243A]">
         <span aria-hidden="true">🏘️ </span>
         {items?.some((d) => d.match) ? t("nearby.title_match", "รอบบ้าน · งานที่คุณช่วยได้") : t("nearby.title", "รอบบ้านฉัน")}
       </p>
-      <p className="text-sm text-[#45504A]">{t("nearby.sub", "เพื่อนบ้านระยะเดินถึง ฝากกันเรื่องเล็กๆ · เตือนกันให้ระวัง")}</p>
+      <p className="text-sm text-[#44526A]">{t("nearby.sub", "เพื่อนบ้านระยะเดินถึง ฝากกันเรื่องเล็กๆ · เตือนกันให้ระวัง")}</p>
       <div className="mt-1 space-y-2">
         {items === null ? null : items.length ? (
           <ul className="space-y-2">
@@ -345,7 +345,7 @@ export default function Nearby({ info, form, setForm, setErr, handy, onPros }) {
         {items && items.some((d) => skips.includes(d.id)) && (
           // skipped asks stay in sight, faded, until someone helps: nobody is pushed, nobody is forgotten
           <div className="opacity-60">
-            <button onClick={() => setShowSkipped((v) => !v)} className="min-h-[40px] text-[15px] font-bold text-[#45504A] underline">
+            <button onClick={() => setShowSkipped((v) => !v)} className="min-h-[40px] text-[15px] font-bold text-[#44526A] underline">
               ที่คุณข้ามไว้ {items.filter((d) => skips.includes(d.id)).length} เรื่อง · ยังไม่มีคนรับ {showSkipped ? "▴" : "▾"}
             </button>
             {showSkipped && (
@@ -361,7 +361,7 @@ export default function Nearby({ info, form, setForm, setErr, handy, onPros }) {
         )}
 
         {posted && (
-          <div className="rounded-2xl bg-[#E4F0E9] p-3">
+          <div className="rounded-2xl bg-[#DDF6EA] p-3">
             <p className="text-[15px] font-bold">ขึ้นให้เพื่อนบ้านใกล้ๆ เห็นแล้ว</p>
             <a
               href={`https://line.me/R/share?text=${encodeURIComponent(share)}`}

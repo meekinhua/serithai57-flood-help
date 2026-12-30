@@ -132,7 +132,7 @@ function AdminFlag({ kind, item, onChanged }) {
     }
   }
   return (
-    <div className="space-y-1.5 rounded-xl border border-dashed border-[#7A1A12] bg-white p-2 text-[#15201A]">
+    <div className="space-y-1.5 rounded-xl border border-dashed border-[#7A1A12] bg-white p-2 text-[#13243A]">
       <p className="text-sm font-bold">
         แอด · ตอนนี้ {rf.admin && rf.admin !== "auto" ? rf.admin : "ระบบนับเอง"}
       </p>
@@ -141,7 +141,7 @@ function AdminFlag({ kind, item, onChanged }) {
         onChange={(e) => setNote(e.target.value)}
         maxLength={200}
         placeholder="หมายเหตุให้เพื่อนบ้านเห็น (ไม่บังคับ)"
-        className="min-h-[40px] w-full rounded-lg border border-[#C9D1CB] px-2 text-[15px]"
+        className="min-h-[40px] w-full rounded-lg border border-[#C8D5E0] px-2 text-[15px]"
       />
       <div className="grid grid-cols-4 gap-1.5 text-sm font-bold">
         {[
@@ -153,7 +153,7 @@ function AdminFlag({ kind, item, onChanged }) {
           <button
             key={k}
             onClick={() => set(k)}
-            className={`min-h-[40px] rounded-lg border ${rf.admin === k ? "bg-[#15201A] text-white" : "border-[#C9D1CB]"}`}
+            className={`min-h-[40px] rounded-lg border ${rf.admin === k ? "bg-[#13243A] text-white" : "border-[#C8D5E0]"}`}
           >
             {t}
           </button>
@@ -221,7 +221,7 @@ export function RedFlagPanel({ item, kind, admin, onChanged }) {
                 key={k}
                 onClick={() => setReason(k)}
                 aria-pressed={reason === k}
-                className={`min-h-[40px] rounded-full px-3 text-[15px] ${reason === k ? "bg-[#B42318] font-bold text-white" : "border border-[#C9D1CB] bg-white"}`}
+                className={`min-h-[40px] rounded-full px-3 text-[15px] ${reason === k ? "bg-[#B42318] font-bold text-white" : "border border-[#C8D5E0] bg-white"}`}
               >
                 {t}
               </button>
@@ -233,12 +233,12 @@ export function RedFlagPanel({ item, kind, admin, onChanged }) {
             maxLength={400}
             rows={3}
             placeholder="เล่าสั้นๆ ว่าเกิดอะไรขึ้น (ไม่ต้องใส่บ้านเลขที่)"
-            className="w-full rounded-lg border border-[#C9D1CB] p-2 text-base"
+            className="w-full rounded-lg border border-[#C8D5E0] p-2 text-base"
           />
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => setForm(false)}
-              className="min-h-[44px] rounded-xl border border-[#C9D1CB] font-semibold"
+              className="min-h-[44px] rounded-xl border border-[#C8D5E0] font-semibold"
             >
               ยกเลิก
             </button>
@@ -250,7 +250,7 @@ export function RedFlagPanel({ item, kind, admin, onChanged }) {
               ส่งคำเตือน
             </button>
           </div>
-          <p className="text-sm text-[#45504A]">
+          <p className="text-sm text-[#44526A]">
             ชื่อและเครื่องของคุณไม่แสดงให้ใครเห็น · 1 เครื่องแจ้งได้ 1 ครั้ง
           </p>
         </div>

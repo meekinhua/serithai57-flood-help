@@ -144,7 +144,7 @@ function Slide({ x, m, i, all }) {
           src={mediaUrl(m.id, "thumb")}
           alt={x.title}
           loading="lazy"
-          className="aspect-[4/3] w-full bg-[#F2F4F1] object-cover"
+          className="aspect-[4/3] w-full bg-[#F3F9FD] object-cover"
         />
         <span className="absolute inset-0 flex items-center justify-center text-5xl text-white drop-shadow-lg">
           ▶
@@ -162,7 +162,7 @@ function Slide({ x, m, i, all }) {
         src={mediaUrl(m.id, "thumb")}
         alt={i ? "" : x.title}
         loading="lazy"
-        className="aspect-[4/3] w-full bg-[#F2F4F1] object-cover"
+        className="aspect-[4/3] w-full bg-[#F3F9FD] object-cover"
       />
     </button>
   );
@@ -320,10 +320,10 @@ function ShopCard({ s }) {
         </p>
         <b className="block break-words leading-snug">{s.name}</b>
         {s.detail && (
-          <p className="line-clamp-2 text-sm text-[#33403A]">{s.detail}</p>
+          <p className="line-clamp-2 text-sm text-[#2F3F58]">{s.detail}</p>
         )}
         {(s.area || s.price) && (
-          <p className="text-sm text-[#45504A]">
+          <p className="text-sm text-[#44526A]">
             {[s.price, s.area].filter(Boolean).join(" · ")}
           </p>
         )}
@@ -341,7 +341,7 @@ function ShopCard({ s }) {
           <a
             href={`tel:${dial(s.phone)}`}
             onClick={() => rememberCall(s)}
-            className="mt-1 flex min-h-[44px] items-center justify-center rounded-xl bg-[#15201A] font-bold text-white"
+            className="mt-1 flex min-h-[44px] items-center justify-center rounded-xl bg-[#13243A] font-bold text-white"
           >
             📞 โทร {s.phone}
           </a>
@@ -384,7 +384,7 @@ function OrderForm({ item: x, preset = "", onDone, onCancel }) {
   return (
     <form
       onSubmit={submit}
-      className="space-y-2 rounded-xl border-2 border-[#15201A] p-3"
+      className="space-y-2 rounded-xl border-2 border-[#13243A] p-3"
     >
       <p className="font-bold">🛒 สั่ง / จอง {x.title}</p>
       {(x.options || []).length > 0 && (
@@ -400,7 +400,7 @@ function OrderForm({ item: x, preset = "", onDone, onCancel }) {
                     : `1 × ${o.name}`,
                 })
               }
-              className="min-h-[40px] rounded-full border border-[#1E6B47] bg-white px-3 text-sm text-[#1E6B47]"
+              className="min-h-[40px] rounded-full border border-[#077A55] bg-white px-3 text-sm text-[#077A55]"
             >
               + {o.name}
               {o.price && ` · ${o.price}`}
@@ -431,7 +431,7 @@ function OrderForm({ item: x, preset = "", onDone, onCancel }) {
               key={p}
               onClick={() => set({ pick: form.pick === p ? "" : p })}
               aria-pressed={form.pick === p}
-              className={`min-h-[40px] rounded-full px-3 text-sm ${form.pick === p ? "bg-[#15201A] font-bold text-white" : "border border-[#C9D1CB] bg-white"}`}
+              className={`min-h-[40px] rounded-full px-3 text-sm ${form.pick === p ? "bg-[#13243A] font-bold text-white" : "border border-[#C8D5E0] bg-white"}`}
             >
               {p}
             </button>
@@ -474,7 +474,7 @@ function OrderForm({ item: x, preset = "", onDone, onCancel }) {
         className={input}
         placeholder="ฝากบอกผู้ขาย (ไม่บังคับ) เช่น ไม่ใส่ผัก มารับเอง"
       />
-      <p className="text-sm text-[#45504A]">
+      <p className="text-sm text-[#44526A]">
         ชื่อ/เบอร์ เห็นเฉพาะผู้ขาย · ผู้ขายจะโทรยืนยันราคาและเวลารับ
         ระบบไม่รับเงิน
       </p>
@@ -482,13 +482,13 @@ function OrderForm({ item: x, preset = "", onDone, onCancel }) {
         <button
           type="button"
           onClick={onCancel}
-          className="min-h-[48px] rounded-xl border-2 border-[#15201A] font-semibold"
+          className="min-h-[48px] rounded-xl border-2 border-[#13243A] font-semibold"
         >
           ยกเลิก
         </button>
         <button
           disabled={busy}
-          className="min-h-[48px] rounded-xl bg-[#1E6B47] font-bold text-white disabled:opacity-60"
+          className="min-h-[48px] rounded-xl bg-[#077A55] font-bold text-white disabled:opacity-60"
         >
           ส่งออเดอร์
         </button>
@@ -523,7 +523,7 @@ export function SellerSyncBox() {
   return (
     <div
       id="seller-sync"
-      className="scroll-mt-36 space-y-2 rounded-xl border-2 border-dashed border-[#1E6B47] bg-[#F4FAF6] p-3"
+      className="scroll-mt-36 space-y-2 rounded-xl border-2 border-dashed border-[#077A55] bg-[#F4FAF6] p-3"
     >
       <button
         onClick={() => setOpen(!open)}
@@ -538,24 +538,24 @@ export function SellerSyncBox() {
               ? "✅ ร้านของคุณเชื่อมหลายเครื่องแล้ว"
               : "ดูออเดอร์ได้ทุกเครื่อง"}
           </b>
-          <span className="text-sm text-[#45504A]">
+          <span className="text-sm text-[#44526A]">
             {pass
               ? "แตะเพื่อดูลิงก์ร้าน / เพิ่มเครื่อง"
               : "ไม่ทำก็ได้ · แต่ทำครั้งเดียวแล้วดีกว่า"}
           </span>
         </span>
-        <span className="text-xl text-[#45504A]">{open ? "▴" : "▾"}</span>
+        <span className="text-xl text-[#44526A]">{open ? "▴" : "▾"}</span>
       </button>
       {open && (
         <div className="space-y-2 text-[15px] leading-relaxed">
           {!pass && (
-            <p className="text-[#33403A]">
+            <p className="text-[#2F3F58]">
               ตอนนี้ของที่คุณขายและออเดอร์ <b>เห็นได้เฉพาะเครื่อง/แอปนี้</b> ·
               ถ้าวันหลังเปิดเว็บจากแอปอื่น (เช่น เปิดใน LINE แล้วมาเปิดใน
               Chrome) เปลี่ยนมือถือ หรือล้างข้อมูลเบราว์เซอร์ จะไม่เห็น
             </p>
           )}
-          <ol className="list-decimal space-y-1 pl-5 text-[#33403A]">
+          <ol className="list-decimal space-y-1 pl-5 text-[#2F3F58]">
             <li>
               {pass ? "ลิงก์ร้านของคุณพร้อมแล้ว" : "กดสร้างลิงก์ร้านของฉัน"}
             </li>
@@ -567,7 +567,7 @@ export function SellerSyncBox() {
               เสร็จ
             </li>
           </ol>
-          <p className="text-sm text-[#45504A]">
+          <p className="text-sm text-[#44526A]">
             ต่อไปลงขายจากเครื่องไหน ทุกเครื่องที่เปิดลิงก์แล้วจะเห็นของ แก้ไขได้
             และเห็นออเดอร์เหมือนกัน
           </p>
@@ -583,7 +583,7 @@ export function SellerSyncBox() {
               </a>
               <button
                 onClick={copy}
-                className="min-h-[48px] rounded-xl border-2 border-[#15201A] font-bold"
+                className="min-h-[48px] rounded-xl border-2 border-[#13243A] font-bold"
               >
                 คัดลอกลิงก์
               </button>
@@ -592,7 +592,7 @@ export function SellerSyncBox() {
             <button
               disabled={busy}
               onClick={make}
-              className="min-h-[52px] w-full rounded-xl bg-[#1E6B47] text-lg font-bold text-white disabled:opacity-60"
+              className="min-h-[52px] w-full rounded-xl bg-[#077A55] text-lg font-bold text-white disabled:opacity-60"
             >
               {busy ? "กำลังสร้าง…" : "🔑 สร้างลิงก์ร้านของฉัน"}
             </button>
@@ -648,17 +648,17 @@ function SellerOrders({ item: x, editKey }) {
               🛒 {[q.qty, q.pick && `🕒 ${q.pick}`].filter(Boolean).join(" · ")}
             </p>
           )}
-          {q.note && <p className="text-[#45504A]">💬 {q.note}</p>}
+          {q.note && <p className="text-[#44526A]">💬 {q.note}</p>}
           <div className="grid grid-cols-2 gap-2 pt-0.5">
             <a
               href={telHref(q.phone)}
-              className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#1E6B47] font-bold text-white"
+              className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#077A55] font-bold text-white"
             >
               📞 {q.phone}
             </a>
             <button
               onClick={() => done(q)}
-              className="min-h-[44px] rounded-lg border-2 border-[#15201A] font-semibold"
+              className="min-h-[44px] rounded-lg border-2 border-[#13243A] font-semibold"
             >
               ✅ ได้ของแล้ว
             </button>
@@ -666,7 +666,7 @@ function SellerOrders({ item: x, editKey }) {
         </div>
       ))}
       {full && !orders.length && (
-        <p className="text-sm text-[#45504A]">
+        <p className="text-sm text-[#44526A]">
           ยังไม่มีออเดอร์ · มีคนสั่ง จะขึ้นที่นี่ (เปิดแจ้งเตือนในบ้านฉัน
           จะเด้งบอกทันที)
         </p>
@@ -678,7 +678,7 @@ function SellerOrders({ item: x, editKey }) {
               .getElementById("seller-sync")
               ?.scrollIntoView({ behavior: "smooth", block: "center" })
           }
-          className="min-h-[40px] text-left text-sm font-semibold text-[#1E6B47] underline"
+          className="min-h-[40px] text-left text-sm font-semibold text-[#077A55] underline"
         >
           📱 อยากดูออเดอร์จากมือถือเครื่องอื่นด้วย? ตั้งครั้งเดียว ›
         </button>
@@ -759,7 +759,7 @@ function EditSell({ item: x, editKey, onSaved, onCancel }) {
   return (
     <form
       onSubmit={submit}
-      className="space-y-3 rounded-xl border-2 border-[#15201A] p-3"
+      className="space-y-3 rounded-xl border-2 border-[#13243A] p-3"
     >
       <p className="font-bold">✏️ แก้ไขโพสต์ · เพิ่มรูป</p>
       <div>
@@ -781,7 +781,7 @@ function EditSell({ item: x, editKey, onSaved, onCancel }) {
         onChange={(options) => set({ options })}
       />
       {ORDERS_ON && (
-        <label className="flex min-h-[48px] items-start gap-3 rounded-xl border-2 border-[#C9D1CB] bg-white p-3">
+        <label className="flex min-h-[48px] items-start gap-3 rounded-xl border-2 border-[#C8D5E0] bg-white p-3">
           <input
             type="checkbox"
             checked={!form.no_orders}
@@ -846,13 +846,13 @@ function EditSell({ item: x, editKey, onSaved, onCancel }) {
         <button
           type="button"
           onClick={onCancel}
-          className="min-h-[48px] rounded-xl border-2 border-[#15201A] font-semibold"
+          className="min-h-[48px] rounded-xl border-2 border-[#13243A] font-semibold"
         >
           ยกเลิก
         </button>
         <button
           disabled={busy || attached.busy}
-          className="min-h-[48px] rounded-xl bg-[#1E6B47] font-bold text-white disabled:opacity-60"
+          className="min-h-[48px] rounded-xl bg-[#077A55] font-bold text-white disabled:opacity-60"
         >
           บันทึก
         </button>
@@ -875,7 +875,7 @@ function MarketBell() {
   if (!st || st === "unsupported" || st === "denied") return null;
   if (st === "ios-install")
     return (
-      <p className="px-1 text-sm text-[#45504A]">
+      <p className="px-1 text-sm text-[#44526A]">
         🔔 อยากให้เตือนเมื่อมีของใหม่: iPhone ต้องเพิ่มเว็บนี้ลงหน้าจอโฮมก่อน
         แล้วเปิดแจ้งเตือนในบ้านฉัน
       </p>
@@ -908,7 +908,7 @@ function MarketBell() {
     <button
       onClick={toggle}
       aria-pressed={on && st === "on"}
-      className={`min-h-[44px] w-full rounded-xl text-[15px] font-semibold ${on && st === "on" ? "bg-[#E6F4EA] text-[#1E6B47]" : "border-2 border-[#1E6B47] text-[#1E6B47]"}`}
+      className={`min-h-[44px] w-full rounded-xl text-[15px] font-semibold ${on && st === "on" ? "bg-[#E6F4EA] text-[#077A55]" : "border-2 border-[#077A55] text-[#077A55]"}`}
     >
       {on && st === "on"
         ? "🔔 เตือนเมื่อมีของใหม่ · เปิดอยู่ (แตะเพื่อปิด)"
@@ -970,7 +970,7 @@ function MarketCard({ item: x, editKey, admin, onChanged }) {
         <div className="space-y-2 p-3">
           <div className="flex items-center gap-2">
             <span
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1E6B47] text-base font-bold text-white"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#077A55] text-base font-bold text-white"
               aria-hidden="true"
             >
               {
@@ -981,11 +981,11 @@ function MarketCard({ item: x, editKey, admin, onChanged }) {
             </span>
             <div className="min-w-0 flex-1 leading-tight">
               <b className="block truncate">{who}</b>
-              <span className="text-sm text-[#45504A]">
+              <span className="text-sm text-[#44526A]">
                 {emoji} {catText} ·{" "}
                 {x.external ? "แอดรวบรวมจากเว็บ" : timeAgo(x.created_at)}
                 {editKey && (
-                  <span className="ml-1 rounded-full bg-[#FFE39A] px-2 font-bold text-[#15201A]">
+                  <span className="ml-1 rounded-full bg-[#FFE39A] px-2 font-bold text-[#13243A]">
                     ของฉัน
                   </span>
                 )}
@@ -1022,7 +1022,7 @@ function MarketCard({ item: x, editKey, admin, onChanged }) {
                 ) : (
                   <span
                     key={t}
-                    className="rounded-full bg-[#E6F4EA] px-2.5 py-1 text-sm font-semibold text-[#1E6B47]"
+                    className="rounded-full bg-[#E6F4EA] px-2.5 py-1 text-sm font-semibold text-[#077A55]"
                   >
                     ✓ {t}
                   </span>
@@ -1054,7 +1054,7 @@ function MarketCard({ item: x, editKey, admin, onChanged }) {
                         <b className="shrink-0 text-[#8F2A1C]">{o.price}</b>
                       )}
                       {takesOrders(x) && !editKey && (
-                        <span className="shrink-0 rounded-full bg-[#1E6B47] px-2 text-sm font-bold text-white">
+                        <span className="shrink-0 rounded-full bg-[#077A55] px-2 text-sm font-bold text-white">
                           +
                         </span>
                       )}
@@ -1065,7 +1065,7 @@ function MarketCard({ item: x, editKey, admin, onChanged }) {
             </div>
           )}
           {x.preorder && (
-            <p className="text-[15px] font-bold text-[#1E6B47]">
+            <p className="text-[15px] font-bold text-[#077A55]">
               📝 รับสั่งล่วงหน้า · ทำตามออเดอร์
             </p>
           )}
@@ -1090,7 +1090,7 @@ function MarketCard({ item: x, editKey, admin, onChanged }) {
           {x.detail && (
             <div>
               <p
-                className={`whitespace-pre-wrap break-words text-[15px] text-[#33403A] ${more ? "" : "line-clamp-4"}`}
+                className={`whitespace-pre-wrap break-words text-[15px] text-[#2F3F58] ${more ? "" : "line-clamp-4"}`}
               >
                 {x.detail}
               </p>
@@ -1105,10 +1105,10 @@ function MarketCard({ item: x, editKey, admin, onChanged }) {
             </div>
           )}
           {(x.shop_name || (takesOrders(x) && x.queue_count > 0)) && (
-            <p className="text-[15px] text-[#45504A]">
+            <p className="text-[15px] text-[#44526A]">
               {x.shop_name && `👤 ${x.name}`}
               {takesOrders(x) && x.queue_count > 0 && (
-                <span className="ml-1 font-semibold text-[#1E6B47]">
+                <span className="ml-1 font-semibold text-[#077A55]">
                   · มีคนสั่งอยู่ {x.queue_count}
                 </span>
               )}
@@ -1137,7 +1137,7 @@ function MarketCard({ item: x, editKey, admin, onChanged }) {
                 {takesOrders(x) && (
                   <button
                     onClick={() => setOrdering("")}
-                    className="min-h-[52px] rounded-xl bg-[#1E6B47] text-lg font-bold text-white"
+                    className="min-h-[52px] rounded-xl bg-[#077A55] text-lg font-bold text-white"
                   >
                     🛒 สั่ง / จองไว้
                   </button>
@@ -1169,7 +1169,7 @@ function MarketCard({ item: x, editKey, admin, onChanged }) {
           )}
           <button
             onClick={() => share(x)}
-            className="min-h-[44px] w-full rounded-xl border border-[#C9D1CB] text-[15px] font-semibold text-[#06A045]"
+            className="min-h-[44px] w-full rounded-xl border border-[#C8D5E0] text-[15px] font-semibold text-[#06A045]"
           >
             📤 แชร์ให้เพื่อน (LINE ฯลฯ)
           </button>
@@ -1184,7 +1184,7 @@ function MarketCard({ item: x, editKey, admin, onChanged }) {
               href={`https://line.me/R/oaMessage/@004forpb/?${encodeURIComponent(`ยืนยัน/แก้ประกาศบ้าน: ${x.title}`)}`}
               target="_blank"
               rel="noreferrer"
-              className="block min-h-[40px] text-center text-sm font-semibold text-[#45504A] underline"
+              className="block min-h-[40px] text-center text-sm font-semibold text-[#44526A] underline"
             >
               เป็นเจ้าของ/นายหน้าหลังนี้? ทักแอดเพื่อยืนยัน แก้ราคา หรือเอาออก
             </a>
@@ -1193,7 +1193,7 @@ function MarketCard({ item: x, editKey, admin, onChanged }) {
           {editKey && (
             <button
               onClick={() => setEditing(true)}
-              className="min-h-[48px] w-full rounded-xl bg-[#15201A] font-bold text-white"
+              className="min-h-[48px] w-full rounded-xl bg-[#13243A] font-bold text-white"
             >
               ✏️ แก้ไข · เพิ่มรูป · ใส่เมนู
             </button>
@@ -1202,7 +1202,7 @@ function MarketCard({ item: x, editKey, admin, onChanged }) {
             <button
               disabled={busy}
               onClick={close}
-              className="min-h-[48px] w-full rounded-xl border-2 border-[#15201A] font-bold disabled:opacity-60"
+              className="min-h-[48px] w-full rounded-xl border-2 border-[#13243A] font-bold disabled:opacity-60"
             >
               ✅ ขายหมด / ปิดร้าน
             </button>
@@ -1318,14 +1318,14 @@ export default function Market({
     shelf !== "service" && !list.length && !shopList.length && !svcHits.length;
   return (
     <div className="space-y-3">
-      <label className="flex min-h-[50px] items-center gap-2 rounded-xl border border-[#C9D1CB] bg-white px-3">
+      <label className="flex min-h-[50px] items-center gap-2 rounded-xl border border-[#C8D5E0] bg-white px-3">
         <span className="sr-only">ค้นหาในตลาด</span>
         <svg
           width="20"
           height="20"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#45504A"
+          stroke="#44526A"
           strokeWidth="2"
           strokeLinecap="round"
           aria-hidden="true"
@@ -1343,7 +1343,7 @@ export default function Market({
           <button
             onClick={() => setQ("")}
             aria-label="ล้างคำค้น"
-            className="min-h-[40px] px-1 text-[#45504A]"
+            className="min-h-[40px] px-1 text-[#44526A]"
           >
             ✕
           </button>
@@ -1359,7 +1359,7 @@ export default function Market({
               onClick={() => pick(x.key)}
               aria-pressed={on}
               style={{ background: on ? t.deep : t.bg }}
-              className={`relative flex min-h-[92px] flex-col items-center justify-center overflow-hidden rounded-2xl px-1 text-center shadow-sm transition-transform active:scale-95 ${on ? "text-white ring-2 ring-[#15201A] ring-offset-1" : "text-[#15201A]"}`}
+              className={`relative flex min-h-[92px] flex-col items-center justify-center overflow-hidden rounded-2xl px-1 text-center shadow-sm transition-transform active:scale-95 ${on ? "text-white ring-2 ring-[#13243A] ring-offset-1" : "text-[#13243A]"}`}
             >
               <TileDots color={on ? "#FFFFFF" : t.deep} />
               <span
@@ -1383,7 +1383,7 @@ export default function Market({
         })}
       </div>
       {shelf && (
-        <p className="px-1 text-sm text-[#45504A]">
+        <p className="px-1 text-sm text-[#44526A]">
           {SHELVES.find((x) => x.key === shelf)?.hint} ·
           แตะอีกครั้งเพื่อดูทั้งหมด
         </p>
@@ -1404,7 +1404,7 @@ export default function Market({
             </button>
             <button
               onClick={() => onAdd("home", "realestate")}
-              className="min-h-[52px] rounded-xl bg-[#1E6B47] text-[16px] font-bold text-white"
+              className="min-h-[52px] rounded-xl bg-[#077A55] text-[16px] font-bold text-white"
             >
               + ลงให้เช่า / ขาย
               <span className="block text-xs font-semibold text-white/80">
@@ -1431,7 +1431,7 @@ export default function Market({
                 key={k || "all"}
                 onClick={() => setSub(k)}
                 aria-pressed={sub === k}
-                className={`min-h-[42px] whitespace-nowrap rounded-full px-3 text-[15px] ${sub === k ? "bg-[#15201A] font-bold text-white" : "border border-[#C9D1CB] bg-white"}`}
+                className={`min-h-[42px] whitespace-nowrap rounded-full px-3 text-[15px] ${sub === k ? "bg-[#13243A] font-bold text-white" : "border border-[#C8D5E0] bg-white"}`}
               >
                 {e} {t}
               </button>
@@ -1540,11 +1540,11 @@ export default function Market({
                 <b className="block">
                   บริการจากเพื่อนบ้าน {services.length} ราย
                 </b>
-                <span className="text-sm text-[#45504A]">
+                <span className="text-sm text-[#44526A]">
                   ตัดผม ติว ถ่ายรูป แม่บ้าน รับส่ง
                 </span>
               </span>
-              <span className="text-xl text-[#45504A]">›</span>
+              <span className="text-xl text-[#44526A]">›</span>
             </button>
           )}
           {nothing && (
@@ -1567,7 +1567,7 @@ export default function Market({
               {onAsk && (
                 <button
                   onClick={onAsk}
-                  className="min-h-[48px] w-full rounded-xl border-2 border-[#15201A] font-bold"
+                  className="min-h-[48px] w-full rounded-xl border-2 border-[#13243A] font-bold"
                 >
                   📢 ประกาศหา ให้เพื่อนบ้านที่มีติดต่อมา
                 </button>
@@ -1592,8 +1592,8 @@ export default function Market({
         <div className="space-y-2 p-3">
           {!choosing ? (
             <>
-              <p className="text-[15px] text-[#45504A]">
-                <b className="text-[#15201A]">
+              <p className="text-[15px] text-[#44526A]">
+                <b className="text-[#13243A]">
                   ขายอะไร มีบริการอะไร หรืออยากได้อะไร?
                 </b>{" "}
                 ลงให้เพื่อนบ้านเห็นได้ฟรี · ระบบไม่รับเงิน ตกลงกันเอง
@@ -1601,7 +1601,7 @@ export default function Market({
               <div className="grid grid-cols-[1fr_auto] gap-2">
                 <button
                   onClick={() => setChoosing(true)}
-                  className="min-h-[52px] rounded-xl bg-[#1E6B47] text-lg font-bold text-white"
+                  className="min-h-[52px] rounded-xl bg-[#077A55] text-lg font-bold text-white"
                 >
                   + ลงขาย / บริการ
                 </button>
@@ -1673,20 +1673,20 @@ export default function Market({
                 <button
                   key={t}
                   onClick={fn}
-                  className="flex min-h-[60px] w-full items-center gap-3 rounded-xl border-2 border-[#DCE2DD] bg-white px-3 text-left active:bg-[#F2F4F1]"
+                  className="flex min-h-[60px] w-full items-center gap-3 rounded-xl border-2 border-[#DCE6EE] bg-white px-3 text-left active:bg-[#F3F9FD]"
                 >
                   <span className="text-3xl" aria-hidden="true">
                     {e}
                   </span>
                   <span className="min-w-0 flex-1">
                     <b className="block text-[16px]">{t}</b>
-                    <span className="text-sm text-[#45504A]">{h}</span>
+                    <span className="text-sm text-[#44526A]">{h}</span>
                   </span>
                 </button>
               ))}
               <button
                 onClick={() => setChoosing(false)}
-                className="min-h-[44px] w-full text-[15px] text-[#45504A] underline"
+                className="min-h-[44px] w-full text-[15px] text-[#44526A] underline"
               >
                 ยกเลิก
               </button>

@@ -159,7 +159,7 @@ export function WaterView({
     <div className="space-y-3">
       {trips.length > 0 && <TripsStrip trips={trips} onFocus={onFocusTrip} />}
       <div
-        className={`relative isolate overflow-hidden bg-white ${tall ? "h-[calc(100dvh-236px)] min-h-[360px] border-y border-[#DCE2DD] sm:rounded-xl sm:border" : "h-[65vh] min-h-[320px] rounded-xl border border-neutral-300"}`}
+        className={`relative isolate overflow-hidden bg-white ${tall ? "h-[calc(100dvh-236px)] min-h-[360px] border-y border-[#DCE6EE] sm:rounded-xl sm:border" : "h-[65vh] min-h-[320px] rounded-xl border border-neutral-300"}`}
       >
         {children}
         <MapView

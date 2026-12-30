@@ -9,17 +9,17 @@ import { MediaStrip } from "./MediaGallery";
 // บ้านฉัน, the parts that make a household keep the page (7 Oct 2026; backend homeplus.py)
 
 function Box({ icon, title, sub, tone = "plain", children, right }) {
-  const frame = { plain: "border-t border-[#E6EBE7]", red: "-mx-4 border-y-2 border-[#B42318] bg-[#FDE8E6] px-4", amber: "-mx-4 bg-[#FFF8E1] px-4" }[tone];
+  const frame = { plain: "border-t border-[#E6EEF4]", red: "-mx-4 border-y-2 border-[#B42318] bg-[#FDE8E6] px-4", amber: "-mx-4 bg-[#FFF8E1] px-4" }[tone];
   return (
     <div className={`py-3 ${frame}`}>
       <div className="flex items-start gap-2">
-        <p className="min-w-0 flex-1 text-base font-bold text-[#15201A]">
+        <p className="min-w-0 flex-1 text-base font-bold text-[#13243A]">
           {icon && <span aria-hidden="true">{icon} </span>}
           {title}
         </p>
         {right}
       </div>
-      {sub && <p className="text-sm text-[#45504A]">{sub}</p>}
+      {sub && <p className="text-sm text-[#44526A]">{sub}</p>}
       <div className="mt-2 space-y-2">{children}</div>
     </div>
   );
@@ -47,7 +47,7 @@ export function CheckinCard({ info, onSaved, onContact, setErr }) {
   const mine = !again && c.mine;
   if (mine?.status === "ok")
     return (
-      <p className="mt-2 flex items-center gap-2 rounded-xl bg-[#E4F0E9] px-3 py-2 text-[15px] text-[#154D33]">
+      <p className="mt-2 flex items-center gap-2 rounded-xl bg-[#DDF6EA] px-3 py-2 text-[15px] text-[#075C43]">
         <span className="min-w-0 flex-1">
           ✅ <b>{c.title}</b> · ตอบแล้วว่าปลอดภัย
         </span>
@@ -86,7 +86,7 @@ export function CheckinCard({ info, onSaved, onContact, setErr }) {
             rows={2}
             maxLength={200}
             placeholder="ต้องการอะไร เช่น น้ำเข้าบ้าน ต้องย้ายคนแก่ ขาดยา (ไม่ใส่ก็ได้)"
-            className="w-full rounded-xl border border-[#A9B4AD] bg-white p-3 text-base"
+            className="w-full rounded-xl border border-[#A5B4C4] bg-white p-3 text-base"
           />
           <button onClick={() => send("help")} className={`${btn} w-full bg-[#B42318] text-white`}>
             ส่งให้ทีมอาสา
@@ -97,7 +97,7 @@ export function CheckinCard({ info, onSaved, onContact, setErr }) {
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-2">
-          <button onClick={() => send("ok")} className={`${btn} min-h-[60px] border-2 border-[#1E6B47] bg-white text-[17px] text-[#154D33]`}>
+          <button onClick={() => send("ok")} className={`${btn} min-h-[60px] border-2 border-[#077A55] bg-white text-[17px] text-[#075C43]`}>
             ✅ ปลอดภัยดี
           </button>
           <button onClick={() => setHelp(true)} className={`${btn} min-h-[60px] bg-[#B42318] text-[17px] text-white`}>
@@ -135,7 +135,7 @@ export function OutageRow({ info, forced, onFold, onChanged, setErr }) {
       tone={busy ? "amber" : "plain"}
       right={
         !busy && onFold ? (
-          <button onClick={onFold} className="-my-2 min-h-[44px] shrink-0 px-1 text-[15px] font-bold text-[#45504A]">
+          <button onClick={onFold} className="-my-2 min-h-[44px] shrink-0 px-1 text-[15px] font-bold text-[#44526A]">
             หุบ ▴
           </button>
         ) : null
@@ -157,7 +157,7 @@ export function OutageRow({ info, forced, onFold, onChanged, setErr }) {
             </p>
             <div className="mt-2 flex gap-2">
               {s.mine === "out" ? (
-                <button onClick={() => send(k, "back")} className={`${btn} flex-1 border-2 border-[#1E6B47] bg-white text-[#154D33]`}>
+                <button onClick={() => send(k, "back")} className={`${btn} flex-1 border-2 border-[#077A55] bg-white text-[#075C43]`}>
                   ✓ {x.back}
                 </button>
               ) : (
@@ -165,14 +165,14 @@ export function OutageRow({ info, forced, onFold, onChanged, setErr }) {
                   บ้านฉัน{x.out}
                 </button>
               )}
-              <a href={`tel:${x.tel}`} aria-label={`โทร ${x.org} ${x.tel}`} className={`${btn} flex shrink-0 items-center bg-[#15201A] text-white`}>
+              <a href={`tel:${x.tel}`} aria-label={`โทร ${x.org} ${x.tel}`} className={`${btn} flex shrink-0 items-center bg-[#13243A] text-white`}>
                 📞 {x.tel}
               </a>
             </div>
           </div>
         );
       })}
-      <p className="text-sm text-[#45504A]">แจ้งกันเองในหมู่บ้าน · โทรแจ้งการไฟฟ้า 1130 / การประปา 1125 ด้วย</p>
+      <p className="text-sm text-[#44526A]">แจ้งกันเองในหมู่บ้าน · โทรแจ้งการไฟฟ้า 1130 / การประปา 1125 ด้วย</p>
     </Box>
   );
 }
@@ -218,10 +218,10 @@ export function AidRow({ info, onChanged, setErr }) {
     return (
       <div
         key={a.id}
-        className={`rounded-2xl border p-3 ${info_ ? "border-[#DCE2DD] bg-[#F7F8F6]" : a.mine === "applied" ? "border-[#1E6B47] border-l-[6px] bg-[#EEF7F1]" : "border-[#E0A100] border-l-[6px] bg-white shadow-sm"}`}
+        className={`rounded-2xl border p-3 ${info_ ? "border-[#DCE6EE] bg-[#F7FBFE]" : a.mine === "applied" ? "border-[#077A55] border-l-[6px] bg-[#EEF7F1]" : "border-[#E0A100] border-l-[6px] bg-white shadow-sm"}`}
       >
         <div className="flex items-start gap-2">
-          <b className={`min-w-0 flex-1 leading-snug ${info_ ? "text-base" : "text-[15px] text-[#45504A]"}`}>{a.title}</b>
+          <b className={`min-w-0 flex-1 leading-snug ${info_ ? "text-base" : "text-[15px] text-[#44526A]"}`}>{a.title}</b>
           {left != null && left >= 0 && (
             <span
               className={`shrink-0 rounded-full px-2 py-0.5 text-sm font-bold ${left <= 3 ? "bg-[#B42318] text-white" : "bg-[#FDE8E6] text-[#B42318]"} ${left <= 7 && a.mine === "none" ? "anim-breathe" : ""}`}
@@ -230,12 +230,12 @@ export function AidRow({ info, onChanged, setErr }) {
             </span>
           )}
         </div>
-        {a.amount && <p className={`mt-0.5 font-bold leading-snug text-[#154D33] ${info_ ? "text-lg" : "text-xl"}`}>{a.amount.split("\n")[0]}</p>}
+        {a.amount && <p className={`mt-0.5 font-bold leading-snug text-[#075C43] ${info_ ? "text-lg" : "text-xl"}`}>{a.amount.split("\n")[0]}</p>}
         {a.deadline && <p className="text-[15px] font-bold text-[#B42318]">ยื่นภายใน {thaiDate(a.deadline)}</p>}
         <Fold open={shown}>
           <MediaStrip media={a.media || []} />
-          {a.amount?.includes("\n") && <p className="whitespace-pre-line text-sm text-[#33403A]">{a.amount.split("\n").slice(1).join("\n")}</p>}
-          {a.who && <p className="text-sm text-[#45504A]">{a.who}</p>}
+          {a.amount?.includes("\n") && <p className="whitespace-pre-line text-sm text-[#2F3F58]">{a.amount.split("\n").slice(1).join("\n")}</p>}
+          {a.who && <p className="text-sm text-[#44526A]">{a.who}</p>}
           {a.docs && (
             <p className="mt-1 whitespace-pre-line text-[15px] leading-relaxed">
               <b>{info_ ? "เงื่อนไข:" : "ต้องใช้:"}</b> {a.docs}
@@ -254,26 +254,26 @@ export function AidRow({ info, onChanged, setErr }) {
         </Fold>
         {!info_ && (
           <div className="mt-2 flex gap-2">
-            <button onClick={() => setHow((h) => (h.includes(a.id) ? h.filter((x) => x !== a.id) : [...h, a.id]))} aria-expanded={shown} className={`${btn} shrink-0 bg-[#F2F4F1]`}>
+            <button onClick={() => setHow((h) => (h.includes(a.id) ? h.filter((x) => x !== a.id) : [...h, a.id]))} aria-expanded={shown} className={`${btn} shrink-0 bg-[#F3F9FD]`}>
               วิธียื่น {shown ? "▴" : "▾"}
             </button>
             {a.mine === "applied" ? (
               <>
                 <div className="flex min-h-[48px] flex-1 flex-col justify-center">
-                  <p className="text-[15px] font-bold leading-tight text-[#154D33]">✓ บันทึกว่ายื่นแล้ว รอเงิน</p>
-                  <button onClick={() => mark(a.id, "none")} className="self-start text-sm text-[#45504A] underline">
+                  <p className="text-[15px] font-bold leading-tight text-[#075C43]">✓ บันทึกว่ายื่นแล้ว รอเงิน</p>
+                  <button onClick={() => mark(a.id, "none")} className="self-start text-sm text-[#44526A] underline">
                     กดผิด? ยกเลิก
                   </button>
                 </div>
                 <button
                   onClick={() => window.confirm(`บันทึกว่า "ได้รับเงินแล้ว" จริงไหม?\n${a.title}\n\n(เป็นแค่บันทึกกันลืมของบ้านคุณ แก้ทีหลังได้)`) && mark(a.id, "received")}
-                  className={`${btn} bg-[#1E6B47] text-white`}
+                  className={`${btn} bg-[#077A55] text-white`}
                 >
                   ได้เงินแล้ว
                 </button>
               </>
             ) : (
-              <button onClick={() => mark(a.id, "applied")} className={`${btn} flex-1 border-2 border-[#1E6B47] bg-white text-[#154D33]`}>
+              <button onClick={() => mark(a.id, "applied")} className={`${btn} flex-1 border-2 border-[#077A55] bg-white text-[#075C43]`}>
                 ✓ ยื่นแล้ว
               </button>
             )}
@@ -289,7 +289,7 @@ export function AidRow({ info, onChanged, setErr }) {
           💰
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-base font-bold leading-snug text-[#15201A]">เงินเยียวยาน้ำท่วม ที่บ้านคุณขอได้</p>
+          <p className="text-base font-bold leading-snug text-[#13243A]">เงินเยียวยาน้ำท่วม ที่บ้านคุณขอได้</p>
           {(() => {
             const todo = claim.filter((a) => a.mine !== "applied");
             const next = todo.filter((a) => a.deadline && days(a.deadline) >= 0).sort((x, y) => x.deadline.localeCompare(y.deadline))[0];
@@ -305,8 +305,8 @@ export function AidRow({ info, onChanged, setErr }) {
       </button>
       {boxOpen && (
         <div className="anim-in">
-          <p className="mt-1 text-sm text-[#45504A]">ทีมอาสารวบรวมจากประกาศของหน่วยงาน · ต้องยื่นกับหน่วยงานเองตามลิงก์ในแต่ละข้อ</p>
-          <p className="mt-1.5 rounded-xl bg-white/70 px-3 py-2 text-sm leading-snug text-[#33403A]">
+          <p className="mt-1 text-sm text-[#44526A]">ทีมอาสารวบรวมจากประกาศของหน่วยงาน · ต้องยื่นกับหน่วยงานเองตามลิงก์ในแต่ละข้อ</p>
+          <p className="mt-1.5 rounded-xl bg-white/70 px-3 py-2 text-sm leading-snug text-[#2F3F58]">
             📝 ปุ่ม <b>“ยื่นแล้ว”</b> และ <b>“ได้เงินแล้ว”</b> เป็นแค่<b>บันทึกกันลืม</b>ของบ้านคุณ <b>ไม่ใช่การยื่นเรื่อง</b> และไม่ใช่ระบบของหน่วยงาน · กดผิดแก้ได้เสมอ
           </p>
           <div className="mt-3 space-y-2">
@@ -324,11 +324,11 @@ export function AidRow({ info, onChanged, setErr }) {
               ))}
             {got.length > 0 && (
               <div id="myhome-aid-got" className="rounded-xl bg-white/70 px-3 py-2 transition-shadow">
-                <p className="text-sm font-bold text-[#154D33]">✓ บันทึกว่าได้รับเงินแล้ว</p>
+                <p className="text-sm font-bold text-[#075C43]">✓ บันทึกว่าได้รับเงินแล้ว</p>
                 {got.map((a) => (
                   <div key={a.id} className="flex min-h-[44px] items-center gap-2">
                     <span className="min-w-0 flex-1 text-[15px] leading-snug">{a.title}</span>
-                    <button onClick={() => mark(a.id, "applied")} className="shrink-0 text-sm font-bold text-[#45504A] underline">
+                    <button onClick={() => mark(a.id, "applied")} className="shrink-0 text-sm font-bold text-[#44526A] underline">
                       ยังไม่ได้รับ? แก้
                     </button>
                   </div>
@@ -380,7 +380,7 @@ export function PlanRow({ info, services, onPros, onSaved, onFold, setErr }) {
           <button onClick={() => setEdit({})} className={`${btn} border-2 border-[#B45F06] bg-white text-[#7A4104]`}>
             ยังต้องซ่อม
           </button>
-          <button onClick={() => store({})} className={`${btn} border-2 border-[#1E6B47] bg-white text-[#154D33]`}>
+          <button onClick={() => store({})} className={`${btn} border-2 border-[#077A55] bg-white text-[#075C43]`}>
             ไม่ต้องแล้ว
           </button>
         </div>
@@ -396,7 +396,7 @@ export function PlanRow({ info, services, onPros, onSaved, onFold, setErr }) {
               key={k}
               onClick={() => setEdit({ ...pick, [k]: pick[k] ? undefined : "todo" })}
               aria-pressed={!!pick[k]}
-              className={`min-h-[52px] rounded-xl border-2 px-2 text-left text-[15px] font-bold leading-tight ${pick[k] ? "border-[#1E6B47] bg-[#1E6B47] text-white" : "border-[#C9D1CB] bg-white"}`}
+              className={`min-h-[52px] rounded-xl border-2 px-2 text-left text-[15px] font-bold leading-tight ${pick[k] ? "border-[#077A55] bg-[#077A55] text-white" : "border-[#C8D5E0] bg-white"}`}
             >
               {pick[k] === "done" ? "✓ " : ""}
               {label}
@@ -406,11 +406,11 @@ export function PlanRow({ info, services, onPros, onSaved, onFold, setErr }) {
         <button
           onClick={() => store(Object.fromEntries(Object.entries(pick).filter(([, v]) => v)))}
           disabled={!Object.values(pick).some(Boolean)}
-          className={`${btn} w-full bg-[#1E6B47] text-white disabled:opacity-40`}
+          className={`${btn} w-full bg-[#077A55] text-white disabled:opacity-40`}
         >
           บันทึก แล้วดูช่าง
         </button>
-        <button onClick={() => setEdit(null)} className="min-h-[40px] w-full text-[15px] font-bold text-[#45504A] underline">
+        <button onClick={() => setEdit(null)} className="min-h-[40px] w-full text-[15px] font-bold text-[#44526A] underline">
           ยกเลิก
         </button>
       </Box>
@@ -425,7 +425,7 @@ export function PlanRow({ info, services, onPros, onSaved, onFold, setErr }) {
       title={title}
       right={
         !todo.length && onFold ? (
-          <button onClick={onFold} className="-my-2 min-h-[44px] shrink-0 px-1 text-[15px] font-bold text-[#45504A]">
+          <button onClick={onFold} className="-my-2 min-h-[44px] shrink-0 px-1 text-[15px] font-bold text-[#44526A]">
             หุบ ▴
           </button>
         ) : null
@@ -434,30 +434,30 @@ export function PlanRow({ info, services, onPros, onSaved, onFold, setErr }) {
       <div>
         <div className="flex items-baseline justify-between text-[15px]">
           <b>{todo.length ? `ซ่อมเสร็จ ${done.length} จาก ${keys.length}` : "ซ่อมครบทุกอย่างแล้ว 🎉"}</b>
-          <button onClick={() => setEdit({ ...plan })} className="min-h-[40px] text-[15px] font-bold text-[#45504A] underline">
+          <button onClick={() => setEdit({ ...plan })} className="min-h-[40px] text-[15px] font-bold text-[#44526A] underline">
             แก้รายการ
           </button>
         </div>
-        <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[#E6EBE7]">
-          <div className="h-full rounded-full bg-[#1E6B47]" style={{ width: `${keys.length ? (done.length / keys.length) * 100 : 100}%` }} />
+        <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[#E6EEF4]">
+          <div className="h-full rounded-full bg-[#077A55]" style={{ width: `${keys.length ? (done.length / keys.length) * 100 : 100}%` }} />
         </div>
       </div>
       {todo.map(([k, label, g]) => (
-        <div key={k} className="flex items-center gap-2 rounded-xl border border-[#DCE2DD] bg-white p-2 pl-3">
+        <div key={k} className="flex items-center gap-2 rounded-xl border border-[#DCE6EE] bg-white p-2 pl-3">
           <span className="min-w-0 flex-1 text-[15px] font-bold">{label}</span>
-          <button onClick={() => onPros(g)} className="min-h-[44px] shrink-0 rounded-lg bg-[#15201A] px-3 text-sm font-bold text-white">
+          <button onClick={() => onPros(g)} className="min-h-[44px] shrink-0 rounded-lg bg-[#13243A] px-3 text-sm font-bold text-white">
             หาช่าง{count(g) ? ` (${count(g)})` : ""}
           </button>
           <button
             onClick={() => store({ ...plan, [k]: "done" })}
             aria-label={`${label} เสร็จแล้ว`}
-            className="min-h-[44px] shrink-0 rounded-lg border-2 border-[#1E6B47] px-3 text-sm font-bold text-[#154D33]"
+            className="min-h-[44px] shrink-0 rounded-lg border-2 border-[#077A55] px-3 text-sm font-bold text-[#075C43]"
           >
             ✓ เสร็จ
           </button>
         </div>
       ))}
-      {done.length > 0 && <p className="text-sm text-[#45504A]">เสร็จแล้ว: {done.map(([, l]) => l).join(" · ")}</p>}
+      {done.length > 0 && <p className="text-sm text-[#44526A]">เสร็จแล้ว: {done.map(([, l]) => l).join(" · ")}</p>}
     </Box>
   );
 }
@@ -470,7 +470,7 @@ export function ReviewPrompt({ services }) {
   const call = load("calls", [])
     .filter((c) => now - c.at > 3 * 3600e3 && now - c.at < 14 * 864e5 && !asked.includes(c.id) && (services || []).some((s) => s.id === c.id))
     .pop();
-  if (thanks) return <p className="mt-2 rounded-xl bg-[#E4F0E9] p-3 text-[15px] font-bold text-[#154D33]">{thanks}</p>;
+  if (thanks) return <p className="mt-2 rounded-xl bg-[#DDF6EA] p-3 text-[15px] font-bold text-[#075C43]">{thanks}</p>;
   if (!call) return null;
   const done = () => {
     const a = [...asked, call.id];
@@ -487,10 +487,10 @@ export function ReviewPrompt({ services }) {
   return (
     <Box icon="📞" title={`คุณโทรหา ${call.name} เมื่อ${timeAgo(new Date(call.at))}`} sub="ใช้บริการแล้วเป็นยังไง บอกต่อให้เพื่อนบ้านเลือกง่ายขึ้น">
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={good} className={`${btn} bg-[#1E6B47] text-white`}>
+        <button onClick={good} className={`${btn} bg-[#077A55] text-white`}>
           👍 ดี แนะนำต่อ
         </button>
-        <button onClick={done} className={`${btn} border border-[#C9D1CB] bg-white`}>
+        <button onClick={done} className={`${btn} border border-[#C8D5E0] bg-white`}>
           ไม่ได้ใช้ / ยังไม่รู้
         </button>
       </div>

@@ -155,7 +155,7 @@ function PageTitle({ title, sub }) {
   return (
     <div className="mb-3 px-1">
       <h2 className="font-display text-2xl font-bold">{title}</h2>
-      {sub && <p className="text-[15px] text-[#45504A]">{sub}</p>}
+      {sub && <p className="text-[15px] text-[#44526A]">{sub}</p>}
     </div>
   );
 }
@@ -953,20 +953,20 @@ export default function RepairApp() {
       <>
         <section className="mt-3 grid grid-cols-3 gap-2" aria-label="ทางลัด">
           {[
-            ["🛍️", "ตลาด", "ของกิน ของใช้ บริการ", () => showTab("market")],
-            ["🔧", "ช่าง", "ไฟ ประปา แอร์", () => openPros("")],
-            ["♻️", "ขยะ", "วันรถซอยคุณ", () => showTab("waste")],
-          ].map(([e, t, h, fn]) => (
+            ["🛍️", "ตลาด", "ของกิน ของใช้", () => showTab("market"), "ic-coral"],
+            ["🔧", "ช่าง", "ไฟ ประปา แอร์", () => openPros(""), "ic-sky"],
+            ["♻️", "ขยะ", "วันรถซอยคุณ", () => showTab("waste"), "ic-green"],
+          ].map(([e, t, h, fn, tone]) => (
             <button
               key={t}
               onClick={fn}
-              className="flex min-h-[84px] flex-col items-center justify-center rounded-2xl bg-white px-1 text-center shadow-sm active:bg-[#E4F0E9]"
+              className="flex min-h-[116px] flex-col items-center justify-center rounded-[20px] bg-white px-1 py-3 text-center shadow-[0_4px_16px_rgba(19,36,58,0.08)] active:bg-[#DDF6EA]"
             >
-              <span className="text-3xl" aria-hidden="true">
+              <span className={`ic mb-1.5 ${tone}`} aria-hidden="true">
                 {e}
               </span>
-              <b className="text-[16px] leading-tight">{t}</b>
-              <span className="text-xs text-[#45504A]">{h}</span>
+              <b className="text-[17px] leading-tight">{t}</b>
+              <span className="text-xs text-[#44526A]">{h}</span>
             </button>
           ))}
         </section>
@@ -990,11 +990,11 @@ export default function RepairApp() {
 
   return (
     <TextsContext.Provider value={home.texts || {}}>
-      <div className="min-h-screen bg-[#F2F4F1] text-[#15201A]">
+      <div className="min-h-screen bg-[#F3F9FD] text-[#13243A]">
         {peek && (
           <div
             key={peek.key}
-            className={`peek fixed inset-x-3 bottom-[76px] z-40 mx-auto max-w-md rounded-2xl border-2 bg-white p-2 shadow-xl ${peek.leaving ? "peek-out" : "peek-in"} ${peek.kind === "home" ? "border-[#1E6B47]" : "border-[#E0A100]"}`}
+            className={`peek fixed inset-x-3 bottom-[76px] z-40 mx-auto max-w-md rounded-2xl border-2 bg-white p-2 shadow-xl ${peek.leaving ? "peek-out" : "peek-in"} ${peek.kind === "home" ? "border-[#077A55]" : "border-[#E0A100]"}`}
             role="status"
           >
             <div className="flex items-center gap-2">
@@ -1006,7 +1006,7 @@ export default function RepairApp() {
                 />
               ) : (
                 <span
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#F2F4F1] text-3xl"
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#F3F9FD] text-3xl"
                   aria-hidden="true"
                 >
                   🐾
@@ -1020,7 +1020,7 @@ export default function RepairApp() {
                 className="min-w-0 flex-1 text-left"
               >
                 <span
-                  className={`block text-sm font-bold ${peek.kind === "home" ? "text-[#154D33]" : "text-[#B42318]"}`}
+                  className={`block text-sm font-bold ${peek.kind === "home" ? "text-[#075C43]" : "text-[#B42318]"}`}
                 >
                   {peek.kind === "home"
                     ? "🎉 เจอแล้ว! กลับบ้านแล้ว"
@@ -1034,7 +1034,7 @@ export default function RepairApp() {
               <button
                 onClick={closePeek}
                 aria-label="ปิด"
-                className="min-h-[44px] min-w-[40px] shrink-0 text-[#45504A]"
+                className="min-h-[44px] min-w-[40px] shrink-0 text-[#44526A]"
               >
                 ✕
               </button>
@@ -1049,13 +1049,13 @@ export default function RepairApp() {
         {page === "community" && !sheet && (
           <button
             onClick={() => setSheet({ type: "postPick" })}
-            className={`fixed ${admin ? "bottom-[calc(112px+env(safe-area-inset-bottom))]" : "bottom-[calc(68px+env(safe-area-inset-bottom))]"} right-4 z-[800] flex min-h-[52px] items-center gap-1.5 rounded-full bg-[#1E6B47] px-5 text-base font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.3)] active:bg-[#154D33]`}
+            className={`fixed ${admin ? "bottom-[calc(112px+env(safe-area-inset-bottom))]" : "bottom-[calc(68px+env(safe-area-inset-bottom))]"} right-4 z-[800] flex min-h-[52px] items-center gap-1.5 rounded-full bg-[#077A55] px-5 text-base font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.3)] active:bg-[#075C43]`}
           >
             ✏️ ลงประกาศ
           </button>
         )}
         {/* the status row at the bottom (water, weather, bell, share); the menu is on top */}
-        <header className="fixed inset-x-0 bottom-0 z-[900] bg-[#15201A] pb-[env(safe-area-inset-bottom)] text-white shadow-[0_-2px_8px_rgba(0,0,0,0.25)]">
+        <header className="fixed inset-x-0 bottom-0 z-[900] bg-[#13243A] pb-[env(safe-area-inset-bottom)] text-white shadow-[0_-2px_8px_rgba(0,0,0,0.25)]">
           {!online && (
             <p className="bg-red-700 px-3 py-1 text-center text-sm font-bold">
               ⚠️ เชื่อมต่อไม่ได้ กำลังลองใหม่
@@ -1221,7 +1221,7 @@ export default function RepairApp() {
                   <h3 className="text-lg font-bold">
                     🗂️ งานช่างจากกระดานขอแรง (เดิม · {hires.length})
                   </h3>
-                  <p className="text-[15px] text-[#45504A]">
+                  <p className="text-[15px] text-[#44526A]">
                     มีค่าจ้าง · เป็นช่าง? กดดูเบอร์ แล้วโทรตกลงราคากันเอง
                   </p>
                   <HireList jobs={hires} setJobs={setJobs} admin={admin} />
@@ -1255,10 +1255,10 @@ export default function RepairApp() {
                 sub="หาย·เจอ · ขอแรง ยืม ให้ · คุยกัน · แจ้งปัญหาบนแผนที่"
               />
               <nav
-                className="sticky top-[64px] z-[40] -mx-3 mb-3 bg-[#F2F4F1]/95 px-3 py-2 backdrop-blur sm:-mx-4 sm:px-4"
+                className="sticky top-[64px] z-[40] -mx-3 mb-3 bg-[#F3F9FD]/95 px-3 py-2 backdrop-blur sm:-mx-4 sm:px-4"
                 aria-label="เพื่อนบ้าน"
               >
-                <div className="grid grid-cols-4 gap-1 rounded-2xl border border-[#E3E7E2] bg-white p-1 shadow-sm">
+                <div className="grid grid-cols-4 gap-1 rounded-2xl border border-[#E1EAF1] bg-white p-1 shadow-sm">
                   {GROUPS.map(([g, icon, name]) => {
                     const on = groupOf(tab) === g;
                     const n =
@@ -1282,7 +1282,7 @@ export default function RepairApp() {
                               )
                         }
                         aria-current={on ? "page" : undefined}
-                        className={`relative flex min-h-[54px] flex-col items-center justify-center rounded-xl text-[15px] leading-tight transition-colors ${on ? "bg-[#15201A] font-bold text-white" : "text-[#33403A]"}`}
+                        className={`relative flex min-h-[54px] flex-col items-center justify-center rounded-xl text-[15px] leading-tight transition-colors ${on ? "bg-[#13243A] font-bold text-white" : "text-[#2F3F58]"}`}
                       >
                         <span className="text-lg" aria-hidden="true">
                           {icon}
@@ -1290,7 +1290,7 @@ export default function RepairApp() {
                         {name}
                         {n > 0 && (
                           <span
-                            className={`absolute right-1.5 top-1 rounded-full px-1.5 text-xs font-bold text-white ${g === "lost" ? "bg-[#B42318]" : "bg-[#1E6B47]"}`}
+                            className={`absolute right-1.5 top-1 rounded-full px-1.5 text-xs font-bold text-white ${g === "lost" ? "bg-[#B42318]" : "bg-[#077A55]"}`}
                           >
                             {n}
                           </span>
@@ -1349,7 +1349,7 @@ export default function RepairApp() {
                       onOpen={(t, id) => goItem(t, id)}
                     />
                     <div
-                      className="grid grid-cols-2 gap-1 rounded-2xl bg-[#E6EBE7] p-1"
+                      className="grid grid-cols-2 gap-1 rounded-2xl bg-[#E6EEF4] p-1"
                       role="tablist"
                     >
                       {["jobs", "lend"].map((k) => (
@@ -1361,7 +1361,7 @@ export default function RepairApp() {
                             save("helpTab", k);
                             pick(k);
                           }}
-                          className={`min-h-[46px] rounded-xl text-[15px] ${tab === k ? "bg-white font-bold shadow-sm" : "text-[#45504A]"}`}
+                          className={`min-h-[46px] rounded-xl text-[15px] ${tab === k ? "bg-white font-bold shadow-sm" : "text-[#44526A]"}`}
                         >
                           {MAIN_TABS[k][0]} {MAIN_TABS[k][1]}
                           {counts[k] > 0 ? ` · ${counts[k]}` : ""}
@@ -1477,7 +1477,7 @@ export default function RepairApp() {
                 <h2 className="font-display min-w-0 flex-1 text-xl font-bold">
                   แผนที่หมู่บ้าน
                 </h2>
-                <span className="shrink-0 text-sm text-[#45504A]">
+                <span className="shrink-0 text-sm text-[#44526A]">
                   {floodOn
                     ? waterSub(water)
                     : `จุดปัญหา ${openIssues.length} จุด`}
@@ -1488,7 +1488,7 @@ export default function RepairApp() {
                   {placesNow.map((p) => (
                     <span
                       key={p.id}
-                      className={`rounded-full px-3 py-1 text-sm font-bold ${p.state === "on" ? "bg-[#E4F0E9] text-[#154D33]" : "bg-[#FFF3D6] text-[#7A4104]"}`}
+                      className={`rounded-full px-3 py-1 text-sm font-bold ${p.state === "on" ? "bg-[#DDF6EA] text-[#075C43]" : "bg-[#FFF3D6] text-[#7A4104]"}`}
                     >
                       {p.emoji} {p.name} ·{" "}
                       {p.state === "on"
@@ -1500,7 +1500,7 @@ export default function RepairApp() {
               )}
               {show3d && (
                 <section className="-mx-3 sm:mx-0">
-                  <div className="h-[calc(100dvh-236px)] min-h-[360px] border-y border-[#DCE2DD] sm:overflow-hidden sm:rounded-xl sm:border">
+                  <div className="h-[calc(100dvh-236px)] min-h-[360px] border-y border-[#DCE6EE] sm:overflow-hidden sm:rounded-xl sm:border">
                     <Suspense
                       fallback={
                         <p className="grid h-full place-items-center text-neutral-600">
@@ -1518,7 +1518,7 @@ export default function RepairApp() {
                         {admin && (
                           <button
                             onClick={() => setEdit3d(true)}
-                            className="absolute bottom-[164px] right-3 z-10 flex min-h-[44px] items-center gap-1 rounded-full bg-[#15201A] px-3 text-[15px] font-bold text-white shadow-lg"
+                            className="absolute bottom-[164px] right-3 z-10 flex min-h-[44px] items-center gap-1 rounded-full bg-[#13243A] px-3 text-[15px] font-bold text-white shadow-lg"
                           >
                             🛠️ แก้อาคาร
                           </button>
@@ -1526,20 +1526,20 @@ export default function RepairApp() {
                         <div className="absolute bottom-10 left-2 z-10 flex flex-col items-start gap-1.5">
                           <button
                             onClick={() => setSheet({ type: "issueHistory" })}
-                            className="flex min-h-[44px] items-center gap-1 rounded-full border border-[#D5DBD6] bg-white/95 px-3 text-[15px] font-bold shadow"
+                            className="flex min-h-[44px] items-center gap-1 rounded-full border border-[#D6E0E9] bg-white/95 px-3 text-[15px] font-bold shadow"
                           >
                             🕘 ประวัติ
                           </button>
                           <button
                             onClick={() => pickMap("2d")}
-                            className="flex min-h-[44px] items-center gap-1 rounded-full border border-[#D5DBD6] bg-white/95 px-3 text-[15px] font-bold shadow"
+                            className="flex min-h-[44px] items-center gap-1 rounded-full border border-[#D6E0E9] bg-white/95 px-3 text-[15px] font-bold shadow"
                           >
                             🗺️ แผนที่ 2D · น้ำ · เสียงตามสาย
                           </button>
                         </div>
                         <button
                           onClick={() => setSheet({ type: "quickReport" })}
-                          className="absolute bottom-24 right-3 z-10 flex min-h-[52px] items-center gap-1.5 rounded-full bg-[#1E6B47] px-4 text-base font-bold text-white shadow-lg active:bg-[#154D33]"
+                          className="absolute bottom-24 right-3 z-10 flex min-h-[52px] items-center gap-1.5 rounded-full bg-[#077A55] px-4 text-base font-bold text-white shadow-lg active:bg-[#075C43]"
                         >
                           📍 แจ้งจุดปัญหา
                         </button>
@@ -1581,7 +1581,7 @@ export default function RepairApp() {
                         onClick={() =>
                           floodOn ? setView3d(true) : pickMap("3d")
                         }
-                        className="flex min-h-[44px] items-center gap-1 rounded-full border border-[#D5DBD6] bg-white/95 px-3 text-[15px] font-bold shadow"
+                        className="flex min-h-[44px] items-center gap-1 rounded-full border border-[#D6E0E9] bg-white/95 px-3 text-[15px] font-bold shadow"
                       >
                         🏙️ ดูแบบ 3D
                       </button>
@@ -1591,14 +1591,14 @@ export default function RepairApp() {
                           save("speakerLayer", !speakerOn);
                         }}
                         aria-pressed={speakerOn}
-                        className={`flex min-h-[44px] items-center gap-1 rounded-full border px-3 text-[15px] font-bold shadow ${speakerOn ? "border-[#15201A] bg-[#15201A] text-white" : "border-[#D5DBD6] bg-white/95"}`}
+                        className={`flex min-h-[44px] items-center gap-1 rounded-full border px-3 text-[15px] font-bold shadow ${speakerOn ? "border-[#13243A] bg-[#13243A] text-white" : "border-[#D6E0E9] bg-white/95"}`}
                       >
                         📢 เสียงตามสาย {speakerOn ? "✓" : ""}
                       </button>
                       {speakerOn && (
                         <span className="rounded-lg bg-white/95 px-2 py-1 text-xs shadow">
                           <span className="text-[#B42318]">■</span> ไม่ได้ยิน ·{" "}
-                          <span className="text-[#1E6B47]">■</span> ได้ยินชัด ·{" "}
+                          <span className="text-[#077A55]">■</span> ได้ยินชัด ·{" "}
                           {speakerPts ? `${speakerPts.length} บ้านตอบ` : "…"}
                         </span>
                       )}
@@ -1607,7 +1607,7 @@ export default function RepairApp() {
                           onClick={() =>
                             window.dispatchEvent(new Event("speaker:go"))
                           }
-                          className="min-h-[40px] rounded-full bg-[#15201A] px-3 text-sm font-bold text-white shadow"
+                          className="min-h-[40px] rounded-full bg-[#13243A] px-3 text-sm font-bold text-white shadow"
                         >
                           บ้านฉันได้ยินไหม? ตอบ ›
                         </button>
@@ -1615,13 +1615,13 @@ export default function RepairApp() {
                     </div>
                     <button
                       onClick={() => setSheet({ type: "issueHistory" })}
-                      className="absolute right-3 top-3 z-[650] flex min-h-[44px] items-center gap-1 rounded-full border border-[#D5DBD6] bg-white/95 px-3 text-[15px] font-bold shadow"
+                      className="absolute right-3 top-3 z-[650] flex min-h-[44px] items-center gap-1 rounded-full border border-[#D6E0E9] bg-white/95 px-3 text-[15px] font-bold shadow"
                     >
                       🕘 ประวัติ
                     </button>
                     <button
                       onClick={() => setSheet({ type: "quickReport" })}
-                      className="absolute bottom-24 right-3 z-[650] flex min-h-[52px] items-center gap-1.5 rounded-full bg-[#1E6B47] px-4 text-base font-bold text-white shadow-lg active:bg-[#154D33]"
+                      className="absolute bottom-24 right-3 z-[650] flex min-h-[52px] items-center gap-1.5 rounded-full bg-[#077A55] px-4 text-base font-bold text-white shadow-lg active:bg-[#075C43]"
                     >
                       📍 แจ้งจุดปัญหา
                     </button>
@@ -1679,12 +1679,12 @@ export default function RepairApp() {
                   return (
                     <div
                       key={k}
-                      className={`rounded-2xl border-2 p-3 ${muted ? "border-[#DCE2DD] opacity-60" : b.level === "important" ? "border-[#B42318] bg-[#FDE8E6]" : "border-[#1E6B47] bg-[#E4F0E9]"}`}
+                      className={`rounded-2xl border-2 p-3 ${muted ? "border-[#DCE6EE] opacity-60" : b.level === "important" ? "border-[#B42318] bg-[#FDE8E6]" : "border-[#077A55] bg-[#DDF6EA]"}`}
                     >
                       <div className="flex items-center gap-2">
                         <b className="min-w-0 flex-1 text-base">{name}</b>
                         <span
-                          className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${b.level === "important" ? "bg-[#B42318] text-white" : "bg-[#1E6B47] text-white"}`}
+                          className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${b.level === "important" ? "bg-[#B42318] text-white" : "bg-[#077A55] text-white"}`}
                         >
                           {muted
                             ? "ล้างแล้ว · ยังค้างอยู่"
@@ -1728,7 +1728,7 @@ export default function RepairApp() {
                         {!muted && (
                           <button
                             onClick={() => clearNotes([k])}
-                            className="min-h-[44px] shrink-0 rounded-xl px-3 text-[15px] font-bold text-[#45504A] underline"
+                            className="min-h-[44px] shrink-0 rounded-xl px-3 text-[15px] font-bold text-[#44526A] underline"
                           >
                             ล้าง
                           </button>
@@ -1740,12 +1740,12 @@ export default function RepairApp() {
               {live.length > 0 && (
                 <button
                   onClick={() => clearNotes(Object.keys(notes))}
-                  className="min-h-[52px] w-full rounded-xl border-2 border-[#15201A] text-base font-bold"
+                  className="min-h-[52px] w-full rounded-xl border-2 border-[#13243A] text-base font-bold"
                 >
                   🔕 ล้างการแจ้งเตือนทั้งหมด
                 </button>
               )}
-              <p className="text-sm text-[#45504A]">
+              <p className="text-sm text-[#44526A]">
                 ล้างแล้วจะเหลือจุดจางๆ บนปุ่มจนกว่าเรื่องนั้นจะจบ ไม่ต้องรีบ
                 ช่วยได้เมื่อสะดวก · ถ้ามีเรื่องใหม่ จะเตือนอีกครั้ง
               </p>
@@ -1838,7 +1838,7 @@ export default function RepairApp() {
                 ...groups.filter((g) => g[0] !== here),
               ].map(([g, title, opts]) => (
                 <div key={g} className="mb-3">
-                  <p className="mb-1 px-1 text-sm font-bold text-[#45504A]">
+                  <p className="mb-1 px-1 text-sm font-bold text-[#44526A]">
                     {title}
                   </p>
                   <div className="space-y-1.5">
@@ -1846,7 +1846,7 @@ export default function RepairApp() {
                       <button
                         key={text}
                         onClick={go}
-                        className="card flex min-h-[56px] w-full items-center gap-3 p-3 text-left active:bg-[#F2F4F1]"
+                        className="card flex min-h-[56px] w-full items-center gap-3 p-3 text-left active:bg-[#F3F9FD]"
                       >
                         <span className="text-2xl" aria-hidden="true">
                           {icon}
@@ -1856,7 +1856,7 @@ export default function RepairApp() {
                             {text}
                           </b>
                           {sub && (
-                            <span className="block text-sm text-[#45504A]">
+                            <span className="block text-sm text-[#44526A]">
                               {sub}
                             </span>
                           )}
@@ -2003,7 +2003,7 @@ export default function RepairApp() {
               </button>
               <button
                 onClick={() => setSheet(null)}
-                className="min-h-[48px] w-full rounded-xl border border-[#C9D1CB] font-bold"
+                className="min-h-[48px] w-full rounded-xl border border-[#C8D5E0] font-bold"
               >
                 เสร็จแล้ว
               </button>
@@ -2159,7 +2159,7 @@ export default function RepairApp() {
                 }}
               />
             </ul>
-            <p className="mt-2 text-sm text-[#45504A]">
+            <p className="mt-2 text-sm text-[#44526A]">
               ใครเห็นว่าเคลียร์แล้วกดบอกได้ · ถ้ายังไม่หาย กด “ยังไม่หาย”
               ในหน้าปัญหาซอยได้
             </p>
@@ -2342,7 +2342,79 @@ export function eventSpot(e) {
 }
 
 // Red call-out box for a volunteer work session; tap = show it on the map
-function EventBox({ ev, onMap }) {
+// 30 Dec: happy events (merit-making, New Year, fairs) get a bright card, not the red works/warning box
+const FESTIVE = ["🎉", "🙏", "🎊", "🎈", "🎄", "🎁", "💦"];
+function FestiveBox({ ev, onMap }) {
+  const linked = ev.tab || ev.line?.length || ev.lat != null;
+  return (
+    <section className="mb-3 overflow-hidden rounded-[24px] bg-white shadow-[0_6px_24px_rgba(19,36,58,0.12)]">
+      <div className="hero-festive relative px-4 pb-4 pt-5 text-[#13243A]">
+        <span className="confetti" aria-hidden="true" />
+        <div className="relative flex items-center gap-3">
+          <span className="g-float text-5xl" aria-hidden="true">
+            {ev.icon}
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display break-words text-[22px] font-bold leading-tight">
+              {ev.title}
+            </h2>
+            {ev.when && (
+              <p className="mt-1.5 inline-block rounded-full bg-white px-3 py-0.5 text-[15px] font-bold">
+                🗓️ {ev.when}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="px-4 pb-4 pt-3">
+        {ev.sub && <p className="text-base leading-snug">{ev.sub}</p>}
+        <MediaStrip media={ev.media || []} size={88} />
+        {ev.items?.length > 0 && (
+          <ul className="mt-2 space-y-2">
+            {ev.items.map((t, i) => {
+              const [head, ...rest] = t.split("|");
+              return (
+                <li
+                  key={i}
+                  className={`rounded-2xl px-3.5 py-2.5 leading-snug ${["bg-[#FFEDE6]", "bg-[#E2F3FE]", "bg-[#DDF6EA]"][i % 3]}`}
+                >
+                  <b className="block text-[17px]">{head.trim()}</b>
+                  {rest.map((r, n) => (
+                    <span key={n} className="block text-[15px]">
+                      {r.trim()}
+                    </span>
+                  ))}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {ev.link && (
+          <a
+            href={ev.link}
+            className="mt-3 flex min-h-[52px] w-full items-center justify-center rounded-xl bg-[#077A55] px-3 text-center text-lg font-bold text-white"
+          >
+            {ev.link_label || "ดูรายละเอียด ›"}
+          </a>
+        )}
+        {linked && (
+          <button
+            onClick={onMap}
+            className="mt-2 min-h-[44px] w-full rounded-xl border-2 border-[#13243A] bg-white font-semibold"
+          >
+            ดูจุดบนแผนที่ ›
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function EventBox(props) {
+  return FESTIVE.includes(props.ev.icon) ? <FestiveBox {...props} /> : <WorkBox {...props} />;
+}
+
+function WorkBox({ ev, onMap }) {
   const [plan, setPlan] = useState(false);
   const [planMounted, setPlanMounted] = useState(false); // keep the maps once drawn: removing a Leaflet map mid-zoom crashes it
   const linked = ev.tab || ev.line?.length || ev.lat != null;

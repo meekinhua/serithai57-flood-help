@@ -12,7 +12,7 @@ const KINDS = [
   ["cat", "🐈", "แมว"],
   ["pet", "🐾", "อื่นๆ"],
 ];
-const box = "min-h-[50px] w-full rounded-xl border border-[#A9B4AD] bg-white px-3 text-base";
+const box = "min-h-[50px] w-full rounded-xl border border-[#A5B4C4] bg-white px-3 text-base";
 const btn = "min-h-[50px] rounded-xl px-3 text-[15px] font-bold";
 
 function Face({ p, size = "h-16 w-16" }) {
@@ -20,7 +20,7 @@ function Face({ p, size = "h-16 w-16" }) {
   return photo ? (
     <img src={mediaUrl(photo.id, "thumb")} alt={p.name} className={`${size} shrink-0 rounded-2xl object-cover`} />
   ) : (
-    <span className={`${size} flex shrink-0 items-center justify-center rounded-2xl bg-[#F2F4F1] text-3xl`} aria-hidden="true">
+    <span className={`${size} flex shrink-0 items-center justify-center rounded-2xl bg-[#F3F9FD] text-3xl`} aria-hidden="true">
       {(KINDS.find((k) => k[0] === p.kind) || KINDS[2])[1]}
     </span>
   );
@@ -45,14 +45,14 @@ function PetForm({ house, pet, onSaved, onClose, onDelete, setErr }) {
     }
   }
   return (
-    <div className="space-y-3 rounded-2xl bg-[#F7F8F6] p-3">
+    <div className="space-y-3 rounded-2xl bg-[#F7FBFE] p-3">
       <div className="grid grid-cols-3 gap-2">
         {KINDS.map(([k, icon, label]) => (
           <button
             key={k}
             onClick={() => setF({ ...f, kind: k })}
             aria-pressed={f.kind === k}
-            className={`min-h-[48px] rounded-xl border-2 text-[15px] font-bold ${f.kind === k ? "border-[#1E6B47] bg-[#1E6B47] text-white" : "border-[#C9D1CB] bg-white"}`}
+            className={`min-h-[48px] rounded-xl border-2 text-[15px] font-bold ${f.kind === k ? "border-[#077A55] bg-[#077A55] text-white" : "border-[#C8D5E0] bg-white"}`}
           >
             {icon} {label}
           </button>
@@ -65,10 +65,10 @@ function PetForm({ house, pet, onSaved, onClose, onDelete, setErr }) {
         <MediaPicker items={media} setItems={setMedia} max={3} allowVideo={false} />
       </div>
       <div className="flex gap-2">
-        <button onClick={submit} disabled={busy || attached.busy || !f.name.trim()} className={`${btn} flex-1 bg-[#1E6B47] text-white disabled:opacity-40`}>
+        <button onClick={submit} disabled={busy || attached.busy || !f.name.trim()} className={`${btn} flex-1 bg-[#077A55] text-white disabled:opacity-40`}>
           {attached.busy ? "รอรูปอัปโหลด…" : "บันทึก"}
         </button>
-        <button onClick={onClose} className={`${btn} border border-[#C9D1CB] bg-white`}>
+        <button onClick={onClose} className={`${btn} border border-[#C8D5E0] bg-white`}>
           ปิด
         </button>
       </div>
@@ -108,11 +108,11 @@ function LostNow({ house, pet, onPosted, onClose, setErr }) {
         <button onClick={post} disabled={busy || !f.name.trim() || f.phone.trim().length < 3} className={`${btn} flex-1 bg-[#B42318] text-white disabled:opacity-40`}>
           {busy ? "กำลังประกาศ…" : "📢 ประกาศทั้งหมู่บ้านเลย"}
         </button>
-        <button onClick={onClose} className={`${btn} border border-[#C9D1CB] bg-white`}>
+        <button onClick={onClose} className={`${btn} border border-[#C8D5E0] bg-white`}>
           ยกเลิก
         </button>
       </div>
-      <p className="text-sm text-[#45504A]">ขึ้นหน้าแรกของทุกคนทันที · เจอแล้วกด “เจอแล้ว” ที่นี่</p>
+      <p className="text-sm text-[#44526A]">ขึ้นหน้าแรกของทุกคนทันที · เจอแล้วกด “เจอแล้ว” ที่นี่</p>
     </div>
   );
 }
@@ -144,22 +144,22 @@ export default function PetsRow({ house, setErr, onLostPosted, onOpenLost }) {
             setNo(false);
             save("petsNo", false);
           }}
-          className="block min-h-[40px] border-t border-[#E6EBE7] pt-1 text-sm text-[#45504A] underline"
+          className="block min-h-[40px] border-t border-[#E6EEF4] pt-1 text-sm text-[#44526A] underline"
         >
           🐾 เลี้ยงหมาแมว? ลงรูปน้องไว้
         </button>
       );
     return (
-      <div id="myhome-pets" className="border-t border-[#E6EBE7] py-3">
+      <div id="myhome-pets" className="border-t border-[#E6EEF4] py-3">
         <div className="flex items-start gap-3 rounded-2xl bg-[#FFF8E1] p-3">
           <span className="text-3xl" aria-hidden="true">
             🐶
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-base font-bold leading-snug">เลี้ยงหมาแมว? ลงรูปน้องไว้ก่อน</p>
-            <p className="text-[15px] leading-snug text-[#33403A]">ถ้าวันไหนน้องหาย กดปุ่มเดียว ประกาศพร้อมรูปขึ้นหน้าแรกของทั้งหมู่บ้านทันที ไม่ต้องรีบหารูป</p>
+            <p className="text-[15px] leading-snug text-[#2F3F58]">ถ้าวันไหนน้องหาย กดปุ่มเดียว ประกาศพร้อมรูปขึ้นหน้าแรกของทั้งหมู่บ้านทันที ไม่ต้องรีบหารูป</p>
             <div className="mt-2 flex gap-2">
-              <button onClick={() => setEdit("new")} className={`${btn} flex-1 bg-[#1E6B47] text-white`}>
+              <button onClick={() => setEdit("new")} className={`${btn} flex-1 bg-[#077A55] text-white`}>
                 + ลงน้องของฉัน
               </button>
               <button
@@ -167,7 +167,7 @@ export default function PetsRow({ house, setErr, onLostPosted, onOpenLost }) {
                   setNo(true);
                   save("petsNo", true);
                 }}
-                className={`${btn} text-[#45504A] underline`}
+                className={`${btn} text-[#44526A] underline`}
               >
                 ไม่ได้เลี้ยง
               </button>
@@ -179,11 +179,11 @@ export default function PetsRow({ house, setErr, onLostPosted, onOpenLost }) {
   }
 
   return (
-    <div id="myhome-pets" className="space-y-2 border-t border-[#E6EBE7] py-3">
+    <div id="myhome-pets" className="space-y-2 border-t border-[#E6EEF4] py-3">
       <div className="flex items-center gap-2">
         <p className="min-w-0 flex-1 text-base font-bold">🐾 สัตว์เลี้ยงบ้านฉัน</p>
         {pets.length > 0 && pets.length < 6 && edit !== "new" && (
-          <button onClick={() => setEdit("new")} className="min-h-[40px] text-[15px] font-bold text-[#1E6B47] underline">
+          <button onClick={() => setEdit("new")} className="min-h-[40px] text-[15px] font-bold text-[#077A55] underline">
             + เพิ่ม
           </button>
         )}
@@ -202,7 +202,7 @@ export default function PetsRow({ house, setErr, onLostPosted, onOpenLost }) {
       )}
       {posted && (
         // the poster sees what everybody now sees, and passes it on
-        <div className="space-y-2 rounded-2xl bg-[#E4F0E9] p-3">
+        <div className="space-y-2 rounded-2xl bg-[#DDF6EA] p-3">
           <p className="text-base font-bold">✅ ประกาศแล้ว · ขึ้นหน้าแรกของทุกคนในหมู่บ้าน</p>
           <button onClick={() => shareLost(posted)} className={`${btn} w-full bg-[#06C755] text-white`}>
             📤 ส่งต่อในกลุ่ม LINE (ยิ่งแชร์ ยิ่งเจอเร็ว)
@@ -236,7 +236,7 @@ export default function PetsRow({ house, setErr, onLostPosted, onOpenLost }) {
             }}
           />
         ) : (
-          <div key={p.id} className={`rounded-2xl p-2.5 ${p.lost_id ? "border-2 border-[#B42318] bg-[#FDE8E6]" : "bg-[#F7F8F6]"}`}>
+          <div key={p.id} className={`rounded-2xl p-2.5 ${p.lost_id ? "border-2 border-[#B42318] bg-[#FDE8E6]" : "bg-[#F7FBFE]"}`}>
             <div className="flex items-center gap-3">
               <Face p={p} />
               <div className="min-w-0 flex-1">
@@ -244,11 +244,11 @@ export default function PetsRow({ house, setErr, onLostPosted, onOpenLost }) {
                 {p.lost_id ? (
                   <span className="text-[15px] font-bold text-[#B42318]">🔎 กำลังตามหา · อยู่หน้าแรกของทุกคน</span>
                 ) : (
-                  <span className="line-clamp-2 text-sm text-[#45504A]">{p.desc || "แตะแก้ไขเพื่อใส่จุดสังเกต"}</span>
+                  <span className="line-clamp-2 text-sm text-[#44526A]">{p.desc || "แตะแก้ไขเพื่อใส่จุดสังเกต"}</span>
                 )}
               </div>
               {!p.lost_id && (
-                <button onClick={() => setEdit(p.id)} className="min-h-[40px] shrink-0 px-1 text-sm text-[#45504A] underline">
+                <button onClick={() => setEdit(p.id)} className="min-h-[40px] shrink-0 px-1 text-sm text-[#44526A] underline">
                   แก้ไข
                 </button>
               )}
@@ -283,7 +283,7 @@ export default function PetsRow({ house, setErr, onLostPosted, onOpenLost }) {
                       setErr(e.message);
                     }
                   }}
-                  className={`${btn} bg-[#1E6B47] text-white`}
+                  className={`${btn} bg-[#077A55] text-white`}
                 >
                   🎉 เจอแล้ว
                 </button>

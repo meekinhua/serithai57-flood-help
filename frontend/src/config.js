@@ -614,7 +614,7 @@ export const ANNOUNCEMENT_LEVELS = {
   info: {
     label: "แจ้งทั่วไป",
     icon: "📢",
-    cls: "bg-black text-white border-black",
+    cls: "bg-white text-[#13243A] border-[#D6E0E9]",
   },
 };
 

@@ -195,7 +195,7 @@ function CallButton({ phone, label, onCall }) {
   if (!phone) return null;
   if (!isPhone(phone))
     return (
-      <p className="flex-1 rounded-xl bg-[#F2F4F1] px-3 py-2 text-[15px]">
+      <p className="flex-1 rounded-xl bg-[#F3F9FD] px-3 py-2 text-[15px]">
         ติดต่อ: {phone}
       </p>
     );
@@ -203,7 +203,7 @@ function CallButton({ phone, label, onCall }) {
     <a
       href={`tel:${digits(phone)}`}
       onClick={onCall}
-      className="flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#15201A] px-3 text-[17px] font-bold text-white active:bg-black"
+      className="flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#13243A] px-3 text-[17px] font-bold text-white active:bg-black"
     >
       <PhoneIcon /> {label || `โทร ${pretty(phone)}`}
     </a>
@@ -216,25 +216,25 @@ export function ProsQuick({ services, onOpen, look }) {
     services.filter((s) => g.cats.includes(s.category)).length;
   return (
     <section
-      className="mb-3 rounded-[20px] border border-[#DCE2DD] bg-white p-3"
+      className="mb-3 rounded-[20px] border border-[#DCE6EE] bg-white p-3"
       style={look?.frame}
     >
       <div className="flex items-center justify-between gap-2 px-1">
         <h2 className="font-display text-lg font-bold">
           ช่าง · บริการ ในหมู่บ้าน
         </h2>
-        <span className="text-sm text-[#45504A]">{services.length} ราย</span>
+        <span className="text-sm text-[#44526A]">{services.length} ราย</span>
       </div>
       <button
         onClick={() => onOpen("", true)}
-        className="mt-2 flex min-h-[52px] w-full items-center gap-2 rounded-xl border border-[#A9B4AD] bg-white px-3 text-left text-base text-[#45504A]"
+        className="mt-2 flex min-h-[52px] w-full items-center gap-2 rounded-xl border border-[#A5B4C4] bg-white px-3 text-left text-base text-[#44526A]"
       >
         <svg
           width="20"
           height="20"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#45504A"
+          stroke="#44526A"
           strokeWidth="2"
           strokeLinecap="round"
           aria-hidden="true"
@@ -249,10 +249,10 @@ export function ProsQuick({ services, onOpen, look }) {
           <button
             key={g.key}
             onClick={() => onOpen(g.key)}
-            className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[#C9D1CB] bg-[#F2F4F1] px-3.5 text-[15px] font-bold active:bg-[#E4F0E9]"
+            className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[#C8D5E0] bg-[#F3F9FD] px-3.5 text-[15px] font-bold active:bg-[#DDF6EA]"
           >
             {g.label}
-            <span className="font-normal text-[#45504A]">{count(g) || ""}</span>
+            <span className="font-normal text-[#44526A]">{count(g) || ""}</span>
           </button>
         ))}
       </div>
@@ -288,19 +288,19 @@ export function CommunityIntro({
               <button
                 key={g.key}
                 onClick={() => onGroup(g.key)}
-                className="flex min-h-[76px] flex-col items-center justify-center gap-0.5 rounded-2xl bg-[#F2F4F1] px-1 py-2 text-center active:bg-[#E4EAE6]"
+                className="flex min-h-[76px] flex-col items-center justify-center gap-0.5 rounded-2xl bg-[#F3F9FD] px-1 py-2 text-center active:bg-[#E4EAE6]"
               >
                 <span className="text-[15px] font-bold leading-tight">
                   {g.label}
                 </span>
-                <span className="text-sm text-[#45504A]">
+                <span className="text-sm text-[#44526A]">
                   {counts[g.key] ? `${counts[g.key]} ราย` : "ยังไม่มี"}
                 </span>
               </button>
             ))}
             <button
               onClick={onAll}
-              className="flex min-h-[76px] flex-col items-center justify-center rounded-2xl border-2 border-[#1E6B47] px-1 text-center text-[15px] font-bold text-[#1E6B47]"
+              className="flex min-h-[76px] flex-col items-center justify-center rounded-2xl border-2 border-[#077A55] px-1 text-center text-[15px] font-bold text-[#077A55]"
             >
               ดูทั้งหมด
               <span className="text-sm font-normal">
@@ -310,11 +310,11 @@ export function CommunityIntro({
           </div>
         </div>
       )}
-      {showPros && <div className="border-t border-[#E6EBE7]" />}
+      {showPros && <div className="border-t border-[#E6EEF4]" />}
       <div className="grid grid-cols-2 gap-2.5">
         <button
           onClick={onNeed}
-          className="flex min-h-[108px] flex-col justify-between rounded-2xl bg-[#1E6B47] p-3.5 text-left text-white active:bg-[#154D33]"
+          className="flex min-h-[108px] flex-col justify-between rounded-2xl bg-[#077A55] p-3.5 text-left text-white active:bg-[#075C43]"
         >
           <svg
             width="26"
@@ -340,7 +340,7 @@ export function CommunityIntro({
         </button>
         <button
           onClick={onOffer}
-          className="flex min-h-[108px] flex-col justify-between rounded-2xl border-2 border-[#15201A] bg-white p-3 text-left active:bg-[#F2F4F1]"
+          className="flex min-h-[108px] flex-col justify-between rounded-2xl border-2 border-[#13243A] bg-white p-3 text-left active:bg-[#F3F9FD]"
         >
           <svg
             width="26"
@@ -359,7 +359,7 @@ export function CommunityIntro({
             <span className="font-display block text-[17px] font-bold leading-tight min-[400px]:text-lg">
               แนะนำ / ให้ / ขาย
             </span>
-            <span className="block text-sm text-[#45504A]">
+            <span className="block text-sm text-[#44526A]">
               ของให้ยืม · ให้ฟรี · ขายของ
             </span>
           </span>
@@ -367,7 +367,7 @@ export function CommunityIntro({
       </div>
       <button
         onClick={onAsk}
-        className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#F2F4F1] text-base font-bold active:bg-[#E4EAE6]"
+        className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#F3F9FD] text-base font-bold active:bg-[#E4EAE6]"
       >
         <svg
           width="18"
@@ -393,14 +393,14 @@ export function IntentChoices({ need, choices, onPick }) {
   const groups = [...new Set(choices.map((c) => c.group))];
   return (
     <div className="space-y-3">
-      <p className="text-[15px] text-[#45504A]">
+      <p className="text-[15px] text-[#44526A]">
         {need
           ? "อยากให้ช่วยเรื่องอะไร เลือกข้อเดียว"
           : "อยากแนะนำ ให้ หรือขายอะไร เลือกข้อเดียว"}
       </p>
       {groups.map((g) => (
         <section key={g}>
-          <h3 className="mb-1.5 text-sm font-bold text-[#45504A]">{g}</h3>
+          <h3 className="mb-1.5 text-sm font-bold text-[#44526A]">{g}</h3>
           <ul className="space-y-2">
             {choices
               .filter((c) => c.group === g)
@@ -408,17 +408,17 @@ export function IntentChoices({ need, choices, onPick }) {
                 <li key={c.label}>
                   <button
                     onClick={() => onPick(c.go)}
-                    className="flex min-h-[62px] w-full items-center gap-3 rounded-2xl border border-[#DCE2DD] bg-white px-3.5 py-2 text-left active:border-[#15201A]"
+                    className="flex min-h-[62px] w-full items-center gap-3 rounded-2xl border border-[#DCE6EE] bg-white px-3.5 py-2 text-left active:border-[#13243A]"
                   >
                     <span className="min-w-0 flex-1">
                       <b className="block text-base">{c.label}</b>
                       {c.hint && (
-                        <span className="block text-sm text-[#45504A]">
+                        <span className="block text-sm text-[#44526A]">
                           {c.hint}
                         </span>
                       )}
                     </span>
-                    <span className="text-[#45504A]">
+                    <span className="text-[#44526A]">
                       <Chevron />
                     </span>
                   </button>
@@ -433,14 +433,14 @@ export function IntentChoices({ need, choices, onPick }) {
 
 const TAG = {
   need: ["ขอแรง", "bg-[#FCEFD9] text-[#7A4104]"],
-  offer: ["ช่วยได้", "bg-[#E4F0E9] text-[#154D33]"],
+  offer: ["ช่วยได้", "bg-[#DDF6EA] text-[#075C43]"],
   pros: ["ช่าง · บริการ", "bg-[#E3EDF9] text-[#1F4F8A]"],
-  local: ["🏠 ร้านเพื่อนบ้าน", "bg-[#E4F0E9] text-[#154D33]"],
+  local: ["🏠 ร้านเพื่อนบ้าน", "bg-[#DDF6EA] text-[#075C43]"],
   lend: ["ยืม · ให้", "bg-[#EEE8F7] text-[#5B3A92]"],
   sell: ["ขาย", "bg-[#FDE7E4] text-[#8F2A1C]"],
-  forum: ["ถาม-ตอบ", "bg-[#ECEFEC] text-[#33403A]"],
+  forum: ["ถาม-ตอบ", "bg-[#ECEFEC] text-[#2F3F58]"],
   lost: ["😢 หาย", "bg-[#B42318] text-white"],
-  found: ["🙌 มีคนเจอ", "bg-[#1E6B47] text-white"],
+  found: ["🙌 มีคนเจอ", "bg-[#077A55] text-white"],
 };
 
 // Everything at once, newest first; each card does its job right there (call, "I'll help", open the topic).
@@ -547,7 +547,7 @@ export function CommunityFeed({
     <div className="space-y-3">
       <div className="flex items-baseline justify-between gap-2">
         <h3 className="text-lg font-bold">ประกาศล่าสุด</h3>
-        <span className="text-sm text-[#45504A]">
+        <span className="text-sm text-[#44526A]">
           ขอแรง ยืม ขาย หายเองใน {FEED_DAYS} วัน · ของหายอยู่จนเจอ
         </span>
       </div>
@@ -556,7 +556,7 @@ export function CommunityFeed({
           {shown.slice(0, 30).map((x) => (
             <li
               key={x.id}
-              className="space-y-2 rounded-2xl border border-[#DCE2DD] bg-white p-3.5"
+              className="space-y-2 rounded-2xl border border-[#DCE6EE] bg-white p-3.5"
             >
               <div className="flex flex-wrap items-center gap-2 text-sm">
                 <span
@@ -564,7 +564,7 @@ export function CommunityFeed({
                 >
                   {TAG[x.k][0]}
                 </span>
-                <span className="text-[#45504A]">
+                <span className="text-[#44526A]">
                   {x.svc ? x.sub : ageText(x.when || x.at)}
                 </span>
               </div>
@@ -576,12 +576,12 @@ export function CommunityFeed({
                 <p className="text-lg font-bold text-[#8F2A1C]">{x.price}</p>
               )}
               {x.svc && x.svc.detail && (
-                <p className="line-clamp-2 break-words text-[15px] text-[#33403A]">
+                <p className="line-clamp-2 break-words text-[15px] text-[#2F3F58]">
                   {x.svc.detail}
                 </p>
               )}
               {!x.svc && x.sub && (
-                <p className="break-words text-[15px] text-[#33403A]">
+                <p className="break-words text-[15px] text-[#2F3F58]">
                   {x.sub}
                 </p>
               )}
@@ -597,7 +597,7 @@ export function CommunityFeed({
               {x.k === "need" && (
                 <button
                   onClick={() => onJoin(x.job)}
-                  className="flex min-h-[52px] w-full flex-col items-center justify-center rounded-xl bg-[#1E6B47] text-base font-bold leading-tight text-white active:bg-[#154D33]"
+                  className="flex min-h-[52px] w-full flex-col items-center justify-center rounded-xl bg-[#077A55] text-base font-bold leading-tight text-white active:bg-[#075C43]"
                 >
                   ฉันไปช่วยได้
                   <span className="text-[13px] font-medium text-[#D4EADC]">
@@ -608,7 +608,7 @@ export function CommunityFeed({
               {x.k === "offer" && (
                 <button
                   onClick={() => onJoin(x.job)}
-                  className="min-h-[50px] w-full rounded-xl border-2 border-[#15201A] text-base font-bold"
+                  className="min-h-[50px] w-full rounded-xl border-2 border-[#13243A] text-base font-bold"
                 >
                   ขอให้มาช่วยบ้านฉัน
                 </button>
@@ -616,7 +616,7 @@ export function CommunityFeed({
               {(x.k === "lend" || x.k === "sell") && (
                 <button
                   onClick={() => onTab(x.tab)}
-                  className="min-h-[48px] w-full rounded-xl border border-[#C9D1CB] text-base font-bold"
+                  className="min-h-[48px] w-full rounded-xl border border-[#C8D5E0] text-base font-bold"
                 >
                   ดูรายละเอียด / ติดต่อ
                 </button>
@@ -634,7 +634,7 @@ export function CommunityFeed({
               {x.k === "forum" && (
                 <button
                   onClick={() => onTopic(x.topic)}
-                  className="min-h-[48px] w-full rounded-xl border border-[#C9D1CB] text-base font-bold"
+                  className="min-h-[48px] w-full rounded-xl border border-[#C8D5E0] text-base font-bold"
                 >
                   อ่าน / ตอบ
                 </button>
@@ -643,11 +643,11 @@ export function CommunityFeed({
           ))}
         </ul>
       ) : (
-        <div className="rounded-2xl bg-[#F2F4F1] p-4 text-center">
+        <div className="rounded-2xl bg-[#F3F9FD] p-4 text-center">
           <p className="font-bold">ยังไม่มีประกาศในหมวดนี้</p>
           <button
             onClick={onNeed}
-            className="mt-2 min-h-[48px] rounded-xl bg-[#1E6B47] px-4 font-bold text-white"
+            className="mt-2 min-h-[48px] rounded-xl bg-[#077A55] px-4 font-bold text-white"
           >
             ลงเป็นคนแรก
           </button>
@@ -664,14 +664,14 @@ function Trust({ s }) {
   const line = s.line_good || 0;
   if (!good && !line)
     return (
-      <p className="text-sm font-bold text-[#1E6B47]">
+      <p className="text-sm font-bold text-[#077A55]">
         {/แนะนำ/.test(s.detail || "")
           ? "เพื่อนบ้านแนะนำ"
           : "ยังไม่มีคนบอกว่าเคยใช้"}
       </p>
     );
   return (
-    <p className="text-sm font-bold text-[#1E6B47]">
+    <p className="text-sm font-bold text-[#077A55]">
       👍{" "}
       {[
         good && `เพื่อนบ้าน ${good} คนบอกว่าดี`,
@@ -690,7 +690,7 @@ export function MoreText({ text, lines = 3 }) {
   return (
     <div>
       <p
-        className={`whitespace-pre-line break-words text-[15px] leading-relaxed text-[#33403A] ${open || !long ? "" : "line-clamp-3"}`}
+        className={`whitespace-pre-line break-words text-[15px] leading-relaxed text-[#2F3F58] ${open || !long ? "" : "line-clamp-3"}`}
       >
         {text}
       </p>
@@ -773,24 +773,24 @@ export function ProsList({
       {!embedded && (
         <>
           <div className="flex items-center gap-2">
-            <p className="min-w-0 flex-1 text-[15px] text-[#45504A]">
+            <p className="min-w-0 flex-1 text-[15px] text-[#44526A]">
               เบอร์ที่เพื่อนบ้านแชร์กันมา · ตกลงราคากันเอง
             </p>
             <button
               onClick={onAdd}
-              className="min-h-[44px] shrink-0 rounded-xl bg-[#1E6B47] px-3 text-[15px] font-bold text-white"
+              className="min-h-[44px] shrink-0 rounded-xl bg-[#077A55] px-3 text-[15px] font-bold text-white"
             >
               + ลงช่าง / แนะนำ
             </button>
           </div>
-          <label className="flex min-h-[50px] items-center gap-2 rounded-xl border border-[#C9D1CB] bg-white px-3">
+          <label className="flex min-h-[50px] items-center gap-2 rounded-xl border border-[#C8D5E0] bg-white px-3">
             <span className="sr-only">ค้นหาช่างหรือบริการ</span>
             <svg
               width="20"
               height="20"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#45504A"
+              stroke="#44526A"
               strokeWidth="2"
               strokeLinecap="round"
               aria-hidden="true"
@@ -821,14 +821,14 @@ export function ProsList({
             key={x.key || "all"}
             onClick={() => setGroup(x.key)}
             aria-pressed={(group || "") === x.key}
-            className={`min-h-[42px] rounded-full px-3.5 text-[15px] ${(group || "") === x.key ? "bg-[#15201A] font-bold text-white" : "border border-[#C9D1CB] bg-white"}`}
+            className={`min-h-[42px] rounded-full px-3.5 text-[15px] ${(group || "") === x.key ? "bg-[#13243A] font-bold text-white" : "border border-[#C8D5E0] bg-white"}`}
           >
             {x.label}
           </button>
         ))}
       </div>
       {msg && (
-        <p className="rounded-xl bg-[#E4F0E9] p-3 text-[15px] font-bold text-[#154D33]">
+        <p className="rounded-xl bg-[#DDF6EA] p-3 text-[15px] font-bold text-[#075C43]">
           {msg}
         </p>
       )}
@@ -844,13 +844,13 @@ export function ProsList({
                 setServices((list) => list.map((x) => (x.id === y.id ? y : x)))
               }
             >
-              <li className="space-y-1.5 rounded-2xl border border-[#DCE2DD] bg-white p-3.5">
+              <li className="space-y-1.5 rounded-2xl border border-[#DCE6EE] bg-white p-3.5">
                 <p className="text-sm font-bold text-[#1F4F8A]">
                   {groupOf(s.category)?.label ||
                     SERVICE_CATEGORIES[s.category]?.[1] ||
                     "อื่นๆ"}
                   {isLocal(s) && (
-                    <span className="ml-1.5 rounded-full bg-[#E4F0E9] px-2 py-0.5 text-[#154D33]">
+                    <span className="ml-1.5 rounded-full bg-[#DDF6EA] px-2 py-0.5 text-[#075C43]">
                       🏠 ร้านเพื่อนบ้าน
                     </span>
                   )}
@@ -869,7 +869,7 @@ export function ProsList({
                 <YouTubeThumb url={s.youtube} />
                 {s.detail && <MoreText text={s.detail} />}
                 {(s.price || s.area) && (
-                  <p className="text-sm text-[#45504A]">
+                  <p className="text-sm text-[#44526A]">
                     {[s.price, s.area].filter(Boolean).join(" · ")}
                   </p>
                 )}
@@ -904,7 +904,7 @@ export function ProsList({
                   <button
                     onClick={() => good(s)}
                     disabled={voted.includes(s.id)}
-                    className="min-h-[50px] shrink-0 rounded-xl border border-[#C9D1CB] px-3 text-sm font-bold leading-tight disabled:opacity-50"
+                    className="min-h-[50px] shrink-0 rounded-xl border border-[#C8D5E0] px-3 text-sm font-bold leading-tight disabled:opacity-50"
                   >
                     {voted.includes(s.id) ? (
                       "บอกแล้ว"
@@ -932,18 +932,18 @@ export function ProsList({
           ))}
         </ul>
       ) : (
-        <div className="rounded-2xl bg-[#F2F4F1] p-4 text-center">
+        <div className="rounded-2xl bg-[#F3F9FD] p-4 text-center">
           <p className="font-bold">
             {query || g ? "ยังไม่มีในหมวดนี้" : "ยังไม่มีเบอร์"}
           </p>
-          <p className="mt-1 text-[15px] text-[#45504A]">
+          <p className="mt-1 text-[15px] text-[#44526A]">
             {embedded
               ? "มีบริการ? ลงให้เพื่อนบ้านเห็นได้ฟรี"
               : "ถ้ารู้จักช่างหรืองานบริการดีๆ แนะนำให้เพื่อนบ้านได้เลย"}
           </p>
           <button
             onClick={onAdd}
-            className="mt-2 min-h-[48px] rounded-xl bg-[#1E6B47] px-4 font-bold text-white"
+            className="mt-2 min-h-[48px] rounded-xl bg-[#077A55] px-4 font-bold text-white"
           >
             {embedded ? "+ ลงบริการ" : "แนะนำ"}
           </button>
@@ -951,18 +951,18 @@ export function ProsList({
       )}
       {/* the end of the list: can't find one? say so; tradesmen see who is looking — quietly, not as an alert */}
       {onHire && (
-        <div className="mt-2 space-y-2 rounded-2xl border border-dashed border-[#A9B4AD] p-3">
+        <div className="mt-2 space-y-2 rounded-2xl border border-dashed border-[#A5B4C4] p-3">
           <p className="text-[15px] font-bold">หาไม่เจอ?</p>
           <button
             onClick={onHire}
-            className="min-h-[48px] w-full rounded-xl border-2 border-[#15201A] bg-white text-[15px] font-bold"
+            className="min-h-[48px] w-full rounded-xl border-2 border-[#13243A] bg-white text-[15px] font-bold"
           >
             {hireText}
           </button>
           {hires.length > 0 && (
             <button
               onClick={onHires}
-              className="min-h-[44px] w-full text-left text-[15px] text-[#45504A] underline"
+              className="min-h-[44px] w-full text-left text-[15px] text-[#44526A] underline"
             >
               เพื่อนบ้านกำลังหาช่าง {hires.length} เรื่อง · เป็นช่าง? ดูงาน ›
             </button>
@@ -1008,13 +1008,13 @@ export function JoinSheetBody({ job, onJoined, onClose }) {
 
   return (
     <div className="space-y-4">
-      <p className="rounded-2xl bg-[#F2F4F1] p-3.5 text-base leading-relaxed">
+      <p className="rounded-2xl bg-[#F3F9FD] p-3.5 text-base leading-relaxed">
         {job.detail}
       </p>
       {contact ? (
         <div className="space-y-3">
           {load("jobsJoined", []).includes(job.id) && (
-            <p className="text-base font-bold text-[#1E6B47]">
+            <p className="text-base font-bold text-[#077A55]">
               ลงชื่อแล้ว เจ้าของประกาศเห็นชื่อคุณแล้ว
             </p>
           )}
@@ -1031,7 +1031,7 @@ export function JoinSheetBody({ job, onJoined, onClose }) {
           </div>
           <button
             onClick={onClose}
-            className="min-h-[50px] w-full rounded-xl border-2 border-[#15201A] text-base font-bold"
+            className="min-h-[50px] w-full rounded-xl border-2 border-[#13243A] text-base font-bold"
           >
             เสร็จแล้ว
           </button>
@@ -1040,7 +1040,7 @@ export function JoinSheetBody({ job, onJoined, onClose }) {
         <form onSubmit={join} className="space-y-3">
           <ol className="space-y-2 text-[15px]">
             <li className="flex gap-2.5">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1E6B47] text-sm font-bold text-white">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#077A55] text-sm font-bold text-white">
                 1
               </span>
               {need
@@ -1048,7 +1048,7 @@ export function JoinSheetBody({ job, onJoined, onClose }) {
                 : "ใส่ชื่อเล่น เจ้าของประกาศจะเห็นชื่อคุณ"}
             </li>
             <li className="flex gap-2.5">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1E6B47] text-sm font-bold text-white">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#077A55] text-sm font-bold text-white">
                 2
               </span>
               {need ? "กดโทรนัดวันเวลากับเจ้าของบ้าน" : "กดโทรคุยรายละเอียด"}
@@ -1062,7 +1062,7 @@ export function JoinSheetBody({ job, onJoined, onClose }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="เช่น ต้น ซ.12"
-              className="min-h-[52px] w-full rounded-xl border border-[#A9B4AD] px-3.5 text-[17px]"
+              className="min-h-[52px] w-full rounded-xl border border-[#A5B4C4] px-3.5 text-[17px]"
             />
           </label>
           {err && (
@@ -1071,14 +1071,14 @@ export function JoinSheetBody({ job, onJoined, onClose }) {
           <button
             type="submit"
             disabled={busy}
-            className="min-h-[56px] w-full rounded-xl bg-[#1E6B47] text-lg font-bold text-white disabled:opacity-60"
+            className="min-h-[56px] w-full rounded-xl bg-[#077A55] text-lg font-bold text-white disabled:opacity-60"
           >
             {busy ? "กำลังส่ง…" : "ยืนยัน แล้วดูเบอร์"}
           </button>
           <button
             type="button"
             onClick={showContact}
-            className="min-h-[48px] w-full rounded-xl border-2 border-[#15201A] text-base font-bold"
+            className="min-h-[48px] w-full rounded-xl border-2 border-[#13243A] text-base font-bold"
           >
             ยังไม่แน่ใจ ขอดูเบอร์ไว้ก่อน
           </button>
@@ -1093,7 +1093,7 @@ export function PostedSheetBody({ text, onClose }) {
   const url = `https://line.me/R/share?text=${encodeURIComponent(`${text}\nดู / ติดต่อได้ที่ ${window.location.origin}`)}`;
   return (
     <div className="space-y-3 text-center">
-      <div className="mx-auto flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#E4F0E9] text-[#1E6B47]">
+      <div className="mx-auto flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#DDF6EA] text-[#077A55]">
         <svg
           width="38"
           height="38"
@@ -1111,10 +1111,10 @@ export function PostedSheetBody({ text, onClose }) {
       <p className="font-display text-2xl font-bold">
         ลงแล้ว เพื่อนบ้านเห็นแล้ว
       </p>
-      <p className="text-[15px] text-[#45504A]">
+      <p className="text-[15px] text-[#44526A]">
         บอกต่อในกลุ่ม LINE หมู่บ้าน จะมีคนเห็นเร็วขึ้น
       </p>
-      <p className="whitespace-pre-line rounded-2xl bg-[#F2F4F1] p-3 text-left text-[15px]">
+      <p className="whitespace-pre-line rounded-2xl bg-[#F3F9FD] p-3 text-left text-[15px]">
         {text}
       </p>
       <a
@@ -1127,11 +1127,11 @@ export function PostedSheetBody({ text, onClose }) {
       </a>
       <button
         onClick={onClose}
-        className="min-h-[50px] w-full rounded-xl border-2 border-[#15201A] text-base font-bold"
+        className="min-h-[50px] w-full rounded-xl border-2 border-[#13243A] text-base font-bold"
       >
         เสร็จแล้ว
       </button>
-      <p className="text-[15px] text-[#45504A]">
+      <p className="text-[15px] text-[#44526A]">
         ถ้าจะแก้หรือปิดประกาศ ทักแอดมินที่เพจหมู่บ้านได้เลย
         <br />
         ขอแรง ยืม ขาย จะหายจากหน้าแรกเองใน {FEED_DAYS} วัน
@@ -1184,7 +1184,7 @@ export function BottomNav({ page, badges = {}, onGo, onHotline }) {
   return (
     <nav
       aria-label="เมนูหลัก"
-      className="sticky top-0 z-[950] border-b border-[#DCE2DD] bg-white pt-[env(safe-area-inset-top)] shadow-sm"
+      className="sticky top-0 z-[950] border-b border-[#DCE6EE] bg-white pt-[env(safe-area-inset-top)] shadow-sm"
     >
       <div className="mx-auto grid h-[64px] max-w-5xl grid-cols-5">
         {items.map(([key, label, icon]) => {
@@ -1194,11 +1194,11 @@ export function BottomNav({ page, badges = {}, onGo, onHotline }) {
               key={key}
               onClick={() => onGo(key)}
               aria-current={on ? "page" : undefined}
-              className={`relative flex flex-col items-center justify-center gap-0.5 text-[14px] ${on ? "font-bold text-[#1E6B47]" : "text-[#45504A]"}`}
+              className={`relative flex flex-col items-center justify-center gap-0.5 text-[14px] ${on ? "font-bold text-[#077A55]" : "text-[#44526A]"}`}
             >
               {on && (
                 <span
-                  className="absolute inset-x-3 bottom-0 h-[3px] rounded-t bg-[#1E6B47]"
+                  className="absolute inset-x-3 bottom-0 h-[3px] rounded-t bg-[#077A55]"
                   aria-hidden="true"
                 />
               )}
@@ -1279,7 +1279,7 @@ export function FoldBox({
   return (
     <section
       ref={boxRef}
-      className="mb-3 scroll-mt-28 overflow-hidden rounded-[20px] border border-[#DCE2DD] bg-white"
+      className="mb-3 scroll-mt-28 overflow-hidden rounded-[20px] border border-[#DCE6EE] bg-white"
       style={look?.frame}
     >
       <button
@@ -1295,14 +1295,14 @@ export function FoldBox({
           </b>
           {sub && (
             <span
-              className={`block text-[15px] ${look?.solid ? "text-white/85" : "text-[#45504A]"}`}
+              className={`block text-[15px] ${look?.solid ? "text-white/85" : "text-[#44526A]"}`}
             >
               {sub}
             </span>
           )}
         </span>
         <span
-          className={`shrink-0 text-[15px] font-bold ${look?.solid ? "text-white" : "text-[#45504A]"}`}
+          className={`shrink-0 text-[15px] font-bold ${look?.solid ? "text-white" : "text-[#44526A]"}`}
         >
           {open ? "ย่อ" : "ดู"}
         </span>
@@ -1337,7 +1337,7 @@ export const WaterIcon = (
   </span>
 );
 export const PeopleIcon = (
-  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E4F0E9] text-[#1E6B47]">
+  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DDF6EA] text-[#077A55]">
     <svg
       width="22"
       height="22"

@@ -24,7 +24,7 @@ html {
 }
 body {
   font-family: "IBM Plex Sans Thai", "Sarabun", "Noto Sans Thai", "Leelawadee UI", system-ui, sans-serif;
-  background: #f2f4f1;
+  background: #F3F9FD;
 }
 .font-display {
   font-family: "Bai Jamjuree", "IBM Plex Sans Thai", "Sarabun", sans-serif;
@@ -314,20 +314,22 @@ details[open] > :not(summary) { animation: row-in 0.25s ease-out backwards; }
 
 /* 8 Oct: one card for everything stacked under บ้านฉัน. White, thin line; the colour lives only in the icon tile:
    red = หาย·เจอ / urgent, green = act or help (ขอแรง, ตรวจไฟ), amber = notice (รถขยะ), gold = money (เยียวยา) */
-.card { border-radius: 1rem; border: 1px solid #E3E7E2; background: #fff; box-shadow: 0 1px 2px rgba(21, 32, 26, 0.06); }
-.card-hero { border: 2px solid #1E6B47; }
+.card { border-radius: 1rem; border: 1px solid #E1EAF1; background: #fff; box-shadow: 0 1px 2px rgba(21, 32, 26, 0.06); }
+.card-hero { border: 2px solid #077A55; }
 .card-gold { border-color: #E9CF7E; background: linear-gradient(180deg, #FFF8E3 0%, #fff 100%); }
 .ic { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 0.875rem; font-size: 1.4rem; line-height: 1; }
 .ic-sm { width: 2.25rem; height: 2.25rem; border-radius: 0.75rem; font-size: 1.15rem; }
 .ic-red { background: #FDE8E6; }
-.ic-green { background: #E4F0E9; }
+.ic-green { background: #DDF6EA; }
 .ic-amber { background: #FFF1C9; }
 .ic-gold { background: #FFE39A; }
+.ic-coral { background: #FFE1D8; }
+.ic-sky { background: #D9EFFF; }
 
 /* 8 Oct (Claude Design): บ้านฉัน is four groups on the grey ground; a group with nothing in it hides its label */
-.grp-label { margin: 20px 4px 2px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: #5A665F; }
+.grp-label { margin: 20px 4px 2px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: #586780; }
 .grp:not(:has(.grp-body > *)) { display: none; }
-.chip { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid #D5DBD6; background: #fff; font-weight: 600; color: #15201A; }
+.chip { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid #D6E0E9; background: #fff; font-weight: 600; color: #13243A; }
 /* rows that were sections of the old big card keep their dividers inside one card; no line above the first */
 .stack > :first-child, .stack > :first-child > :first-child { border-top-width: 0; }
 
@@ -344,7 +346,7 @@ details[open] > :not(summary) { animation: row-in 0.25s ease-out backwards; }
 
 /* 9 Oct: หาย·เจอ on the map — a round photo with a red (lost) or green (found) ring */
 .lost-pin { width: 46px; height: 46px; border-radius: 9999px; border: 4px solid #B42318; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
-.lost-pin.found { border-color: #1E6B47; }
+.lost-pin.found { border-color: #077A55; }
 .lost-pin img { width: 100%; height: 100%; object-fit: cover; }
 .lost-pin.fresh { animation: lost-ping 1.6s ease-out infinite; }
 @keyframes lost-ping { 0% { box-shadow: 0 0 0 0 rgba(180, 35, 24, 0.55), 0 2px 6px rgba(0,0,0,.35); } 100% { box-shadow: 0 0 0 16px rgba(180, 35, 24, 0), 0 2px 6px rgba(0,0,0,.35); } }
@@ -355,4 +357,9 @@ details[open] > :not(summary) { animation: row-in 0.25s ease-out backwards; }
 /* 13 Oct: soi names on the 2D map, only when zoomed in (MapView toggles .show-soi-tags) */
 .soi2d-tag { display: none; background: none !important; border: 0 !important; box-shadow: none !important; width: 0 !important; height: 0 !important; }
 .show-soi-tags .soi2d-tag { display: block; }
-.soi2d-tag span { display: inline-block; transform: translate(-50%, -50%); white-space: nowrap; font: 800 11px sans-serif; color: #15201A; background: #fff; border: 1.5px solid #9AA9A0; border-radius: 999px; padding: 0 6px; }
+.soi2d-tag span { display: inline-block; transform: translate(-50%, -50%); white-space: nowrap; font: 800 11px sans-serif; color: #13243A; background: #fff; border: 1.5px solid #97A8BA; border-radius: 999px; padding: 0 6px; }
+
+/* 30 Dec 2026: "สดใส modern" — fresh green, coral, sun and sky on white; dark navy text. White text only sits on the dark end of a gradient */
+.hero-fresh { background: linear-gradient(120deg, #075C43 0%, #077A55 55%, #0B7A8C 100%); }
+.hero-festive { background: linear-gradient(120deg, #FFD54A 0%, #FFB03A 45%, #FF8E72 100%); }
+.confetti { position: absolute; inset: 0; opacity: 0.75; background-image: radial-gradient(circle, #fff 3px, transparent 3.5px), radial-gradient(circle, #FF5C7A 3px, transparent 3.5px), radial-gradient(circle, #1AA7EC 3px, transparent 3.5px), radial-gradient(circle, #077A55 2.5px, transparent 3px); background-size: 97px 71px, 131px 89px, 113px 97px, 149px 83px; background-position: 12px 8px, 60px 40px, 90px 12px, 30px 60px; -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000); mask-image: linear-gradient(90deg, transparent 35%, #000); }

@@ -53,7 +53,7 @@ export default function Announcements({ items, preview = false }) {
           <div
             key={a.id}
             role={a.level === "danger" ? "alert" : "status"}
-            className={`rounded-xl border-4 p-3 shadow-md sm:p-4 ${lv.cls} ${!stale && (isNew || a.level === "danger") ? "announce-flash" : ""} ${stale ? "opacity-75" : ""}`}
+            className={`rounded-[20px] ${a.level === "info" || !a.level ? "border" : "border-4"} p-3 shadow-md sm:p-4 ${lv.cls} ${!stale && (isNew || a.level === "danger") ? "announce-flash" : ""} ${stale ? "opacity-75" : ""}`}
           >
             <div className="flex items-start gap-3">
               <span className="text-3xl leading-none sm:text-4xl" aria-hidden="true">
@@ -62,7 +62,7 @@ export default function Announcements({ items, preview = false }) {
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-wide sm:text-sm">
                   <span>ประกาศจากผู้ดูแลหมู่บ้าน · {lv.label}</span>
-                  {isNew && <span className="rounded bg-white px-1.5 py-0.5 text-black">ใหม่</span>}
+                  {isNew && <span className="rounded-full bg-[#FF6B4A] px-2 py-0.5 text-[#13243A]">ใหม่</span>}
                 </p>
                 <p className={`mt-1 whitespace-pre-wrap break-words font-bold leading-snug ${stale ? "text-base sm:text-lg" : "text-lg sm:text-2xl"} ${long && !open[a.id] ? "line-clamp-3" : ""}`}>
                   {linkify(a.text)}
@@ -77,7 +77,7 @@ export default function Announcements({ items, preview = false }) {
                     {open[a.id] ? "ย่อ" : "อ่านต่อ"}
                   </button>
                 )}
-                {stale && <p className="mt-1 text-sm font-semibold">⏳ ประกาศเมื่อ {Math.floor(ageH)} ชม.ที่แล้ว อาจไม่เป็นปัจจุบัน</p>}
+                {stale && <p className="mt-1 text-sm font-semibold">⏳ ประกาศเมื่อ {ageH >= 48 ? `${Math.floor(ageH / 24)} วันที่แล้ว` : `${Math.floor(ageH)} ชม.ที่แล้ว`} อาจไม่เป็นปัจจุบัน</p>}
                 <p className="mt-1 text-xs opacity-90 sm:text-sm">
                   {a.created_by} · {a.created_at ? timeAgo(a.created_at) : "ตัวอย่าง"}
                   {a.expires_at && ` · แสดงถึง ${expiryText(a.expires_at)}`}

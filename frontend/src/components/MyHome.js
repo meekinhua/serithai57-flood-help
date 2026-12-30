@@ -36,7 +36,7 @@ const WATER_TAPS = [
     label: "แห้ง",
     level: 0,
     where: "street",
-    cls: "border-[#1E6B47] text-[#1E6B47]",
+    cls: "border-[#077A55] text-[#077A55]",
   },
   {
     key: "street",
@@ -54,11 +54,11 @@ const WATER_TAPS = [
   },
 ];
 const ELECTRIC = {
-  done: ["ช่างตรวจแล้ว", "text-[#1E6B47]"],
+  done: ["ช่างตรวจแล้ว", "text-[#077A55]"],
   absent: ["ช่างมาแล้ว แต่ไม่มีคนอยู่", "text-[#B45F06]"],
   again: ["ช่างนัดกลับมาอีก", "text-[#B45F06]"],
   claimed: ["ช่างรับงานแล้ว", "text-[#1F5FA8]"],
-  todo: ["ลงชื่อไว้ ยังไม่ได้ตรวจ · รอสรุปกับทีมช่าง", "text-[#45504A]"],
+  todo: ["ลงชื่อไว้ ยังไม่ได้ตรวจ · รอสรุปกับทีมช่าง", "text-[#44526A]"],
 };
 
 // ---------- the water at my door, read from what the neighbours reported (for owners who are away) ----------
@@ -119,7 +119,7 @@ function WaterRow({ info, water, onAsk, sent, onTap }) {
                   ? "มีน้ำเข้าบ้านแถวนี้"
                   : `น้ำ${lv.label} (${lv.cm})`}
             </p>
-            <p className="text-sm text-[#33403A]">
+            <p className="text-sm text-[#2F3F58]">
               เพื่อนบ้านแจ้ง {ago(last.created_at)} · ห่าง ~
               {Math.max(10, Math.round(last.m / 10) * 10)} ม.
               {near.length > 1
@@ -129,7 +129,7 @@ function WaterRow({ info, water, onAsk, sent, onTap }) {
           </div>
         </div>
       ) : (
-        <p className="text-[15px] text-[#33403A]">
+        <p className="text-[15px] text-[#2F3F58]">
           {t(
             "myhome.water.none",
             "{h} ชม.ที่ผ่านมา ยังไม่มีใครแจ้งแถวบ้านคุณ",
@@ -146,7 +146,7 @@ function WaterRow({ info, water, onAsk, sent, onTap }) {
         </p>
       )}
       {sent ? (
-        <p className="text-[15px] font-bold text-[#1E6B47]">
+        <p className="text-[15px] font-bold text-[#077A55]">
           {t(
             "myhome.water.thanks",
             "ขอบคุณที่แจ้ง ({what}) เพื่อนบ้านเห็นแล้ว",
@@ -177,7 +177,7 @@ function WaterRow({ info, water, onAsk, sent, onTap }) {
       {onAsk && (
         <button
           onClick={onAsk}
-          className="min-h-[48px] w-full rounded-xl bg-[#F2F4F1] px-3 text-[15px] font-bold text-[#154D33]"
+          className="min-h-[48px] w-full rounded-xl bg-[#F3F9FD] px-3 text-[15px] font-bold text-[#075C43]"
         >
           {t(
             "myhome.water.away",
@@ -196,7 +196,7 @@ function Row({ icon, title, children, hi, onFold, id, card }) {
       className={
         card
           ? `card mt-2 p-3 ${card === "hero" ? "card-hero" : ""}`
-          : `border-t border-[#E6EBE7] py-3 ${hi ? "-mx-4 bg-[#FFF8E1] px-4" : ""}`
+          : `border-t border-[#E6EEF4] py-3 ${hi ? "-mx-4 bg-[#FFF8E1] px-4" : ""}`
       }
     >
       <div className={`flex gap-2 ${card ? "items-center" : "items-start"}`}>
@@ -205,14 +205,14 @@ function Row({ icon, title, children, hi, onFold, id, card }) {
             {icon}
           </span>
         )}
-        <p className="min-w-0 flex-1 text-base font-bold leading-snug text-[#15201A]">
+        <p className="min-w-0 flex-1 text-base font-bold leading-snug text-[#13243A]">
           {!card && icon && <span aria-hidden="true">{icon} </span>}
           {title}
         </p>
         {onFold && (
           <button
             onClick={onFold}
-            className="-my-2 min-h-[44px] shrink-0 px-1 text-[15px] font-bold text-[#45504A]"
+            className="-my-2 min-h-[44px] shrink-0 px-1 text-[15px] font-bold text-[#44526A]"
           >
             หุบ ▴
           </button>
@@ -273,7 +273,7 @@ function Slides({
   if (!n) return null;
   const C = {
     red: { tile: "ic-red", ink: "text-[#B42318]", dot: "bg-[#B42318]" },
-    green: { tile: "ic-green", ink: "text-[#1E6B47]", dot: "bg-[#1E6B47]" },
+    green: { tile: "ic-green", ink: "text-[#077A55]", dot: "bg-[#077A55]" },
   }[tone] || {
     tile: "ic-amber",
     ink: "text-[#7A4104]",
@@ -310,7 +310,7 @@ function Slides({
           aria-label={`${title(n)} · เปิดดู`}
         >
           {n > 1 && (
-            <span className="block text-xs font-normal text-[#45504A]">{`${Math.min(i, n - 1) + 1}/${n}`}</span>
+            <span className="block text-xs font-normal text-[#44526A]">{`${Math.min(i, n - 1) + 1}/${n}`}</span>
           )}
           ดู ▾
         </button>
@@ -350,7 +350,7 @@ function Slides({
         <b className="min-w-0 flex-1 text-base leading-snug">{title(n)}</b>
         <button
           onClick={fold}
-          className="min-h-[40px] shrink-0 text-sm font-bold text-[#45504A] underline"
+          className="min-h-[40px] shrink-0 text-sm font-bold text-[#44526A] underline"
         >
           ย่อ ▴
         </button>
@@ -358,7 +358,7 @@ function Slides({
       <button
         key={x.id}
         onClick={() => onOpen(x.id)}
-        className="anim-in mt-2 block min-h-[76px] w-full rounded-xl bg-[#F7F8F6] p-3 text-left"
+        className="anim-in mt-2 block min-h-[76px] w-full rounded-xl bg-[#F7FBFE] p-3 text-left"
       >
         {slide(x)}
       </button>
@@ -367,7 +367,7 @@ function Slides({
           <button
             onClick={() => setI((v) => (v - 1 + n) % n)}
             aria-label="ก่อนหน้า"
-            className="min-h-[40px] min-w-[40px] rounded-full bg-[#F2F4F1] text-lg"
+            className="min-h-[40px] min-w-[40px] rounded-full bg-[#F3F9FD] text-lg"
           >
             ‹
           </button>
@@ -376,7 +376,7 @@ function Slides({
           {items.map((y, k) => (
             <span
               key={y.id}
-              className={`h-2 rounded-full transition-all ${k === i ? `w-5 ${C.dot}` : "w-2 bg-[#D5DBD6]"}`}
+              className={`h-2 rounded-full transition-all ${k === i ? `w-5 ${C.dot}` : "w-2 bg-[#D6E0E9]"}`}
             />
           ))}
         </span>
@@ -384,7 +384,7 @@ function Slides({
           <button
             onClick={() => setI((v) => (v + 1) % n)}
             aria-label="ถัดไป"
-            className="min-h-[40px] min-w-[40px] rounded-full bg-[#F2F4F1] text-lg"
+            className="min-h-[40px] min-w-[40px] rounded-full bg-[#F3F9FD] text-lg"
           >
             ›
           </button>
@@ -402,7 +402,7 @@ function Slides({
             fold();
             notify("ย่อไว้แล้ว · กด “ดู ▾” เพื่อเปิดอีกครั้ง");
           }}
-          className="min-h-[40px] text-sm font-bold text-[#45504A] underline"
+          className="min-h-[40px] text-sm font-bold text-[#44526A] underline"
         >
           รับทราบแล้ว ย่อไว้
         </button>
@@ -441,18 +441,18 @@ function SoiEdit({ info, onSaved, onClose, setErr }) {
         onKeyDown={(e) => e.key === "Enter" && go()}
         inputMode="decimal"
         placeholder="เช่น 14"
-        className="min-h-[48px] w-24 rounded-xl border-2 border-[#1E6B47] px-3 text-xl font-bold"
+        className="min-h-[48px] w-24 rounded-xl border-2 border-[#077A55] px-3 text-xl font-bold"
       />
       <button
         onClick={go}
         disabled={busy || !v.trim()}
-        className="min-h-[48px] flex-1 rounded-xl bg-[#1E6B47] text-base font-bold text-white disabled:opacity-40"
+        className="min-h-[48px] flex-1 rounded-xl bg-[#077A55] text-base font-bold text-white disabled:opacity-40"
       >
         {busy ? "…" : "บันทึก"}
       </button>
       <button
         onClick={onClose}
-        className="min-h-[48px] px-1 text-sm text-[#45504A] underline"
+        className="min-h-[48px] px-1 text-sm text-[#44526A] underline"
       >
         ปิด
       </button>
@@ -501,7 +501,7 @@ function SoiAsk({ info, onSaved, onPin, onClose, setErr }) {
             ? `บ้าน ${info.house} อยู่ ซ.${info.soi} ใช่ไหม?`
             : `บ้าน ${info.house} อยู่ซอยไหน?`}
         </h3>
-        <p className="mt-1 text-[15px] text-[#45504A]">
+        <p className="mt-1 text-[15px] text-[#44526A]">
           ใช้กำหนดวันรถขยะ คิวช่าง และน้ำหน้าบ้านของคุณ ·
           บ้านแบ่งแปลงใหม่เลขที่มักไม่ตรงซอย
         </p>
@@ -510,13 +510,13 @@ function SoiAsk({ info, onSaved, onPin, onClose, setErr }) {
             <button
               onClick={() => save_(info.soi)}
               disabled={busy}
-              className="min-h-[60px] rounded-2xl bg-[#1E6B47] text-lg font-bold text-white disabled:opacity-50"
+              className="min-h-[60px] rounded-2xl bg-[#077A55] text-lg font-bold text-white disabled:opacity-50"
             >
               ✅ ใช่ ซ.{info.soi}
             </button>
             <button
               onClick={() => setEdit(true)}
-              className="min-h-[60px] rounded-2xl border-2 border-[#15201A] text-lg font-bold"
+              className="min-h-[60px] rounded-2xl border-2 border-[#13243A] text-lg font-bold"
             >
               ✎ ไม่ใช่
             </button>
@@ -531,12 +531,12 @@ function SoiAsk({ info, onSaved, onPin, onClose, setErr }) {
               onKeyDown={(e) => e.key === "Enter" && v.trim() && save_(v)}
               inputMode="decimal"
               placeholder="เช่น 14"
-              className="min-h-[56px] w-28 rounded-2xl border-2 border-[#1E6B47] px-3 text-2xl font-bold"
+              className="min-h-[56px] w-28 rounded-2xl border-2 border-[#077A55] px-3 text-2xl font-bold"
             />
             <button
               onClick={() => save_(v)}
               disabled={busy || !v.trim()}
-              className="min-h-[56px] flex-1 rounded-2xl bg-[#1E6B47] text-lg font-bold text-white disabled:opacity-40"
+              className="min-h-[56px] flex-1 rounded-2xl bg-[#077A55] text-lg font-bold text-white disabled:opacity-40"
             >
               บันทึก
             </button>
@@ -553,7 +553,7 @@ function SoiAsk({ info, onSaved, onPin, onClose, setErr }) {
             <b className="block text-base leading-tight">
               ปักหมุดด้วย GPS · แนะนำ
             </b>
-            <span className="block text-sm text-[#45504A]">
+            <span className="block text-sm text-[#44526A]">
               ตอนอยู่ที่บ้าน กดครั้งเดียว ระบบรู้ทั้งซอยและหลังบ้าน แม่นที่สุด
             </span>
           </span>
@@ -561,7 +561,7 @@ function SoiAsk({ info, onSaved, onPin, onClose, setErr }) {
         </button>
         <button
           onClick={() => onClose(false)}
-          className="mt-2 min-h-[44px] w-full text-[15px] font-bold text-[#45504A] underline"
+          className="mt-2 min-h-[44px] w-full text-[15px] font-bold text-[#44526A] underline"
         >
           ไว้ทีหลัง
         </button>
@@ -695,7 +695,7 @@ function SpeakerRow({
       <p className="text-base font-bold">
         📢 เสียงตามสายของหมู่บ้าน ได้ยินที่บ้านไหม?
       </p>
-      <p className="text-sm text-[#45504A]">
+      <p className="text-sm text-[#44526A]">
         ช่วยให้รู้ว่าซอยไหนลำโพงเสีย · ทีมรวบรวมส่งคหบาล
         {sp.all_no ? ` · แจ้งไม่ได้ยินแล้ว ${sp.all_no} หลัง` : ""}
         {sp.answer === "yes" && sp.soi_no > 0
@@ -715,7 +715,7 @@ function SpeakerRow({
           onClick={() => answer("no")}
           disabled={busy}
           aria-pressed={sp.answer === "no"}
-          className={`min-h-[48px] rounded-xl border-2 border-[#1E6B47] text-[15px] font-bold disabled:opacity-50 ${sp.answer === "no" ? "bg-[#1E6B47] text-white" : "bg-white text-[#154D33]"}`}
+          className={`min-h-[48px] rounded-xl border-2 border-[#077A55] text-[15px] font-bold disabled:opacity-50 ${sp.answer === "no" ? "bg-[#077A55] text-white" : "bg-white text-[#075C43]"}`}
         >
           🔊 ได้ยินชัด
         </button>
@@ -738,7 +738,7 @@ function SpeakerRow({
                         : t,
                   )
                 }
-                className="chip min-h-[40px] border border-[#D5DBD6] bg-white px-3 text-sm"
+                className="chip min-h-[40px] border border-[#D6E0E9] bg-white px-3 text-sm"
               >
                 {t}
               </button>
@@ -750,12 +750,12 @@ function SpeakerRow({
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="เช่น ไม่ได้ยินมาตั้งแต่ก่อนโควิด · ลำโพงหน้าซอยไม่ดัง"
-            className="w-full rounded-xl border border-[#A9B4AD] p-3 text-base"
+            className="w-full rounded-xl border border-[#A5B4C4] p-3 text-base"
           />
           <button
             onClick={saveNote}
             disabled={busy}
-            className="min-h-[48px] w-full rounded-xl bg-[#1E6B47] text-base font-bold text-white disabled:opacity-50"
+            className="min-h-[48px] w-full rounded-xl bg-[#077A55] text-base font-bold text-white disabled:opacity-50"
           >
             บันทึก
           </button>
@@ -767,7 +767,7 @@ function SpeakerRow({
             setNoting(false);
             onClose();
           }}
-          className="mt-1 min-h-[40px] text-sm text-[#45504A] underline"
+          className="mt-1 min-h-[40px] text-sm text-[#44526A] underline"
         >
           ปิด
         </button>
@@ -858,19 +858,19 @@ function ElectricRound({ info, setErr, onActive, onEditSoi }) {
         title={`ตรวจไฟฟรี ${s.round_label}`}
         card
       >
-        <div className="anim-in flex items-center gap-2 rounded-2xl bg-[#E4F0E9] p-3">
+        <div className="anim-in flex items-center gap-2 rounded-2xl bg-[#DDF6EA] p-3">
           <span className="text-2xl" aria-hidden="true">
             ✅
           </span>
           <p className="min-w-0 flex-1 text-[15px] leading-snug">
             <b>ยืนยันคิวแล้ว</b> · {(st.teams || []).map(label).join(" + ")}
-            <span className="block text-sm text-[#33403A]">
+            <span className="block text-sm text-[#2F3F58]">
               อยู่บ้านรอเปิดประตู {s.round_label} · ช่างมาถึงแล้วไม่อยู่จะข้ามไป
             </span>
           </p>
           <button
             onClick={() => setEdit(true)}
-            className="min-h-[40px] shrink-0 text-sm font-bold text-[#45504A] underline"
+            className="min-h-[40px] shrink-0 text-sm font-bold text-[#44526A] underline"
           >
             เปลี่ยน
           </button>
@@ -899,7 +899,7 @@ function ElectricRound({ info, setErr, onActive, onEditSoi }) {
                 })
               }
               aria-pressed={on}
-              className={`flex min-h-[60px] w-full items-start gap-3 rounded-2xl border-2 p-3 text-left ${on ? "border-[#1E6B47] bg-[#1E6B47] text-white" : "border-[#C9D1CB] bg-white"}`}
+              className={`flex min-h-[60px] w-full items-start gap-3 rounded-2xl border-2 p-3 text-left ${on ? "border-[#077A55] bg-[#077A55] text-white" : "border-[#C8D5E0] bg-white"}`}
             >
               <span className="mt-0.5 text-lg" aria-hidden="true">
                 {on ? "☑" : "☐"}
@@ -908,7 +908,7 @@ function ElectricRound({ info, setErr, onActive, onEditSoi }) {
                 <b className="block text-base leading-tight">{t.label}</b>
                 {t.desc && (
                   <span
-                    className={`block text-sm leading-snug ${on ? "text-[#D4EADC]" : "text-[#45504A]"}`}
+                    className={`block text-sm leading-snug ${on ? "text-[#D4EADC]" : "text-[#44526A]"}`}
                   >
                     {t.desc}
                   </span>
@@ -917,11 +917,11 @@ function ElectricRound({ info, setErr, onActive, onEditSoi }) {
             </button>
           );
         })}
-        <p className="text-sm text-[#45504A]">
+        <p className="text-sm text-[#44526A]">
           เลือกทีมเดียวหรือทั้งสองทีมก็ได้
         </p>
         {askContact ? (
-          <div className="space-y-2 rounded-2xl bg-[#F7F8F6] p-3">
+          <div className="space-y-2 rounded-2xl bg-[#F7FBFE] p-3">
             <p className="text-[15px] font-bold">
               ผู้ติดต่อ (ช่างโทรหาก่อนเข้า)
             </p>
@@ -930,7 +930,7 @@ function ElectricRound({ info, setErr, onActive, onEditSoi }) {
               onChange={(e) => setF({ ...f, name: e.target.value })}
               autoComplete="name"
               placeholder="ชื่อผู้ติดต่อ เช่น ป้าน้อย *"
-              className="min-h-[50px] w-full rounded-xl border border-[#A9B4AD] bg-white px-3 text-base"
+              className="min-h-[50px] w-full rounded-xl border border-[#A5B4C4] bg-white px-3 text-base"
             />
             <input
               value={f.phone}
@@ -938,7 +938,7 @@ function ElectricRound({ info, setErr, onActive, onEditSoi }) {
               inputMode="tel"
               autoComplete="tel"
               placeholder="เบอร์โทร เช่น 081 234 5678 *"
-              className="min-h-[50px] w-full rounded-xl border border-[#A9B4AD] bg-white px-3 text-base"
+              className="min-h-[50px] w-full rounded-xl border border-[#A5B4C4] bg-white px-3 text-base"
             />
           </div>
         ) : (
@@ -946,20 +946,20 @@ function ElectricRound({ info, setErr, onActive, onEditSoi }) {
             📞 ผู้ติดต่อ: <b>{f.name}</b> · {f.phone}{" "}
             <button
               onClick={() => setAskContact(true)}
-              className="font-bold text-[#1E6B47] underline"
+              className="font-bold text-[#077A55] underline"
             >
               แก้
             </button>
           </p>
         )}
         <label
-          className={`flex min-h-[52px] items-center gap-3 rounded-xl border-2 p-3 ${f.confirm ? "border-[#1E6B47] bg-[#E4F0E9]" : "border-[#E0A100] bg-white"}`}
+          className={`flex min-h-[52px] items-center gap-3 rounded-xl border-2 p-3 ${f.confirm ? "border-[#077A55] bg-[#DDF6EA]" : "border-[#E0A100] bg-white"}`}
         >
           <input
             type="checkbox"
             checked={f.confirm}
             onChange={(e) => setF({ ...f, confirm: e.target.checked })}
-            className="h-5 w-5 accent-[#1E6B47]"
+            className="h-5 w-5 accent-[#077A55]"
           />
           <b className="text-[15px] leading-snug">
             อยู่บ้านรอเปิดประตู {s.round_label}
@@ -986,16 +986,16 @@ function ElectricRound({ info, setErr, onActive, onEditSoi }) {
             if (!m) send();
           }}
           disabled={busy}
-          className="min-h-[54px] w-full rounded-xl bg-[#1E6B47] text-lg font-bold text-white disabled:opacity-40"
+          className="min-h-[54px] w-full rounded-xl bg-[#077A55] text-lg font-bold text-white disabled:opacity-40"
         >
           {busy ? "กำลังส่ง…" : `✅ ยืนยันคิว บ้าน ${info.house}`}
         </button>
         {info && (
-          <p className="text-sm text-[#45504A]">
+          <p className="text-sm text-[#44526A]">
             ซอย {info.soi || "?"}{" "}
             <button
               onClick={onEditSoi}
-              className="font-bold text-[#1E6B47] underline"
+              className="font-bold text-[#077A55] underline"
             >
               ซอยไม่ถูก? แก้
             </button>
@@ -1045,11 +1045,11 @@ function ProsPick({ services, cats, title, none, all, add, onAll }) {
     );
   const list = more ? all_ : all_.slice(0, 5);
   return (
-    <div className="space-y-2 rounded-2xl bg-[#F2F4F1] p-3">
+    <div className="space-y-2 rounded-2xl bg-[#F3F9FD] p-3">
       <p className="text-[15px] font-bold">
         {title}{" "}
         {all_.length > 0 && (
-          <span className="font-normal text-[#45504A]">
+          <span className="font-normal text-[#44526A]">
             · {all_.length} ราย
           </span>
         )}
@@ -1068,12 +1068,12 @@ function ProsPick({ services, cats, title, none, all, add, onAll }) {
                 <div className="min-w-0 flex-1">
                   <b className="block text-base leading-snug">{x.name}</b>
                   {x.detail && (
-                    <p className="line-clamp-1 text-sm text-[#33403A]">
+                    <p className="line-clamp-1 text-sm text-[#2F3F58]">
                       {x.detail}
                     </p>
                   )}
                   <p
-                    className={`text-sm ${good ? "font-bold text-[#1E6B47]" : "text-[#45504A]"}`}
+                    className={`text-sm ${good ? "font-bold text-[#077A55]" : "text-[#44526A]"}`}
                   >
                     {good ? `👍 เพื่อนบ้านแนะนำ ${good} คน` : "ยังไม่มีคนแนะนำ"}
                     {x.reports > 0 ? (
@@ -1094,7 +1094,7 @@ function ProsPick({ services, cats, title, none, all, add, onAll }) {
                     href={`tel:${digits}`}
                     onClick={() => rememberCall(x)}
                     aria-label={`โทร ${x.name} ${x.phone}`}
-                    className="flex min-h-[48px] shrink-0 items-center rounded-xl bg-[#15201A] px-4 text-base font-bold text-white"
+                    className="flex min-h-[48px] shrink-0 items-center rounded-xl bg-[#13243A] px-4 text-base font-bold text-white"
                   >
                     📞 โทร
                   </a>
@@ -1104,19 +1104,19 @@ function ProsPick({ services, cats, title, none, all, add, onAll }) {
           })}
         </ul>
       ) : (
-        <p className="text-[15px] text-[#45504A]">{none}</p>
+        <p className="text-[15px] text-[#44526A]">{none}</p>
       )}
       {all_.length > list.length && (
         <button
           onClick={() => setMore(true)}
-          className="min-h-[46px] w-full rounded-xl bg-white text-[15px] font-bold text-[#154D33]"
+          className="min-h-[46px] w-full rounded-xl bg-white text-[15px] font-bold text-[#075C43]"
         >
           ดูอีก {all_.length - list.length} ราย ▾
         </button>
       )}
       <button
         onClick={onAll}
-        className="min-h-[46px] w-full rounded-xl border border-[#C9D1CB] bg-white text-[15px] font-bold"
+        className="min-h-[46px] w-full rounded-xl border border-[#C8D5E0] bg-white text-[15px] font-bold"
       >
         {list.length ? all : add}
       </button>
@@ -1167,7 +1167,7 @@ function Soon({ items, onSeen }) {
           </span>
           <div className="min-w-0 flex-1">
             <span
-              className={`mr-1.5 inline-block rounded-full px-2 py-0.5 text-sm font-bold ${x.when === "วันนี้" ? "bg-[#B42318] text-white" : "bg-[#15201A] text-white"}`}
+              className={`mr-1.5 inline-block rounded-full px-2 py-0.5 text-sm font-bold ${x.when === "วันนี้" ? "bg-[#B42318] text-white" : "bg-[#13243A] text-white"}`}
             >
               {x.when}
             </span>
@@ -1175,7 +1175,7 @@ function Soon({ items, onSeen }) {
             <MediaStrip media={x.media || []} size={64} />
             <button
               onClick={() => ok(x.id)}
-              className="mt-0.5 block min-h-[36px] text-sm font-bold text-[#45504A] underline"
+              className="mt-0.5 block min-h-[36px] text-sm font-bold text-[#44526A] underline"
             >
               รับทราบแล้ว ซ่อน
             </button>
@@ -1197,7 +1197,7 @@ function Need({ need }) {
       จำเป็น
     </span>
   ) : (
-    <span className="ml-1 text-xs font-normal text-[#45504A]">ไม่บังคับ</span>
+    <span className="ml-1 text-xs font-normal text-[#44526A]">ไม่บังคับ</span>
   );
 }
 function ContactForm({ contact, setContact, onSave }) {
@@ -1211,13 +1211,13 @@ function ContactForm({ contact, setContact, onSave }) {
     (contact.name || "").trim() &&
     ((contact.phone || "").trim() || (contact.line_id || "").trim());
   const box =
-    "min-h-[50px] w-full rounded-xl border border-[#A9B4AD] bg-white px-3 text-base";
+    "min-h-[50px] w-full rounded-xl border border-[#A5B4C4] bg-white px-3 text-base";
   return (
     <form
       onSubmit={onSave}
-      className="space-y-3 rounded-2xl border-2 border-[#1E6B47] bg-white p-3"
+      className="space-y-3 rounded-2xl border-2 border-[#077A55] bg-white p-3"
     >
-      <p className="text-[15px] font-bold text-[#154D33]">
+      <p className="text-[15px] font-bold text-[#075C43]">
         {t(
           `myhome.contact.why_${contact.from || "news"}`,
           CONTACT_WHY[contact.from] || CONTACT_WHY.news,
@@ -1283,7 +1283,7 @@ function ContactForm({ contact, setContact, onSave }) {
         <button
           type="button"
           onClick={() => setMore(true)}
-          className="min-h-[44px] text-[15px] font-bold text-[#45504A] underline"
+          className="min-h-[44px] text-[15px] font-bold text-[#44526A] underline"
         >
           + เพิ่มอีเมล / IG / Facebook (ไม่บังคับ)
         </button>
@@ -1291,7 +1291,7 @@ function ContactForm({ contact, setContact, onSave }) {
       <fieldset>
         <legend className="text-[15px] font-bold">
           ในบ้านมี
-          <span className="ml-1 text-xs font-normal text-[#45504A]">
+          <span className="ml-1 text-xs font-normal text-[#44526A]">
             ไม่บังคับ · ทีมใช้ดูแลก่อนตอนเกิดเหตุ
           </span>
         </legend>
@@ -1317,7 +1317,7 @@ function ContactForm({ contact, setContact, onSave }) {
                       : [...(contact.vulnerable || []), k],
                   })
                 }
-                className={`min-h-[44px] rounded-full border-2 px-3 text-[15px] font-bold ${on ? "border-[#1E6B47] bg-[#1E6B47] text-white" : "border-[#C9D1CB] bg-white"}`}
+                className={`min-h-[44px] rounded-full border-2 px-3 text-[15px] font-bold ${on ? "border-[#077A55] bg-[#077A55] text-white" : "border-[#C8D5E0] bg-white"}`}
               >
                 {label}
               </button>
@@ -1330,24 +1330,24 @@ function ContactForm({ contact, setContact, onSave }) {
           type="checkbox"
           checked={contact.news !== false}
           onChange={(e) => setContact({ ...contact, news: e.target.checked })}
-          className="h-5 w-5 accent-[#1E6B47]"
+          className="h-5 w-5 accent-[#077A55]"
         />
         ส่งข่าวด่วนของหมู่บ้านให้ฉันด้วย
       </label>
-      <p className="text-sm text-[#45504A]">
+      <p className="text-sm text-[#44526A]">
         🔒 ทีมอาสาเห็นเท่านั้น ไม่แสดงบนเว็บ
       </p>
       <div className="flex gap-2">
         <button
           disabled={!ok}
-          className="min-h-[52px] flex-1 rounded-xl bg-[#1E6B47] text-base font-bold text-white disabled:opacity-40"
+          className="min-h-[52px] flex-1 rounded-xl bg-[#077A55] text-base font-bold text-white disabled:opacity-40"
         >
           บันทึก
         </button>
         <button
           type="button"
           onClick={() => setContact(null)}
-          className="min-h-[52px] rounded-xl border border-[#C9D1CB] px-4 font-bold"
+          className="min-h-[52px] rounded-xl border border-[#C8D5E0] px-4 font-bold"
         >
           ยกเลิก
         </button>
@@ -1376,8 +1376,8 @@ function Settled({ items, onOpen }) {
   }, [keys]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!items.length) return null;
   return (
-    <div ref={ref} className="rounded-xl border-t border-[#E6EBE7] py-3">
-      <p className="text-sm font-bold text-[#45504A]">
+    <div ref={ref} className="rounded-xl border-t border-[#E6EEF4] py-3">
+      <p className="text-sm font-bold text-[#44526A]">
         เรื่องที่ตอบแล้ว · แตะเพื่อดูหรือเปลี่ยน
       </p>
       <div className="mt-1.5 flex flex-wrap gap-2">
@@ -1385,16 +1385,16 @@ function Settled({ items, onOpen }) {
           <button
             key={x.key}
             onClick={() => onOpen(x.key)}
-            className={`${fresh.includes(x.key) ? "anim-pop " : ""}flex min-h-[44px] max-w-full items-center gap-1.5 rounded-full border border-[#C9D1CB] bg-[#F2F4F1] px-3.5 text-[15px] active:bg-[#E4F0E9]`}
+            className={`${fresh.includes(x.key) ? "anim-pop " : ""}flex min-h-[44px] max-w-full items-center gap-1.5 rounded-full border border-[#C8D5E0] bg-[#F3F9FD] px-3.5 text-[15px] active:bg-[#DDF6EA]`}
           >
-            <span className="font-bold text-[#1E6B47]" aria-hidden="true">
+            <span className="font-bold text-[#077A55]" aria-hidden="true">
               ✓
             </span>
             <span aria-hidden="true">{x.icon}</span>
             <span className="truncate">
               {x.label}: <b>{x.answer}</b>
             </span>
-            <span className="text-[#45504A]" aria-hidden="true">
+            <span className="text-[#44526A]" aria-hidden="true">
               ›
             </span>
           </button>
@@ -1449,13 +1449,13 @@ function QuestionRow({
       )}
       <MediaStrip media={q.media || []} />
       {q.answer === "no" && !again ? (
-        <div className="flex items-center gap-2 rounded-2xl bg-[#E4F0E9] p-3">
-          <p className="min-w-0 flex-1 text-[15px] font-bold text-[#154D33]">
+        <div className="flex items-center gap-2 rounded-2xl bg-[#DDF6EA] p-3">
+          <p className="min-w-0 flex-1 text-[15px] font-bold text-[#075C43]">
             คุณตอบ: {q.no}
           </p>
           <button
             onClick={() => setAgain(true)}
-            className="min-h-[44px] shrink-0 rounded-xl border border-[#C9D1CB] bg-white px-3 text-[15px] font-bold"
+            className="min-h-[44px] shrink-0 rounded-xl border border-[#C8D5E0] bg-white px-3 text-[15px] font-bold"
           >
             เปลี่ยนคำตอบ
           </button>
@@ -1468,7 +1468,7 @@ function QuestionRow({
             </p>
           )}
           {info.soi && q.soi_yes > 0 && (
-            <p className="text-sm text-[#45504A]">
+            <p className="text-sm text-[#44526A]">
               ใน ซ.{info.soi} ตอบว่า "{q.yes}" อีก {q.soi_yes} หลัง
             </p>
           )}
@@ -1486,7 +1486,7 @@ function QuestionRow({
           {q.action === "issue" && (
             <button
               onClick={onIssue}
-              className="min-h-[48px] w-full rounded-xl bg-[#1E6B47] text-[15px] font-bold text-white"
+              className="min-h-[48px] w-full rounded-xl bg-[#077A55] text-[15px] font-bold text-white"
             >
               ส่งเรื่องให้สำนักงานหมู่บ้าน (ถ่ายรูปได้)
             </button>
@@ -1494,14 +1494,14 @@ function QuestionRow({
           {q.action === "ask" && (
             <button
               onClick={onAsk}
-              className="min-h-[48px] w-full rounded-xl bg-[#1E6B47] text-[15px] font-bold text-white"
+              className="min-h-[48px] w-full rounded-xl bg-[#077A55] text-[15px] font-bold text-white"
             >
               🙏 ฝากเพื่อนบ้านใกล้ๆ ช่วย
             </button>
           )}
           <button
             onClick={() => answer("no")}
-            className="min-h-[48px] w-full rounded-xl border-2 border-[#1E6B47] bg-white text-[15px] font-bold text-[#154D33]"
+            className="min-h-[48px] w-full rounded-xl border-2 border-[#077A55] bg-white text-[15px] font-bold text-[#075C43]"
           >
             ✓ {q.done}
           </button>
@@ -1516,7 +1516,7 @@ function QuestionRow({
           </button>
           <button
             onClick={() => answer("no")}
-            className="min-h-[52px] rounded-xl border-2 border-[#1E6B47] bg-white px-2 text-base font-bold text-[#154D33]"
+            className="min-h-[52px] rounded-xl border-2 border-[#077A55] bg-white px-2 text-base font-bold text-[#075C43]"
           >
             {q.no}
           </button>
@@ -1576,7 +1576,7 @@ function ElectricRow({
         title={t("myhome.electric.title", "ตรวจไฟฟ้าหลังน้ำท่วม")}
         onFold={onFold}
       >
-        <p className="text-base font-bold text-[#1E6B47]">
+        <p className="text-base font-bold text-[#077A55]">
           ช่างตรวจบ้านนี้แล้ว
         </p>
       </Row>
@@ -1599,7 +1599,7 @@ function ElectricRow({
         </p>
       )}
       {deciding && (
-        <p className="text-[15px] text-[#33403A]">
+        <p className="text-[15px] text-[#2F3F58]">
           {info.soi && e.soi_waiting > 0
             ? `ใน ซ.${info.soi} ยังรอช่างอีก ${e.soi_waiting} หลัง`
             : `ทั้งหมู่บ้านยังรอช่างอีก ${e.village_waiting} หลัง`}
@@ -1607,25 +1607,25 @@ function ElectricRow({
       )}
 
       {e.want && !pick ? (
-        <div className="rounded-2xl bg-[#E4F0E9] p-3">
-          <p className="text-[15px] font-bold text-[#154D33]">
+        <div className="rounded-2xl bg-[#DDF6EA] p-3">
+          <p className="text-[15px] font-bold text-[#075C43]">
             คุณเลือก: {WANTS[e.want][0]}
           </p>
           {WANTS[e.want][1] && (
-            <p className="text-sm text-[#33403A]">{WANTS[e.want][1]}</p>
+            <p className="text-sm text-[#2F3F58]">{WANTS[e.want][1]}</p>
           )}
           <div className="mt-2 flex gap-2">
             {e.want === "free" && !info.has_contact && !contactSlot && (
               <button
                 onClick={onContact}
-                className="min-h-[46px] flex-1 rounded-xl bg-[#1E6B47] px-2 text-[15px] font-bold text-white"
+                className="min-h-[46px] flex-1 rounded-xl bg-[#077A55] px-2 text-[15px] font-bold text-white"
               >
                 {t("myhome.electric.leave_contact", "ฝากเบอร์ให้ทีมแจ้ง")}
               </button>
             )}
             <button
               onClick={() => setPick(true)}
-              className="min-h-[46px] rounded-xl border border-[#C9D1CB] bg-white px-4 text-[15px] font-bold"
+              className="min-h-[46px] rounded-xl border border-[#C8D5E0] bg-white px-4 text-[15px] font-bold"
             >
               เปลี่ยนคำตอบ
             </button>
@@ -1642,13 +1642,13 @@ function ElectricRow({
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => send("free")}
-              className="min-h-[56px] rounded-xl border-2 border-[#1E6B47] bg-white px-2 text-base font-bold leading-tight text-[#154D33]"
+              className="min-h-[56px] rounded-xl border-2 border-[#077A55] bg-white px-2 text-base font-bold leading-tight text-[#075C43]"
             >
               {t("myhome.electric.yes", "ยังสนใจ")}
             </button>
             <button
               onClick={() => send("fine")}
-              className="min-h-[56px] rounded-xl border-2 border-[#C9D1CB] bg-white px-2 text-base font-bold leading-tight"
+              className="min-h-[56px] rounded-xl border-2 border-[#C8D5E0] bg-white px-2 text-base font-bold leading-tight"
             >
               {t("myhome.electric.no", "ไม่สนใจแล้ว")}
             </button>
@@ -1656,7 +1656,7 @@ function ElectricRow({
           {pick && (
             <button
               onClick={() => setPick(null)}
-              className="min-h-[44px] w-full text-[15px] font-bold text-[#45504A] underline"
+              className="min-h-[44px] w-full text-[15px] font-bold text-[#44526A] underline"
             >
               ยกเลิก
             </button>
@@ -1686,12 +1686,12 @@ function ElectricRow({
             <ul className="space-y-1.5">
               {SAFE.map((line, i) => (
                 <li key={i}>
-                  <label className="flex min-h-[48px] items-start gap-3 rounded-xl border border-[#DCE2DD] bg-white p-3 text-[15px] leading-snug">
+                  <label className="flex min-h-[48px] items-start gap-3 rounded-xl border border-[#DCE6EE] bg-white p-3 text-[15px] leading-snug">
                     <input
                       type="checkbox"
                       checked={ticks.includes(i)}
                       onChange={() => tick(i)}
-                      className="mt-0.5 h-5 w-5 shrink-0 accent-[#1E6B47]"
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-[#077A55]"
                     />
                     {line}
                   </label>
@@ -1702,7 +1702,7 @@ function ElectricRow({
           {safe && (
             <button
               onClick={onElectricians}
-              className="min-h-[48px] w-full rounded-xl border border-[#C9D1CB] text-[15px] font-bold"
+              className="min-h-[48px] w-full rounded-xl border border-[#C8D5E0] text-[15px] font-bold"
             >
               {t("myhome.electric.list", "ดูเบอร์ช่างไฟที่เพื่อนบ้านแนะนำ")}
             </button>
@@ -1775,7 +1775,7 @@ function WasteOff({ off, days }) {
         {off.text} · คาดว่ากลับมาปกติราว {d} {months[m - 1]}
       </span>
       {days && (
-        <span className="block text-sm text-[#45504A]">ตารางปกติ: {days}</span>
+        <span className="block text-sm text-[#44526A]">ตารางปกติ: {days}</span>
       )}
     </span>
   );
@@ -1793,11 +1793,11 @@ function WasteDays({ days }) {
     <span key={d}>
       {i > 0 && " · "}
       {d === today ? (
-        <span className="whitespace-nowrap rounded-md bg-[#E4F0E9] px-1.5 text-lg font-extrabold text-[#154D33]">
+        <span className="whitespace-nowrap rounded-md bg-[#DDF6EA] px-1.5 text-lg font-extrabold text-[#075C43]">
           {d} <span className="text-xs font-bold">วันนี้</span>
         </span>
       ) : d === tomorrow ? (
-        <b className="text-[#1E6B47]">
+        <b className="text-[#077A55]">
           {d} <span className="text-xs">พรุ่งนี้</span>
         </b>
       ) : (
@@ -1830,7 +1830,7 @@ function MarketRow({ items, onOpen }) {
           src={mediaUrl(x.media[0].id, "thumb")}
           alt=""
           loading="lazy"
-          className="h-10 w-10 shrink-0 rounded-lg bg-[#F2F4F1] object-cover"
+          className="h-10 w-10 shrink-0 rounded-lg bg-[#F3F9FD] object-cover"
         />
       ))}
       <span className="shrink-0 font-bold text-[#7A4104]">ดู ›</span>
@@ -1861,13 +1861,13 @@ function LineLinkCard({ house }) {
         <b className="block text-base leading-tight">
           {done ? "แชท LINE หมู่บ้าน @004forpb" : `ผูกบ้าน ${house} กับ LINE`}
         </b>
-        <span className="block text-sm text-[#45504A]">
+        <span className="block text-sm text-[#44526A]">
           {done
             ? "ถามวันรถขยะ แจ้งหาย ขายของ ได้ในแชท"
             : "กดแล้วกดส่งข้อความที่พิมพ์ไว้ให้ · LINE จะบอกวันรถขยะของซอยคุณ"}
         </span>
       </span>
-      <span className="text-xl text-[#45504A]" aria-hidden="true">
+      <span className="text-xl text-[#44526A]" aria-hidden="true">
         ›
       </span>
     </a>
@@ -1914,14 +1914,14 @@ function HandyRow({ house, handy, onSaved, onClose, setErr }) {
     }
   }
   const box =
-    "min-h-[50px] w-full rounded-xl border border-[#A9B4AD] bg-white px-3 text-base";
+    "min-h-[50px] w-full rounded-xl border border-[#A5B4C4] bg-white px-3 text-base";
   return (
-    <div id="myhome-handy" className="space-y-3 border-t border-[#E6EBE7] py-3">
+    <div id="myhome-handy" className="space-y-3 border-t border-[#E6EEF4] py-3">
       <div>
         <p className="text-base font-bold">
           🤝 อาสาข้างบ้าน · คุณช่วยเพื่อนบ้านเรื่องไหนได้
         </p>
-        <p className="text-sm text-[#45504A]">
+        <p className="text-sm text-[#44526A]">
           บ้านที่มีแต่ผู้สูงอายุหรือผู้หญิง ซ่อมของเองไม่ได้ จะขอให้ช่วยได้
           คำขอที่ตรงกับที่คุณถนัดจะขึ้นในบ้านฉันของคุณ ช่วยได้ก็กดรับ
           ไม่ว่างก็ข้ามได้ ไม่มีบังคับ
@@ -1933,7 +1933,7 @@ function HandyRow({ house, handy, onSaved, onClose, setErr }) {
             key={k}
             onClick={() => toggle(k)}
             aria-pressed={f.skills.includes(k)}
-            className={`min-h-[52px] rounded-xl border-2 px-2 text-left text-[15px] font-bold leading-tight ${f.skills.includes(k) ? "border-[#1E6B47] bg-[#1E6B47] text-white" : "border-[#C9D1CB] bg-white"}`}
+            className={`min-h-[52px] rounded-xl border-2 px-2 text-left text-[15px] font-bold leading-tight ${f.skills.includes(k) ? "border-[#077A55] bg-[#077A55] text-white" : "border-[#C8D5E0] bg-white"}`}
           >
             <span aria-hidden="true">{icon} </span>
             {label}
@@ -1965,7 +1965,7 @@ function HandyRow({ house, handy, onSaved, onClose, setErr }) {
             type="checkbox"
             checked={!f.on}
             onChange={(e) => setF({ ...f, on: !e.target.checked })}
-            className="h-5 w-5 accent-[#1E6B47]"
+            className="h-5 w-5 accent-[#077A55]"
           />
           พักไว้ก่อน (ไม่ต้องเห็นคำขอช่วงนี้)
         </label>
@@ -1974,13 +1974,13 @@ function HandyRow({ house, handy, onSaved, onClose, setErr }) {
         <button
           onClick={save_}
           disabled={!f.name.trim() || !f.skills.length}
-          className="min-h-[52px] flex-1 rounded-xl bg-[#1E6B47] text-base font-bold text-white disabled:opacity-40"
+          className="min-h-[52px] flex-1 rounded-xl bg-[#077A55] text-base font-bold text-white disabled:opacity-40"
         >
           บันทึก
         </button>
         <button
           onClick={onClose}
-          className="min-h-[52px] rounded-xl border border-[#C9D1CB] px-4 font-bold"
+          className="min-h-[52px] rounded-xl border border-[#C8D5E0] px-4 font-bold"
         >
           ปิด
         </button>
@@ -2275,12 +2275,12 @@ export default function MyHome({
   if (typing || !house)
     return (
       <section
-        className="mb-3 overflow-hidden rounded-[20px] border-2 border-[#1E6B47] bg-white"
+        className="mb-3 overflow-hidden rounded-[24px] bg-white shadow-[0_6px_24px_rgba(19,36,58,0.10)]"
         style={frame}
       >
-        <div className="bg-[#E4F0E9] px-4 pb-3 pt-4">
-          <h2 className="font-display text-2xl font-bold">🏠 บ้านฉัน</h2>
-          <p className="text-base text-[#154D33]">
+        <div className="hero-fresh px-4 pb-4 pt-5 text-white">
+          <h2 className="font-display text-[28px] font-bold leading-tight">🏠 บ้านฉัน</h2>
+          <p className="text-base">
             {t(
               "myhome.intro",
               "ใส่บ้านเลขที่ครั้งเดียว แล้วรู้เรื่องของบ้านคุณทันที",
@@ -2288,16 +2288,18 @@ export default function MyHome({
           </p>
         </div>
         <div className="px-4 pb-4 pt-3">
-          <ul className="space-y-1 text-base">
+          <ul className="space-y-2 text-base">
             {[
-              ["💰", "เงินเยียวยาน้ำท่วมที่บ้านคุณขอได้"],
-              ["🚛", "วันรถขยะซอยคุณ"],
-              ["⚡", "ไฟดับ น้ำไม่ไหลแถวบ้าน"],
-              ["📍", "ปัญหาในซอยคุณ"],
-              ["🔧", "ช่างที่เพื่อนบ้านแนะนำ"],
-            ].map(([icon, text]) => (
-              <li key={text} className="flex items-center gap-1.5">
-                <span aria-hidden="true">{icon}</span>
+              ["💰", "เงินเยียวยาน้ำท่วมที่บ้านคุณขอได้", "ic-gold"],
+              ["🚛", "วันรถขยะซอยคุณ", "ic-green"],
+              ["⚡", "ไฟดับ น้ำไม่ไหลแถวบ้าน", "ic-amber"],
+              ["📍", "ปัญหาในซอยคุณ", "ic-red"],
+              ["🔧", "ช่างที่เพื่อนบ้านแนะนำ", "ic-sky"],
+            ].map(([icon, text, tone]) => (
+              <li key={text} className="flex items-center gap-2.5">
+                <span className={`ic ic-sm ${tone}`} aria-hidden="true">
+                  {icon}
+                </span>
                 {text}
               </li>
             ))}
@@ -2325,10 +2327,10 @@ export default function MyHome({
                 autoComplete="off"
                 id="myhome-house-input"
                 placeholder="เช่น 917"
-                className="min-h-[56px] w-full rounded-xl border-2 border-[#A9B4AD] px-3.5 text-xl focus:border-[#1E6B47] focus:outline-none"
+                className="min-h-[56px] w-full rounded-xl border-2 border-[#A5B4C4] px-3.5 text-xl focus:border-[#077A55] focus:outline-none"
               />
             </label>
-            <button className="min-h-[56px] shrink-0 rounded-xl bg-[#1E6B47] px-5 text-lg font-bold text-white">
+            <button className="min-h-[56px] shrink-0 rounded-xl bg-[#077A55] px-5 text-lg font-bold text-white">
               ดูบ้านฉัน ›
             </button>
           </form>
@@ -2340,14 +2342,14 @@ export default function MyHome({
               {err}
             </p>
           )}
-          <p className="mt-2 text-sm text-[#45504A]">
+          <p className="mt-2 text-sm text-[#44526A]">
             🔒 ไม่ต้องสมัคร ไม่ต้องใส่ชื่อ · มือถือเครื่องนี้จำไว้ให้
           </p>
           {house && (
             <button
               type="button"
               onClick={() => setTyping(false)}
-              className="mt-1 min-h-[40px] text-[15px] font-bold text-[#45504A] underline"
+              className="mt-1 min-h-[40px] text-[15px] font-bold text-[#44526A] underline"
             >
               ยกเลิก กลับไปบ้าน {house}
             </button>
@@ -2361,13 +2363,13 @@ export default function MyHome({
       className={
         info && !typing
           ? "mb-3 px-1"
-          : "mb-3 rounded-[20px] border border-[#DCE2DD] bg-white px-4 pt-4"
+          : "mb-3 rounded-[20px] border border-[#DCE6EE] bg-white px-4 pt-4"
       }
       style={frame}
     >
       <div className="flex items-end gap-3">
         <h2 className="min-w-0 flex-1">
-          <span className="block text-[13px] font-bold tracking-wide text-[#5A665F]">
+          <span className="block text-[13px] font-bold tracking-wide text-[#586780]">
             {houses.find((x) => x.house === (info?.house || house))?.label ||
               "บ้านฉัน"}
           </span>
@@ -2380,7 +2382,7 @@ export default function MyHome({
             setInput(house);
             setTyping(true);
           }}
-          className="min-h-[44px] shrink-0 text-[15px] font-bold text-[#1E6B47]"
+          className="min-h-[44px] shrink-0 text-[15px] font-bold text-[#077A55]"
         >
           เปลี่ยนบ้าน
         </button>
@@ -2399,7 +2401,7 @@ export default function MyHome({
                 setHouse(x.house);
               }}
               aria-pressed={x.house === house}
-              className={`min-h-[40px] shrink-0 rounded-full px-3 text-[15px] ${x.house === house ? "bg-[#15201A] font-bold text-white" : "border border-[#C9D1CB] bg-white"}`}
+              className={`min-h-[40px] shrink-0 rounded-full px-3 text-[15px] ${x.house === house ? "bg-[#13243A] font-bold text-white" : "border border-[#C8D5E0] bg-white"}`}
             >
               {x.label} {x.house}
             </button>
@@ -2408,13 +2410,13 @@ export default function MyHome({
       )}
       {info && (
         <div
-          className={`mt-1.5 rounded-2xl border-2 border-[#1E6B47] bg-[#EEF5F0] p-1.5 ${infoOpen ? "pb-2" : ""}`}
+          className={`mt-1.5 rounded-2xl border-2 border-[#077A55] bg-[#EEF5F0] p-1.5 ${infoOpen ? "pb-2" : ""}`}
         >
           {/* 9 Oct: one quiet summary line; tap it for the house panel where everything is edited */}
           <button
             onClick={() => setInfoOpen((v) => !v)}
             aria-expanded={infoOpen}
-            className="flex min-h-[44px] w-full items-center gap-1.5 rounded-xl pl-1.5 text-left text-[15px] text-[#33403A]"
+            className="flex min-h-[44px] w-full items-center gap-1.5 rounded-xl pl-1.5 text-left text-[15px] text-[#2F3F58]"
           >
             <span className="min-w-0 flex-1 truncate">
               {info.soi ? `ซ.${info.soi}` : "ยังไม่รู้ซอย"}
@@ -2441,7 +2443,7 @@ export default function MyHome({
               )}
             </span>
             <span
-              className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-bold ${infoOpen ? "bg-[#1E6B47] text-white" : "border border-[#1E6B47] bg-white text-[#1E6B47]"}`}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-bold ${infoOpen ? "bg-[#077A55] text-white" : "border border-[#077A55] bg-white text-[#077A55]"}`}
             >
               {infoOpen ? "ย่อ ▴" : "ข้อมูลบ้าน ▾"}
             </span>
@@ -2497,7 +2499,7 @@ export default function MyHome({
                   key={label}
                   className="flex min-h-[52px] items-center gap-2 py-1.5"
                 >
-                  <span className="w-24 shrink-0 text-sm text-[#5A665F]">
+                  <span className="w-24 shrink-0 text-sm text-[#586780]">
                     {label}
                   </span>
                   <span className="min-w-0 flex-1 text-[15px] font-bold leading-snug">
@@ -2506,7 +2508,7 @@ export default function MyHome({
                   {act && (
                     <button
                       onClick={go}
-                      className="min-h-[40px] shrink-0 rounded-lg border border-[#D5DBD6] px-3 text-sm font-bold text-[#1E6B47]"
+                      className="min-h-[40px] shrink-0 rounded-lg border border-[#D6E0E9] px-3 text-sm font-bold text-[#077A55]"
                     >
                       {act}
                     </button>
@@ -2579,7 +2581,7 @@ export default function MyHome({
         </p>
       )}
       {!info ? (
-        <p className="py-3 text-[15px] text-[#45504A]">กำลังโหลด…</p>
+        <p className="py-3 text-[15px] text-[#44526A]">กำลังโหลด…</p>
       ) : (
         <>
           <SpeakerRow
@@ -2652,12 +2654,12 @@ export default function MyHome({
                     )}
                     <span className="min-w-0 flex-1">
                       <span
-                        className={`rounded px-1 text-[11px] font-bold text-white ${x.kind === "found" ? "bg-[#1E6B47]" : "bg-[#B42318]"}`}
+                        className={`rounded px-1 text-[11px] font-bold text-white ${x.kind === "found" ? "bg-[#077A55]" : "bg-[#B42318]"}`}
                       >
                         {x.kind === "found" ? "🙌 มีคนเจอ" : "😢 หาย"}
                       </span>
                       {x.soi ? (
-                        <span className="ml-1 text-xs text-[#45504A]">
+                        <span className="ml-1 text-xs text-[#44526A]">
                           ซ.{x.soi}
                         </span>
                       ) : null}
@@ -2686,7 +2688,7 @@ export default function MyHome({
                       />
                     ) : (
                       <span
-                        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[#F2F4F1] text-3xl"
+                        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[#F3F9FD] text-3xl"
                         aria-hidden="true"
                       >
                         {{
@@ -2700,14 +2702,14 @@ export default function MyHome({
                     )}
                     <span className="min-w-0 flex-1">
                       <span
-                        className={`rounded px-1.5 text-xs font-bold text-white ${x.kind === "found" ? "bg-[#1E6B47]" : "bg-[#B42318]"}`}
+                        className={`rounded px-1.5 text-xs font-bold text-white ${x.kind === "found" ? "bg-[#077A55]" : "bg-[#B42318]"}`}
                       >
                         {x.kind === "found" ? "🙌 มีคนเจอ" : "😢 หาย"}
                       </span>
                       <span className="mt-0.5 line-clamp-2 block text-[16px] font-bold leading-snug">
                         {x.title}
                       </span>
-                      <span className="block text-sm text-[#45504A]">
+                      <span className="block text-sm text-[#44526A]">
                         {[x.soi && `ซ.${x.soi}`, "เห็นไหม? แตะดูเบอร์ ›"]
                           .filter(Boolean)
                           .join(" · ")}
@@ -2727,11 +2729,11 @@ export default function MyHome({
                 onAll={() => onNeeds()}
                 slide={(j) => (
                   <>
-                    <span className="block text-sm text-[#45504A]">
+                    <span className="block text-sm text-[#44526A]">
                       {j.name}
                       {j.soi ? ` · ซ.${j.soi}` : ""}
                       {fits(j) ? (
-                        <b className="ml-1 rounded-full bg-[#1E6B47] px-2 text-xs text-white">
+                        <b className="ml-1 rounded-full bg-[#077A55] px-2 text-xs text-white">
                           🤝 ตรงกับที่คุณถนัด
                         </b>
                       ) : null}
@@ -2739,7 +2741,7 @@ export default function MyHome({
                     <span className="line-clamp-2 block text-[16px] font-bold leading-snug">
                       {j.detail}
                     </span>
-                    <span className="mt-0.5 block text-sm font-bold text-[#1E6B47]">
+                    <span className="mt-0.5 block text-sm font-bold text-[#077A55]">
                       ช่วยได้? ดูและติดต่อ ›
                     </span>
                   </>
@@ -2776,14 +2778,14 @@ export default function MyHome({
                           role="dialog"
                           aria-label="ปักหมุดบ้านฉัน"
                         >
-                          <div className="flex items-center gap-2 border-b border-[#E6EBE7] px-4 py-2">
+                          <div className="flex items-center gap-2 border-b border-[#E6EEF4] px-4 py-2">
                             <b className="min-w-0 flex-1 text-lg">
                               📍 ปักหมุดบ้าน {info.house}
                             </b>
                             <button
                               onClick={() => setPinning(null)}
                               aria-label="ปิด"
-                              className="min-h-[44px] min-w-[44px] text-2xl text-[#45504A]"
+                              className="min-h-[44px] min-w-[44px] text-2xl text-[#44526A]"
                             >
                               ✕
                             </button>
@@ -2829,20 +2831,20 @@ export default function MyHome({
                                   }))
                                 }
                                 placeholder="เช่น 34/6"
-                                className="min-h-[48px] w-full rounded-xl border border-[#A9B4AD] px-3 text-base"
+                                className="min-h-[48px] w-full rounded-xl border border-[#A5B4C4] px-3 text-base"
                               />
                             </label>
                             <div className="flex gap-2">
                               <button
                                 onClick={savePin}
                                 disabled={!pinning.pos}
-                                className="min-h-[52px] flex-1 rounded-xl bg-[#1E6B47] text-base font-bold text-white disabled:opacity-50"
+                                className="min-h-[52px] flex-1 rounded-xl bg-[#077A55] text-base font-bold text-white disabled:opacity-50"
                               >
                                 บ้านฉันอยู่ตรงนี้
                               </button>
                               <button
                                 onClick={() => setPinning(null)}
-                                className="min-h-[52px] rounded-xl border border-[#C9D1CB] px-4 font-bold"
+                                className="min-h-[52px] rounded-xl border border-[#C8D5E0] px-4 font-bold"
                               >
                                 ยกเลิก
                               </button>
@@ -2995,7 +2997,7 @@ export default function MyHome({
                       </p>
                       <button
                         onClick={onIssues}
-                        className="min-h-[46px] shrink-0 rounded-xl border border-[#C9D1CB] bg-white px-4 text-[15px] font-bold"
+                        className="min-h-[46px] shrink-0 rounded-xl border border-[#C8D5E0] bg-white px-4 text-[15px] font-bold"
                       >
                         ดูรายการ
                       </button>
@@ -3026,7 +3028,7 @@ export default function MyHome({
             </p>
             <button
               onClick={() => setHandyOpen((o) => !o)}
-              className={`card flex min-h-[64px] w-full items-center gap-3 px-3 py-2 text-left ${handy?.on ? "border-[#1E6B47] bg-[#E4F0E9]" : ""}`}
+              className={`card flex min-h-[64px] w-full items-center gap-3 px-3 py-2 text-left ${handy?.on ? "border-[#077A55] bg-[#DDF6EA]" : ""}`}
             >
               <span className="text-2xl" aria-hidden="true">
                 🤝
@@ -3040,7 +3042,7 @@ export default function MyHome({
                         "ทำเป็น ช่วยเพื่อนบ้านได้? เป็นอาสาข้างบ้าน",
                       )}
                 </b>
-                <span className="block text-sm text-[#45504A]">
+                <span className="block text-sm text-[#44526A]">
                   {handy?.on
                     ? `${SKILL_LIST.filter(([k]) => handy.skills.includes(k))
                         .map(([, , l]) => l)
@@ -3173,13 +3175,13 @@ export default function MyHome({
                 <button
                   key={label}
                   onClick={go}
-                  className="card flex min-h-[72px] flex-col items-start justify-center px-3 py-2 text-left active:bg-[#F2F4F1]"
+                  className="card flex min-h-[72px] flex-col items-start justify-center px-3 py-2 text-left active:bg-[#F3F9FD]"
                 >
                   <span className="whitespace-nowrap text-[15px] font-bold leading-tight">
                     <span aria-hidden="true">{icon} </span>
                     {label}
                   </span>
-                  <span className="mt-0.5 text-sm leading-snug text-[#45504A]">
+                  <span className="mt-0.5 text-sm leading-snug text-[#44526A]">
                     {sub}
                   </span>
                 </button>

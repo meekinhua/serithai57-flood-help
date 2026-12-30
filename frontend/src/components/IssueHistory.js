@@ -31,19 +31,19 @@ export default function IssueHistory({ onOpen }) {
       .catch(() => setItems([]));
   }, []);
   const shown = useMemo(() => (items || []).filter((x) => (f === "all" || (f === "fixed" ? x.status === "fixed" : x.status !== "fixed")) && (!type || x.type === type)), [items, f, type]);
-  if (!items) return <p className="py-6 text-center text-[#45504A]">กำลังโหลด…</p>;
+  if (!items) return <p className="py-6 text-center text-[#44526A]">กำลังโหลด…</p>;
   const fixedN = items.filter((x) => x.status === "fixed").length;
   const types = [...new Set(items.map((x) => x.type))];
   let last = "";
   return (
     <div className="space-y-3">
-      <p className="text-[15px] text-[#45504A]">
-        แจ้งมาทั้งหมด <b className="text-[#15201A]">{items.length}</b> จุด · เคลียร์แล้ว <b className="text-[#1E6B47]">{fixedN}</b> · ยังไม่แก้{" "}
+      <p className="text-[15px] text-[#44526A]">
+        แจ้งมาทั้งหมด <b className="text-[#13243A]">{items.length}</b> จุด · เคลียร์แล้ว <b className="text-[#077A55]">{fixedN}</b> · ยังไม่แก้{" "}
         <b className="text-[#B42318]">{items.length - fixedN}</b>
       </p>
-      <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#E6EBE7] p-1">
+      <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#E6EEF4] p-1">
         {FILTERS.map(([k, t]) => (
-          <button key={k} onClick={() => setF(k)} aria-pressed={f === k} className={`min-h-[42px] rounded-lg text-[15px] ${f === k ? "bg-white font-bold shadow-sm" : "text-[#45504A]"}`}>
+          <button key={k} onClick={() => setF(k)} aria-pressed={f === k} className={`min-h-[42px] rounded-lg text-[15px] ${f === k ? "bg-white font-bold shadow-sm" : "text-[#44526A]"}`}>
             {t}
           </button>
         ))}
@@ -54,14 +54,14 @@ export default function IssueHistory({ onOpen }) {
             <button
               key={k || "all"}
               onClick={() => setType(k)}
-              className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full px-3 text-sm ${type === k ? "bg-[#15201A] font-bold text-white" : "border border-[#D5DBD6] bg-white"}`}
+              className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full px-3 text-sm ${type === k ? "bg-[#13243A] font-bold text-white" : "border border-[#D6E0E9] bg-white"}`}
             >
               {k ? `${ISSUE_TYPES[k]?.[0] || "📍"} ${ISSUE_TYPES[k]?.[1] || k}` : "ทุกเรื่อง"}
             </button>
           ))}
         </div>
       )}
-      {!shown.length && <p className="py-4 text-center text-[#45504A]">ไม่มีรายการ</p>}
+      {!shown.length && <p className="py-4 text-center text-[#44526A]">ไม่มีรายการ</p>}
       <ul className="space-y-1.5">
         {shown.map((x) => {
           const day = dayLabel(x.created_at);
@@ -72,7 +72,7 @@ export default function IssueHistory({ onOpen }) {
           const fixedBy = done ? [...(x.history || [])].reverse().find((h) => /แก้แล้ว/.test(h.text)) : null;
           return (
             <li key={x.id}>
-              {head && <p className="mb-1 mt-3 text-[13px] font-bold text-[#5A665F]">{day}</p>}
+              {head && <p className="mb-1 mt-3 text-[13px] font-bold text-[#586780]">{day}</p>}
               <button onClick={() => onOpen(x)} className={`card flex w-full items-center gap-3 p-2.5 text-left ${done ? "opacity-80" : ""}`}>
                 {x.media?.[0] ? (
                   <img src={mediaUrl(x.media[0].id, "thumb")} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
@@ -86,14 +86,14 @@ export default function IssueHistory({ onOpen }) {
                     {text}
                     {x.soi ? ` · ซ.${x.soi}` : ""}
                   </span>
-                  {x.detail && <span className="block truncate text-sm text-[#45504A]">{x.detail}</span>}
-                  <span className="block text-xs text-[#45504A]">
+                  {x.detail && <span className="block truncate text-sm text-[#44526A]">{x.detail}</span>}
+                  <span className="block text-xs text-[#44526A]">
                     แจ้ง {timeAgo(x.created_at)}
                     {done && ` · เคลียร์ ${timeAgo(fixedBy?.at || x.updated_at)}${fixedBy?.by && fixedBy.by !== "ไม่ระบุชื่อ" ? ` โดย ${fixedBy.by}` : ""}`}
                   </span>
                 </span>
                 <span
-                  className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${done ? "bg-[#E4F0E9] text-[#154D33]" : x.status === "reported" ? "bg-[#FFF1C9] text-[#7A4104]" : "bg-[#FDE8E6] text-[#B42318]"}`}
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${done ? "bg-[#DDF6EA] text-[#075C43]" : x.status === "reported" ? "bg-[#FFF1C9] text-[#7A4104]" : "bg-[#FDE8E6] text-[#B42318]"}`}
                 >
                   {done ? "✓ เคลียร์แล้ว" : x.status === "reported" ? "แจ้งเขตแล้ว" : "ยังไม่แก้"}
                 </span>

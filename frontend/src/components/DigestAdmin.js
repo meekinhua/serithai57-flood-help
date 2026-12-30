@@ -18,7 +18,7 @@ const SRC = {
 const LEVEL = {
   high: "bg-[#FDECEC] border-[#E5484D]",
   mid: "bg-[#FFF8EC] border-[#F2B872]",
-  low: "bg-white border-[#DCE2DD]",
+  low: "bg-white border-[#DCE6EE]",
 };
 const PERIOD = {
   morning: "🌅 เช้า",
@@ -107,13 +107,13 @@ function Outbox() {
           key={d.id}
           className={`space-y-2 rounded-xl border-2 p-3 ${d.status === "failed" ? "border-[#E5484D] bg-[#FDECEC]" : "border-[#1F4F8A] bg-[#F3F7FC]"}`}
         >
-          <p className="text-sm font-semibold text-[#45504A]">
+          <p className="text-sm font-semibold text-[#44526A]">
             {CH[d.channel]}
             {d.who && ` · ${d.who}`}
             {d.soi && ` · ซ.${d.soi}`}
           </p>
           {d.question && (
-            <p className="border-l-4 border-[#C9D1CB] pl-2 text-sm text-[#45504A]">
+            <p className="border-l-4 border-[#C8D5E0] pl-2 text-sm text-[#44526A]">
               “{d.question}”
             </p>
           )}
@@ -124,7 +124,7 @@ function Outbox() {
               8,
               Math.max(3, Math.ceil((text[d.id] ?? d.draft).length / 38)),
             )}
-            className="w-full rounded-lg border-2 border-[#C9D1CB] bg-white p-2 text-[15px] leading-snug"
+            className="w-full rounded-lg border-2 border-[#C8D5E0] bg-white p-2 text-[15px] leading-snug"
             aria-label={`คำตอบถึง ${d.who || ""}`}
           />
           {d.status === "failed" && (
@@ -138,14 +138,14 @@ function Outbox() {
                 <button
                   disabled={busy === d.id}
                   onClick={() => send(d, "later")}
-                  className="min-h-[44px] rounded-lg bg-[#1E6B47] px-3 text-sm font-bold text-white disabled:opacity-50"
+                  className="min-h-[44px] rounded-lg bg-[#077A55] px-3 text-sm font-bold text-white disabled:opacity-50"
                 >
                   ✉️ ฝากตอบ (ฟรี)
                 </button>
                 <button
                   disabled={busy === d.id}
                   onClick={() => send(d, "now")}
-                  className="min-h-[44px] rounded-lg border-2 border-[#1E6B47] bg-white px-3 text-sm font-bold text-[#1E6B47] disabled:opacity-50"
+                  className="min-h-[44px] rounded-lg border-2 border-[#077A55] bg-white px-3 text-sm font-bold text-[#077A55] disabled:opacity-50"
                 >
                   ส่งทันที
                 </button>
@@ -161,14 +161,14 @@ function Outbox() {
             )}
             <button
               onClick={() => copy(text[d.id] ?? d.draft)}
-              className="min-h-[44px] rounded-lg border-2 border-[#C9D1CB] bg-white px-3 text-sm font-semibold"
+              className="min-h-[44px] rounded-lg border-2 border-[#C8D5E0] bg-white px-3 text-sm font-semibold"
             >
               📋
             </button>
             <button
               disabled={busy === d.id}
               onClick={() => skip(d)}
-              className="min-h-[44px] px-2 text-sm font-semibold text-[#45504A] underline"
+              className="min-h-[44px] px-2 text-sm font-semibold text-[#44526A] underline"
             >
               ข้าม
             </button>
@@ -184,7 +184,7 @@ function Outbox() {
             )}
           </div>
           {d.channel === "line" && (
-            <p className="text-xs text-[#45504A]">
+            <p className="text-xs text-[#44526A]">
               ฝากตอบ = ส่งพร้อมคำตอบของบอทตอนเขาทักมาครั้งหน้า (ไม่เสียโควตา) ·
               ส่งทันที = push
               {q.limit != null &&
@@ -199,7 +199,7 @@ function Outbox() {
             ⏳ ฝากตอบไว้ รอเขาทักมา ({queued.length})
           </p>
           {queued.map((d) => (
-            <p key={d.id} className="text-sm text-[#45504A]">
+            <p key={d.id} className="text-sm text-[#44526A]">
               · {d.who || "-"}: {(d.text || d.draft).slice(0, 70)}
             </p>
           ))}
@@ -215,7 +215,7 @@ function Section({ title, children, n }) {
       <h3 className="px-1 text-lg font-bold">
         {title}
         {n != null && (
-          <span className="ml-1 text-base font-semibold text-[#45504A]">
+          <span className="ml-1 text-base font-semibold text-[#44526A]">
             ({n})
           </span>
         )}
@@ -236,14 +236,14 @@ export default function DigestAdmin() {
   }, []);
   if (err)
     return <p className="rounded-lg bg-red-50 p-3 text-red-700">{err}</p>;
-  if (!list) return <p className="p-3 text-[#45504A]">กำลังโหลด…</p>;
+  if (!list) return <p className="p-3 text-[#44526A]">กำลังโหลด…</p>;
   if (!list.length)
     return (
       <div className="space-y-5">
         <CommandBox />
         <div className="card space-y-2 p-4">
           <p className="font-bold">ยังไม่มีสรุป</p>
-          <p className="text-sm text-[#45504A]">
+          <p className="text-sm text-[#44526A]">
             สรุปมาจาก Claude Desktop บนคอมแอด (scheduled task เช้า–เย็น) · ดู
             docs/digest_brain.md
           </p>
@@ -298,7 +298,7 @@ export default function DigestAdmin() {
               key={`${y.date}-${y.period}`}
               onClick={() => setAt(i)}
               aria-pressed={i === at}
-              className={`min-h-[40px] whitespace-nowrap rounded-full px-3 text-sm font-semibold ${i === at ? "bg-[#15201A] text-white" : "border border-[#C9D1CB] bg-white"}`}
+              className={`min-h-[40px] whitespace-nowrap rounded-full px-3 text-sm font-semibold ${i === at ? "bg-[#13243A] text-white" : "border border-[#C8D5E0] bg-white"}`}
             >
               {y.date.slice(8)}/{y.date.slice(5, 7)}{" "}
               {PERIOD[y.period] || y.period}
@@ -311,7 +311,7 @@ export default function DigestAdmin() {
       <Outbox />
 
       <div className="card space-y-2 p-4">
-        <p className="text-sm text-[#45504A]">
+        <p className="text-sm text-[#44526A]">
           🧠 Claude สรุป · {x.window || d.date}
         </p>
         <p className="text-[17px] font-bold leading-snug">{x.headline}</p>
@@ -325,14 +325,14 @@ export default function DigestAdmin() {
             {x.stats.map((s) => (
               <div
                 key={s.label}
-                className="rounded-xl bg-[#F2F4F1] p-2 text-center"
+                className="rounded-xl bg-[#F3F9FD] p-2 text-center"
               >
                 <b className="block text-xl">{s.value}</b>
-                <span className="block text-xs leading-tight text-[#45504A]">
+                <span className="block text-xs leading-tight text-[#44526A]">
                   {s.label}
                 </span>
                 {s.delta && (
-                  <span className="text-xs font-semibold text-[#1E6B47]">
+                  <span className="text-xs font-semibold text-[#077A55]">
                     {s.delta}
                   </span>
                 )}
@@ -352,7 +352,7 @@ export default function DigestAdmin() {
                 key={u.key || i}
                 className={`space-y-1.5 rounded-xl border-2 p-3 ${LEVEL[u.level] || LEVEL.low} ${isDone ? "opacity-50" : ""}`}
               >
-                <p className="text-sm font-semibold text-[#45504A]">
+                <p className="text-sm font-semibold text-[#44526A]">
                   {e} {s}
                   {u.who && ` · ${u.who}`}
                   {u.soi && ` · ซ.${u.soi}`}
@@ -361,7 +361,7 @@ export default function DigestAdmin() {
                   {u.summary}
                 </p>
                 {u.quote && (
-                  <p className="border-l-4 border-[#C9D1CB] pl-2 text-sm text-[#45504A]">
+                  <p className="border-l-4 border-[#C8D5E0] pl-2 text-sm text-[#44526A]">
                     “{u.quote}”
                   </p>
                 )}
@@ -376,7 +376,7 @@ export default function DigestAdmin() {
                     <p className="whitespace-pre-wrap text-sm">{u.reply}</p>
                     <button
                       onClick={() => copy(u.reply)}
-                      className="mt-1 min-h-[40px] rounded-lg border-2 border-[#15201A] px-3 text-sm font-bold"
+                      className="mt-1 min-h-[40px] rounded-lg border-2 border-[#13243A] px-3 text-sm font-bold"
                     >
                       📋 คัดลอกคำตอบ
                     </button>
@@ -409,7 +409,7 @@ export default function DigestAdmin() {
               className={`card space-y-1 p-3 ${done.has(r.key) ? "opacity-50" : ""}`}
             >
               <p className="font-bold">{r.what}</p>
-              <p className="text-sm text-[#45504A]">
+              <p className="text-sm text-[#44526A]">
                 {[
                   r.who,
                   r.soi && `ซ.${r.soi}`,
@@ -448,9 +448,9 @@ export default function DigestAdmin() {
                     {t.count} {TREND[t.trend] || ""}
                   </span>
                 </p>
-                {t.note && <p className="text-sm text-[#45504A]">{t.note}</p>}
+                {t.note && <p className="text-sm text-[#44526A]">{t.note}</p>}
                 {(t.examples || []).slice(0, 3).map((ex, j) => (
-                  <p key={j} className="text-sm text-[#45504A]">
+                  <p key={j} className="text-sm text-[#44526A]">
                     · “{ex}”
                   </p>
                 ))}
@@ -465,7 +465,7 @@ export default function DigestAdmin() {
           {x.market.map((m, i) => (
             <p key={i} className="card p-3 text-[15px]">
               <b>{m.title}</b>
-              {m.note && <span className="text-[#45504A]"> · {m.note}</span>}
+              {m.note && <span className="text-[#44526A]"> · {m.note}</span>}
               {m.link && (
                 <a
                   href={m.link}
@@ -515,9 +515,9 @@ export default function DigestAdmin() {
               className={`card space-y-1 p-3 ${done.has(idea.key) ? "opacity-50" : ""}`}
             >
               <p className="font-bold">{idea.title}</p>
-              {idea.why && <p className="text-sm text-[#45504A]">{idea.why}</p>}
+              {idea.why && <p className="text-sm text-[#44526A]">{idea.why}</p>}
               {idea.format && (
-                <p className="text-sm text-[#1E6B47]">รูปแบบ: {idea.format}</p>
+                <p className="text-sm text-[#077A55]">รูปแบบ: {idea.format}</p>
               )}
               <Tick k={idea.key} />
             </div>
@@ -526,11 +526,11 @@ export default function DigestAdmin() {
       )}
 
       {x.notes && (
-        <p className="whitespace-pre-wrap rounded-xl bg-[#F2F4F1] p-3 text-sm text-[#45504A]">
+        <p className="whitespace-pre-wrap rounded-xl bg-[#F3F9FD] p-3 text-sm text-[#44526A]">
           {x.notes}
         </p>
       )}
-      <p className="px-1 text-xs text-[#45504A]">
+      <p className="px-1 text-xs text-[#44526A]">
         ส่งมาเมื่อ {new Date(d.at).toLocaleString("th-TH")} ·
         เบอร์โทรถูกปิดอัตโนมัติ · Claude ร่างคำตอบให้เท่านั้น ส่งเมื่อแอดกดส่ง
       </p>

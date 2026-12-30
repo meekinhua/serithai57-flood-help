@@ -52,10 +52,10 @@ function Steps({ items }) {
   return (
     <ol className="space-y-2">
       {items.map(([icon, text], i) => (
-        <li key={i} className="flex items-center gap-3 rounded-xl bg-[#F7F8F6] p-2.5">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#15201A] text-sm font-bold text-white">{i + 1}</span>
+        <li key={i} className="flex items-center gap-3 rounded-xl bg-[#F7FBFE] p-2.5">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#13243A] text-sm font-bold text-white">{i + 1}</span>
           <span className="min-w-0 flex-1 text-[15px] leading-snug">{text}</span>
-          {icon && <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D5DBD6] bg-white text-[#1F5FA8]">{icon}</span>}
+          {icon && <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D6E0E9] bg-white text-[#1F5FA8]">{icon}</span>}
         </li>
       ))}
     </ol>
@@ -155,22 +155,22 @@ export default function InstallApp({ inSheet = false, why: whyProp = "" }) {
         <span className="min-w-0 flex-1 truncate">
           <b>ติดตั้งบ้านฉันไว้หน้าจอ</b> · เด้งเตือนของหาย รถขยะ
         </span>
-        <span className="shrink-0 font-bold text-[#1E6B47]">ดู ▾</span>
+        <span className="shrink-0 font-bold text-[#077A55]">ดู ▾</span>
       </button>
     );
 
   return (
-    <div id={inSheet ? undefined : "myhome-install"} className={inSheet ? "rounded-2xl border border-[#E3E7E2] p-3" : "card anim-in mt-2 p-3"}>
+    <div id={inSheet ? undefined : "myhome-install"} className={inSheet ? "rounded-2xl border border-[#E1EAF1] p-3" : "card anim-in mt-2 p-3"}>
       <div className="flex items-start gap-2.5">
         <span className="ic ic-green" aria-hidden="true">
           📲
         </span>
         <div className="min-w-0 flex-1">
           <b className="block text-base leading-snug">ติดตั้ง “บ้านฉัน” ไว้หน้าจอมือถือ</b>
-          <span className="block text-sm text-[#45504A]">ฟรี ไม่ต้องโหลดจาก App Store · ไม่กินเครื่อง</span>
+          <span className="block text-sm text-[#44526A]">ฟรี ไม่ต้องโหลดจาก App Store · ไม่กินเครื่อง</span>
         </div>
       </div>
-      {why && <p className="anim-in mt-2 rounded-xl bg-[#E4F0E9] p-2.5 text-[15px] font-bold text-[#154D33]">{why}</p>}
+      {why && <p className="anim-in mt-2 rounded-xl bg-[#DDF6EA] p-2.5 text-[15px] font-bold text-[#075C43]">{why}</p>}
       <ul className="mt-2.5 space-y-1.5 text-[15px] leading-snug">
         <li className="flex gap-2">
           <span aria-hidden="true">🔎</span>
@@ -185,21 +185,21 @@ export default function InstallApp({ inSheet = false, why: whyProp = "" }) {
           <span>เปิดจากไอคอนได้เลย ไม่ต้องหาลิงก์ในแชท LINE</span>
         </li>
       </ul>
-      {houses >= 5 && <p className="mt-2 text-sm font-bold text-[#1E6B47]">เพื่อนบ้าน {houses} หลังเปิดรับเตือนแล้ว</p>}
+      {houses >= 5 && <p className="mt-2 text-sm font-bold text-[#077A55]">เพื่อนบ้าน {houses} หลังเปิดรับเตือนแล้ว</p>}
 
       {steps && how.steps ? (
         <div className="anim-in mt-3 space-y-2">
           {how.note && <p className="text-sm font-bold text-[#7A4104]">{how.note}</p>}
           <Steps items={how.steps} />
-          {env.os === "ios" && !env.app && <p className="text-sm text-[#45504A]">ถ้าไม่เห็นปุ่มแชร์ เลื่อนหน้าขึ้นเล็กน้อยให้แถบด้านล่างโผล่</p>}
+          {env.os === "ios" && !env.app && <p className="text-sm text-[#44526A]">ถ้าไม่เห็นปุ่มแชร์ เลื่อนหน้าขึ้นเล็กน้อยให้แถบด้านล่างโผล่</p>}
         </div>
       ) : (
-        <button onClick={install} className="mt-3 min-h-[54px] w-full rounded-xl bg-[#1E6B47] text-lg font-bold text-white">
+        <button onClick={install} className="mt-3 min-h-[54px] w-full rounded-xl bg-[#077A55] text-lg font-bold text-white">
           {how.kind === "prompt" ? "📲 ติดตั้งเลย" : how.kind === "inapp" ? "เปิดในเบราว์เซอร์ แล้วติดตั้ง" : "📲 ดูวิธีติดตั้ง (3 ขั้น)"}
         </button>
       )}
       {!inSheet && (
-        <button onClick={later} className="mt-1 min-h-[44px] w-full text-sm text-[#45504A] underline">
+        <button onClick={later} className="mt-1 min-h-[44px] w-full text-sm text-[#44526A] underline">
           {steps ? "ทำแล้ว / ไว้ทีหลัง" : "ไว้ทีหลัง"}
         </button>
       )}

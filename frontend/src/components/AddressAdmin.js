@@ -10,7 +10,7 @@ import SoiDraw from "./SoiDraw";
 import BuildingEdit from "./BuildingEdit";
 
 const SRC = { staff: "ทีมยืนยัน", resident: "เจ้าของบ้านใส่เอง", neighbor: "เพื่อนบ้านใส่ให้", text: "เดาจากแชท LINE" };
-const COLOR = { red: "#B42318", amber: "#D9A21B", ok: "#1E6B47", done: "#5B6CFF" };
+const COLOR = { red: "#B42318", amber: "#D9A21B", ok: "#077A55", done: "#5B6CFF" };
 const sevOf = (r) => (r.flags.some((f) => f[0] === "red") ? "red" : r.flags.length ? "amber" : r.reviewed ? "done" : "ok");
 const HINT = { pin: "ตามหมุด", signup: "ตามที่ลงทะเบียนตรวจไฟ", numbers: "ตามเลขบ้านข้างเคียง", guess: "ระบบเดาจากเลขข้างเคียง" };
 // Google Maps shows a building's number when you tap it (sometimes wrong): the admin looks there by hand

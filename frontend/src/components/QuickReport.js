@@ -26,8 +26,8 @@ export function SpeakerHint({ note = "" }) {
   return (
     <div className="rounded-xl border-2 border-[#D9A21B] bg-[#FFF6DD] p-3">
       <p className="text-[15px] font-bold">📢 เรื่องเสียงตามสาย ไม่ต้องแจ้งเป็นจุดปัญหานะครับ</p>
-      <p className="text-sm text-[#45504A]">ตอบในบ้านฉันว่าบ้านคุณ “ได้ยิน” หรือ “ไม่ได้ยิน” · ระบบรวมเป็นแผนที่จุดบอดเสียงให้คหบาลซ่อม</p>
-      <button type="button" onClick={() => goSpeaker(note)} className="mt-2 min-h-[48px] w-full rounded-xl bg-[#15201A] text-base font-bold text-white">
+      <p className="text-sm text-[#44526A]">ตอบในบ้านฉันว่าบ้านคุณ “ได้ยิน” หรือ “ไม่ได้ยิน” · ระบบรวมเป็นแผนที่จุดบอดเสียงให้คหบาลซ่อม</p>
+      <button type="button" onClick={() => goSpeaker(note)} className="mt-2 min-h-[48px] w-full rounded-xl bg-[#13243A] text-base font-bold text-white">
         ไปตอบในบ้านฉัน ›
       </button>
     </div>
@@ -99,31 +99,31 @@ export default function QuickReport({ type: type0 = "", onDone, onMore }) {
   if (!type)
     return (
       <div className="space-y-2">
-        <p className="text-[15px] text-[#45504A]">เลือกเรื่อง แล้วถ่ายรูป ส่งได้ใน 3 ขั้น · ขึ้นบนแผนที่หมู่บ้านให้ทุกคนเห็น</p>
+        <p className="text-[15px] text-[#44526A]">เลือกเรื่อง แล้วถ่ายรูป ส่งได้ใน 3 ขั้น · ขึ้นบนแผนที่หมู่บ้านให้ทุกคนเห็น</p>
         {QUICK.map(([k, name, sub]) => (
-          <button key={k} onClick={() => setType(k)} className="card flex min-h-[72px] w-full items-center gap-3 p-3 text-left active:bg-[#F2F4F1]">
+          <button key={k} onClick={() => setType(k)} className="card flex min-h-[72px] w-full items-center gap-3 p-3 text-left active:bg-[#F3F9FD]">
             <span className={`ic ${k === "trash" ? "ic-amber" : "ic-red"}`} aria-hidden="true">
               {ISSUE_TYPES[k][0]}
             </span>
             <span className="min-w-0 flex-1">
               <b className="block text-[17px] leading-tight">{name}</b>
-              <span className="block text-sm text-[#45504A]">{sub}</span>
+              <span className="block text-sm text-[#44526A]">{sub}</span>
             </span>
             <span aria-hidden="true">›</span>
           </button>
         ))}
-        <button onClick={() => goSpeaker()} className="card flex min-h-[60px] w-full items-center gap-3 p-3 text-left active:bg-[#F2F4F1]">
+        <button onClick={() => goSpeaker()} className="card flex min-h-[60px] w-full items-center gap-3 p-3 text-left active:bg-[#F3F9FD]">
           <span className="ic ic-sm" aria-hidden="true">
             📢
           </span>
           <span className="min-w-0 flex-1">
             <b className="block text-[16px] leading-tight">ไม่ได้ยินเสียงตามสาย</b>
-            <span className="block text-sm text-[#45504A]">ไม่ต้องปักหมุด · ตอบในบ้านฉันทีเดียว</span>
+            <span className="block text-sm text-[#44526A]">ไม่ต้องปักหมุด · ตอบในบ้านฉันทีเดียว</span>
           </span>
           <span aria-hidden="true">›</span>
         </button>
         {onMore && (
-          <button onClick={onMore} className="min-h-[44px] w-full text-[15px] font-bold text-[#1E6B47]">
+          <button onClick={onMore} className="min-h-[44px] w-full text-[15px] font-bold text-[#077A55]">
             เรื่องอื่น (ไฟถนน ต้นไม้ล้ม ท่อตัน น้ำประปา) ›
           </button>
         )}
@@ -137,7 +137,7 @@ export default function QuickReport({ type: type0 = "", onDone, onMore }) {
         <span className="text-2xl" aria-hidden="true">
           {ISSUE_TYPES[type]?.[0]}
         </span>
-        {name} <span className="font-normal text-[#1E6B47] underline">เปลี่ยน</span>
+        {name} <span className="font-normal text-[#077A55] underline">เปลี่ยน</span>
       </button>
 
       <div>
@@ -149,17 +149,17 @@ export default function QuickReport({ type: type0 = "", onDone, onMore }) {
         <p className="mb-1 font-bold">2. ตรงไหน</p>
         {!map ? (
           <div className="grid grid-cols-2 gap-2">
-            <button onClick={here} className="min-h-[56px] rounded-xl bg-[#15201A] px-2 text-[15px] font-bold text-white">
+            <button onClick={here} className="min-h-[56px] rounded-xl bg-[#13243A] px-2 text-[15px] font-bold text-white">
               {gps === "busy" ? "กำลังหาตำแหน่ง…" : "📍 ใช้ตำแหน่งที่ยืนอยู่"}
             </button>
-            <button onClick={() => setMap(1)} className="min-h-[56px] rounded-xl border-2 border-[#15201A] bg-white px-2 text-[15px] font-bold">
+            <button onClick={() => setMap(1)} className="min-h-[56px] rounded-xl border-2 border-[#13243A] bg-white px-2 text-[15px] font-bold">
               🗺️ ปักหมุดบนแผนที่
             </button>
           </div>
         ) : (
           <div className="anim-in">
             <LocationPicker key={map} value={loc} onChange={setLoc} onTouched={() => setTouched(true)} />
-            <p className={`mt-1 text-sm font-bold ${pos ? "text-[#1E6B47]" : "text-[#7A4104]"}`}>
+            <p className={`mt-1 text-sm font-bold ${pos ? "text-[#077A55]" : "text-[#7A4104]"}`}>
               {pos ? `✓ หมุดอยู่ตรงนี้${soi ? ` · ซ.${soi}` : ""} · ลากแผนที่ปรับได้` : "ลากแผนที่ให้หมุด 📍 ชี้ตรงจุดที่เห็น"}
             </p>
           </div>
@@ -175,7 +175,7 @@ export default function QuickReport({ type: type0 = "", onDone, onMore }) {
             }}
             inputMode="decimal"
             placeholder="เช่น 16"
-            className="min-h-[48px] w-28 rounded-xl border border-[#A9B4AD] px-3 text-lg"
+            className="min-h-[48px] w-28 rounded-xl border border-[#A5B4C4] px-3 text-lg"
           />
         </label>
       </div>
@@ -191,13 +191,13 @@ export default function QuickReport({ type: type0 = "", onDone, onMore }) {
           value={detail}
           onChange={(e) => setDetail(e.target.value)}
           placeholder={HINT[type] || ""}
-          className="w-full rounded-xl border border-[#A9B4AD] p-3 text-base"
+          className="w-full rounded-xl border border-[#A5B4C4] p-3 text-base"
         />
         {SPEAKER_RE.test(detail) && <SpeakerHint note={detail} />}
       </div>
 
       {err && <p className="rounded-xl bg-[#FDE8E6] p-3 font-bold text-[#B42318]">{err}</p>}
-      <button onClick={send} disabled={busy || attached.busy} className="min-h-[56px] w-full rounded-xl bg-[#1E6B47] text-lg font-bold text-white disabled:opacity-60">
+      <button onClick={send} disabled={busy || attached.busy} className="min-h-[56px] w-full rounded-xl bg-[#077A55] text-lg font-bold text-white disabled:opacity-60">
         {busy ? "กำลังส่ง…" : attached.busy ? "รอรูปอัปโหลด…" : "ส่งเลย · ขึ้นแผนที่หมู่บ้าน"}
       </button>
     </div>

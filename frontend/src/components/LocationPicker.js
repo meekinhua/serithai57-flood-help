@@ -53,7 +53,7 @@ export default function LocationPicker({ value, onChange, onTouched = () => {}, 
           onClick={useGps}
           className={
             big
-              ? "min-h-[52px] w-full rounded-xl bg-[#15201A] px-4 text-base font-bold text-white"
+              ? "min-h-[52px] w-full rounded-xl bg-[#13243A] px-4 text-base font-bold text-white"
               : "min-h-[44px] rounded-lg border border-neutral-300 bg-white px-4 font-medium active:bg-neutral-100"
           }
         >

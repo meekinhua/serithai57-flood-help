@@ -11,7 +11,7 @@ export default function PinField({ value, onChange, title = "ร้านอย�
     <div>
       <p className="mb-1 block font-medium">{title}</p>
       {!open ? (
-        <button type="button" onClick={() => setOpen(true)} className="min-h-[48px] w-full rounded-xl border-2 border-[#C9D1CB] bg-white text-base font-semibold">
+        <button type="button" onClick={() => setOpen(true)} className="min-h-[48px] w-full rounded-xl border-2 border-[#C8D5E0] bg-white text-base font-semibold">
           {button}
         </button>
       ) : (
@@ -28,7 +28,7 @@ export default function PinField({ value, onChange, title = "ร้านอย�
             }}
           />
           <div className="flex items-center gap-2">
-            <p className={`min-w-0 flex-1 text-sm font-bold ${touched ? "text-[#1E6B47]" : "text-[#7A4104]"}`}>
+            <p className={`min-w-0 flex-1 text-sm font-bold ${touched ? "text-[#077A55]" : "text-[#7A4104]"}`}>
               {touched ? "✓ หมุดอยู่ตรงนี้ · ลากแผนที่ปรับได้" : "ลากแผนที่ให้หมุด 📍 ชี้ตรงร้าน หรือกด GPS"}
             </p>
             <button

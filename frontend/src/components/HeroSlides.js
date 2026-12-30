@@ -6,7 +6,7 @@ import { JOB_TYPES, LEND_CATEGORIES, LEND_KINDS, timeAgo } from "../config";
 import { mediaUrl } from "../media";
 import { FORUM_CATEGORIES } from "./Forum";
 
-const TONE = { red: ["#FDE8E6", "#B42318"], green: ["#E4F0E9", "#1E6B47"], amber: ["#FFF3D6", "#9A5B00"], blue: ["#E3ECFB", "#1D4ED8"], ink: ["#EEF0EE", "#15201A"] };
+const TONE = { red: ["#FDE8E6", "#B42318"], green: ["#DDF6EA", "#077A55"], amber: ["#FFF3D6", "#9A5B00"], blue: ["#E3ECFB", "#1D4ED8"], ink: ["#ECF2F7", "#13243A"] };
 
 // slide: { key, img (media id), emoji, tone, badge, title, sub, onClick }
 export default function HeroSlides({ slides }) {
@@ -69,7 +69,7 @@ export default function HeroSlides({ slides }) {
         <div className="mt-2 flex justify-center gap-1.5" aria-hidden="true">
           {slides.slice(0, box.current ? pages() : slides.length).map((s, n) => (
             <button key={s.key} tabIndex={-1} onClick={() => go(n)} aria-label={`สไลด์ ${n + 1}`} className="flex h-8 items-center px-1">
-              <span className={`block h-2 rounded-full transition-all ${n === i ? "w-6 bg-[#15201A]" : "w-2 bg-[#C5CCC7]"}`} />
+              <span className={`block h-2 rounded-full transition-all ${n === i ? "w-6 bg-[#13243A]" : "w-2 bg-[#C3D0DB]"}`} />
             </button>
           ))}
         </div>
@@ -86,7 +86,7 @@ function Head({ icon, tone, title, sub }) {
       </span>
       <div className="min-w-0 flex-1">
         <h2 className="text-lg font-bold leading-tight">{title}</h2>
-        <p className="text-sm text-[#45504A]">{sub}</p>
+        <p className="text-sm text-[#44526A]">{sub}</p>
       </div>
     </div>
   );

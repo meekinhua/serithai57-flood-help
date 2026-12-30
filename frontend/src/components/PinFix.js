@@ -33,7 +33,7 @@ export default function PinFix({ kind, item, onSaved, onClose }) {
     }
   }
   return (
-    <div className="anim-in mt-2 space-y-2 rounded-xl border-2 border-[#15201A] p-2">
+    <div className="anim-in mt-2 space-y-2 rounded-xl border-2 border-[#13243A] p-2">
       <b className="block text-sm">🛡️ ย้ายหมุด (ผู้ดูแล){item.approx ? " · ตอนนี้เป็นตำแหน่งโดยประมาณ" : ""}</b>
       <LocationPicker value={loc} onChange={setLoc} onTouched={() => setTouched(true)} />
       <label className="flex items-center gap-2 text-sm">
@@ -56,7 +56,7 @@ export default function PinFix({ kind, item, onSaved, onClose }) {
         <button onClick={() => save(true)} disabled={busy} title="ไม่ใช้หมุด ใช้กลางซอยแทน" className="min-h-[44px] rounded-lg border border-neutral-400 disabled:opacity-50">
           ใช้กลางซอย
         </button>
-        <button onClick={() => save(false)} disabled={busy || !touched} className="min-h-[44px] rounded-lg bg-[#1E6B47] font-bold text-white disabled:opacity-40">
+        <button onClick={() => save(false)} disabled={busy || !touched} className="min-h-[44px] rounded-lg bg-[#077A55] font-bold text-white disabled:opacity-40">
           บันทึกหมุด
         </button>
       </div>
